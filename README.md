@@ -5210,7 +5210,7 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
   </tr>
   <tr>
     <td><strong>Timing</strong></td>
-    <td>0:16-5:01</td>
+    <td>0:18-3:00</td>
   </tr>
   <tr>
     <td><strong>URL</strong></td>
@@ -5256,7 +5256,7 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
   </tr>
   <tr>
     <td><strong>Timing</strong></td>
-    <td>0:10-7:41</td>
+    <td>0:10-3:50</td>
   </tr>
   <tr>
     <td><strong>URL</strong></td>
@@ -5339,7 +5339,7 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
   </tr>
   <tr>
     <td><strong>Timing</strong></td>
-    <td>0:16-5:01</td>
+    <td>0:10-4:18</td>
   </tr>
   <tr>
     <td><strong>URL</strong></td>
@@ -5385,7 +5385,7 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
   </tr>
   <tr>
     <td><strong>Timing</strong></td>
-    <td>0:10-7:41</td>
+    <td>0:20-4:40</td>
   </tr>
   <tr>
     <td><strong>URL</strong></td>
