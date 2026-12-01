@@ -5015,6 +5015,55 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
   * **Ventana Temporal y No-Peeking:** 30 días continuos sin detención anticipada.
   * **Método:** Prueba A/B de UI en el catálogo público web y móvil.
 
+### Experiment Card 5 (Prioridad 5) — Q8: Cálculo Automático de Tarifa y Tiempo de Reserva
+
+#### Anverso (Front Side)
+* **Pregunta (Question):** ¿Cómo influye el cálculo automático de tarifa total con desglose transparente en tiempo real sobre el tiempo promedio de completación del flujo de reserva?
+* **Motivación (Why):** Los arrendatarios abandonan procesos cuando desconocen el costo total final o deben calcular manualmente tarifas por días y comisiones.
+* **Lo Más Simple Útil (What):** Implementar un widget reactivo en el selector de fechas que actualiza instantáneamente el total (`calculateTotalPrice()`) con desglose por día y tarifa de servicio frente a mostrar el total recién en la pantalla final de confirmación.
+* **Hipótesis Alternativa ($H_1$):** El cálculo automático reactivo con desglose transparente durante la selección de fechas reducirá el tiempo promedio de completación de reserva (`POST /api/v1/bookings`) por debajo de los 5 minutos (reducción relativa del 30% frente al flujo secuencial sin desglose previo).
+* **Hipótesis Nula ($H_0$):** El cálculo automático reactivo con desglose en tiempo real no reducirá de forma estadísticamente significativa el tiempo de completación del flujo de reserva ($p \ge \alpha$).
+
+#### Reverso (Reverse Side)
+* **Medidas (Measures):**
+  * **Métrica Primaria Representativa:** Tiempo mediano y promedio (en segundos) desde la selección de fecha de inicio hasta el envío exitoso de `POST /api/v1/bookings`.
+  * **Métricas de Salud (Do No Harm):** Tasa de abandono en el selector de fechas ($< 15\%$), tasa de errores de validación HTTP 400 por solapamiento de fechas.
+* **Condiciones (Conditions):**
+  * **Control (A):** Flujo estándar donde el usuario elige fechas y visualiza el importe total consolidado únicamente en el paso final de resumen.
+  * **Tratamiento (B):** Flujo con cálculo reactivo instantáneo en pantalla y desglose transparente (tarifa diaria $\times$ días + tarifa de protección) al modificar cualquier fecha.
+* **Escala y Método (Scale & Rigor):**
+  * **Significancia ($\alpha$):** $0.05$.
+  * **Poder Estadístico ($1 - \beta$):** $0.80$.
+  * **Efecto Mínimo Detectable (MDE):** Reducción de $60$ segundos (o $20\%$ relativo) en el tiempo de flujo.
+  * **Tamaño Muestral ($N$):** $750$ flujos de reserva iniciados por variante ($N_{total} = 1,500$).
+  * **Regla de No-Peeking:** Evaluación congelada hasta completar $N$ sesiones válidas durante 30 días.
+  * **Método:** Prueba A/B funcional instrumentada con eventos de tiempo en Google Analytics 4.
+
+### Experiment Card 6 (Prioridad 6) — Q7: Canal de Notificación en Aprobación de Solicitudes
+
+#### Anverso (Front Side)
+* **Pregunta (Question):** ¿Cuándo logran los arrendadores mayor tasa de aceptación de solicitudes: con notificaciones push inmediatas en la app móvil o mediante notificación por correo electrónico?
+* **Motivación (Why):** La demora en la respuesta del propietario provoca que el arrendatario desista o busque alternativas informales; es clave validar el canal de alerta más efectivo.
+* **Lo Más Simple Útil (What):** Enviar alertas instantáneas mediante notificación push nativa en Android (Kotlin) al crearse una reserva en estado `PENDING` frente al despacho exclusivo por correo electrónico transaccional.
+* **Hipótesis Alternativa ($H_1$):** El envío de notificaciones push inmediatas en la app móvil incrementará la tasa de aceptación de solicitudes dentro de las primeras 4 horas en un 35% relativo frente al envío exclusivo por correo electrónico.
+* **Hipótesis Nula ($H_0$):** El canal de notificación (push móvil vs. correo electrónico) no generará diferencias estadísticamente significativas en la tasa de aceptación oportuna de solicitudes ($p \ge \alpha$).
+
+#### Reverso (Reverse Side)
+* **Medidas (Measures):**
+  * **Métrica Primaria Representativa:** Tasa de solicitudes confirmadas (`CONFIRMED`) dentro de las primeras 4 horas desde su creación (%).
+  * **Métricas de Salud (Do No Harm):** Tasa de desactivación de permisos de notificación en Android ($< 5\%$), tasa de solicitudes expiradas sin respuesta.
+* **Condiciones (Conditions):**
+  * **Control (A):** Despacho de notificación únicamente vía correo electrónico al registrarse una solicitud `PENDING`.
+  * **Tratamiento (B):** Despacho simultáneo de notificación push móvil nativa con acceso directo (*deep link*) a la bandeja de solicitudes (`GET /api/v1/bookings/my-requests`).
+  * **Población:** Propietarios (`ROLE_OWNER`) con la aplicación móvil Android instalada y sesión activa.
+* **Escala y Método (Scale & Rigor):**
+  * **Significancia ($\alpha$):** $0.05$.
+  * **Poder Estadístico ($1 - \beta$):** $0.80$.
+  * **Efecto Mínimo Detectable (MDE):** $20\%$ relativo en la tasa de respuesta oportuna.
+  * **Tamaño Muestral ($N$):** $650$ solicitudes recibidas por grupo ($N_{total} = 1,300$).
+  * **Ventana Temporal y No-Peeking:** 30 días continuos sin interrupción anticipada.
+  * **Método:** Experimento A/B comportamental en el servicio de notificaciones del backend.
+
 ## 8.2. Experiment Design
 
 Esta fase consiste en detallar el diseño técnico de los experimentos que surgen de las Experiment-Ready Questions de la sección anterior. Se busca así construir un marco metodológico sólido que permita confirmar o descartar las hipótesis críticas del negocio con significancia estadística.
