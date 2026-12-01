@@ -4980,17 +4980,17 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
 #### Reverso (Reverse Side)
 - **Medidas (Measures):**
   - **Métrica Primaria Representativa:** Tasa de aceptación de solicitudes (% de solicitudes de reserva recibidas que son aprobadas por el propietario dentro de la ventana de evaluación).
-  - **Métricas de Salud (Do No Harm):** Tasa de solicitudes expiradas o sin respuesta, tasa de rechazos rápidos/accidentales, y tasa de desactivación de notificaciones push o bajas de alerta.
+  - **Métricas de Salud (Do No Harm):** Tasa de solicitudes expiradas o sin respuesta, tasa de rechazos rápidos/accidentales, y tasa de desactivación de notificaciones push.
 - **Condiciones (Conditions - Delimitación Poblacional):**
   - **Inclusión:** Usuarios con rol `ROLE_OWNER` que cuenten con al menos un vehículo activo y reciban una solicitud de reserva pendiente en la ventana del experimento.
   - **Exclusión:** Cuentas inactivas/suspendidas, solicitudes canceladas por el arrendatario antes de ser vistas o pruebas internas QA.
 - **Escala y Método (Scale & Rigor):**
-  - **Significancia ($\alpha$):** $0.05$ (5% de probabilidad de Error Tipo I).
-  - **Poder Estadístico ($1 - \beta$):** $0.80$ (80% de probabilidad de detectar un efecto real).
-  - **Efecto Mínimo Detectable (MDE):** $20\%$ relativo sobre la tasa base de aceptación de solicitudes.
-  - **Muestra y Granularidad:** $N = 800$ solicitudes elegibles por variante ($N_{total} = 1,600$) o el volumen equivalente alcanzado en la ventana definida con asignación aleatoria equilibrada entre A y B.
+  - **Significancia ($\alpha$):** 0.05 (5% de probabilidad de Error Tipo I).
+  - **Poder Estadístico ($1 - \beta$):** 0.80 (80% de probabilidad de detectar un efecto real).
+  - **Efecto Mínimo Detectable (MDE):** 20\% relativo sobre la tasa base de aceptación de solicitudes.
+  - **Muestra y Granularidad:** N = 800 solicitudes elegibles por variante (N_{total} = 1,600) o el volumen equivalente alcanzado en la ventana definida con asignación aleatoria equilibrada entre A y B.
   - **Ventana Temporal:** 30 días continuos.
-  - **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral $N$ y la ventana temporal definida.
+  - **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral N y la ventana temporal definida.
   - **Método:** Prueba A/B controlada en aplicación Web/Móvil + servicio de notificaciones (con telemetría de eventos en Angular/GA4 y backend).
 
 ### Experiment Card 7 (Prioridad 7) — Q4: Conversión y Cancelación por Perfil de Arrendatario
@@ -5004,12 +5004,12 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
 #### Reverso (Reverse Side)
 - **Medidas (Measures):**
   - **Métrica Primaria Representativa:** Tasa de finalización (`COMPLETED`) y tasa de cancelación (`CANCELLED`) segmentadas por perfil de arrendatario (fin de semana vs. corporativo/laboral).
-  - **Métricas de Salud (Do No Harm):** Tasa de completación del formulario de reserva sin caída frente al flujo base ($< 2\%$ de abandono adicional), tasa de respuesta del selector de perfil ($> 70\%$).
+  - **Métricas de Salud (Do No Harm):** Tasa de completación del formulario de reserva sin caída frente al flujo base (< 2% de abandono adicional), tasa de respuesta del selector de perfil (> 70%).
 - **Condiciones (Conditions - Delimitación Poblacional):**
   - **Inclusión:** Usuarios con rol `ROLE_RENTER` que generen al menos una solicitud de reserva válida durante la ventana de observación.
   - **Exclusión:** Reservas rechazadas por falta de disponibilidad del propietario o registros de pruebas internas QA.
 - **Escala y Método (Scale & Rigor):**
-  - **Muestra y Granularidad:** $N = 600$ reservas registradas segmentadas por cohorte de usuario (`ROLE_RENTER`).
+  - **Muestra y Granularidad:** N = 600 reservas registradas segmentadas por cohorte de usuario (`ROLE_RENTER`).
   - **Ventana Temporal:** 30 días continuos.
   - **Método:** Estudio observacional de cohortes y analítica de comportamiento (eventos en Angular/GA4 + consultas sobre historial de reservas en backend).
 
@@ -5029,7 +5029,7 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
   - **Inclusión:** Consultas de búsqueda o aplicación de filtros de ubicación/categoría en Web o Móvil dentro de Lima Metropolitana durante la ventana del estudio.
   - **Exclusión:** Consultas automatizadas/bots, búsquedas fuera del ámbito objetivo si no aplican o pruebas internas QA.
 - **Escala y Método (Scale & Rigor):**
-  - **Muestra y Granularidad:** $N = 1,000$ eventos de búsqueda/filtrado elegibles agregados por distrito, categoría y sesión/usuario.
+  - **Muestra y Granularidad:** N = 1,000 eventos de búsqueda/filtrado elegibles agregados por distrito, categoría y sesión/usuario.
   - **Ventana Temporal:** 30 días continuos.
   - **Método:** Estudio observacional de telemetría y analítica de producto (eventos en Angular/GA4 + logs de búsqueda en backend).
 
@@ -5039,8 +5039,8 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
 - **Pregunta (Question):** ¿Qué impacto tiene el selector de idioma (ES/EN) en la Landing Page sobre la tasa de registro de visitantes internacionales o turistas?
 - **Motivación (Why):** Facilitar la comprensión de la propuesta de valor y del flujo en inglés puede reducir la barrera idiomática para visitantes internacionales o turistas interesados en alquilar vehículos en RentiCar.
 - **Lo Más Simple Útil (What):** Prueba A/B en la Landing Page de RentiCar donde un grupo dispone del selector de idioma (`i18n` ES/EN) visible en la cabecera y el otro mantiene únicamente la vista base en español sin selector.
-- **Hipótesis Alternativa ($H_1$):** Habilitar el selector de idioma (`ES/EN`) en la Landing Page incrementará la tasa de registro de visitantes internacionales o turistas en un 20% relativo frente a la versión solo en español.
-- **Hipótesis Nula ($H_0$):** La disponibilidad del selector de idioma (`ES/EN`) en la Landing Page no generará diferencias estadísticamente significativas en la tasa de registro de visitantes internacionales o turistas ($p \ge \alpha$).
+- **Hipótesis Alternativa (H_1):** Habilitar el selector de idioma (`ES/EN`) en la Landing Page incrementará la tasa de registro de visitantes internacionales o turistas en un 20% relativo frente a la versión solo en español.
+- **Hipótesis Nula (H_0):** La disponibilidad del selector de idioma (`ES/EN`) en la Landing Page no generará diferencias estadísticamente significativas en la tasa de registro de visitantes internacionales o turistas ($p \ge \alpha$).
 
 #### Reverso (Reverse Side)
 - **Medidas (Measures):**
@@ -5050,12 +5050,12 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
   - **Inclusión:** Sesiones de visitantes internacionales o turistas en la Landing Page de RentiCar (identificados por configuración de idioma/región del navegador o selección de inglés en el grupo de tratamiento) durante la ventana del experimento.
   - **Exclusión:** Tráfico de bots/crawlers, sesiones internas del equipo o pruebas QA.
 - **Escala y Método (Scale & Rigor):**
-  - **Significancia ($\alpha$):** $0.05$ (5% de probabilidad de Error Tipo I).
-  - **Poder Estadístico ($1 - \beta$):** $0.80$ (80% de probabilidad de detectar un efecto real).
-  - **Efecto Mínimo Detectable (MDE):** $20\%$ relativo sobre la tasa base de registro del segmento objetivo.
-  - **Muestra y Granularidad:** $N = 500$ sesiones elegibles por variante ($N_{total} = 1,000$) o el volumen acumulado en la ventana temporal definida con asignación aleatoria equilibrada entre A y B.
+  - **Significancia ($\alpha$):** 0.05 (5% de probabilidad de Error Tipo I).
+  - **Poder Estadístico ($1 - \beta$):** 0.80 (80% de probabilidad de detectar un efecto real).
+  - **Efecto Mínimo Detectable (MDE):** 20% relativo sobre la tasa base de registro del segmento objetivo.
+  - **Muestra y Granularidad:** N = 500 sesiones elegibles por variante (N_{total} = 1,000) o el volumen acumulado en la ventana temporal definida con asignación aleatoria equilibrada entre A y B.
   - **Ventana Temporal:** 30 días continuos.
-  - **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral $N$ y la ventana temporal definida.
+  - **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral N y la ventana temporal definida.
   - **Método:** Prueba A/B controlada en la Landing Page de RentiCar (con telemetría de eventos en Angular/GA4).
 
  ### Experiment Card 10 (Prioridad 10) — Q9: Frecuencia de Consulta IoT vs. Incidencias
@@ -5069,12 +5069,12 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
 #### Reverso (Reverse Side)
 - **Medidas (Measures):**
   - **Métrica Primaria Representativa:** Frecuencia media de consultas al panel de telemetría IoT por reserva activa y coeficiente de correlación entre nivel de monitoreo y tasa de incidencias reportadas.
-  - **Métricas de Salud (Do No Harm):** Latencia de carga del mapa y endpoints de telemetría ($< 2\text{ s}$), tasa de errores HTTP 400/500 en consultas IoT ($< 1\%$), y ausencia de degradación en el rendimiento de la vista del propietario.
+  - **Métricas de Salud (Do No Harm):** Latencia de carga del mapa y endpoints de telemetría (< 2 s), tasa de errores HTTP 400/500 en consultas IoT ($< 1\%$), y ausencia de degradación en el rendimiento de la vista del propietario.
 - **Condiciones (Conditions - Delimitación Poblacional):**
   - **Inclusión:** Usuarios con rol `ROLE_OWNER` que mantengan al menos una reserva activa en curso durante la ventana de observación.
   - **Exclusión:** Reservas canceladas antes de iniciar el viaje, vehículos sin flujo de telemetría activo o pruebas internas QA.
 - **Escala y Método (Scale & Rigor):**
-  - **Muestra y Granularidad:** $N = 300$ reservas activas monitoreadas con granularidad a nivel de sesión de propietario y reserva.
+  - **Muestra y Granularidad:** N = 300 reservas activas monitoreadas con granularidad a nivel de sesión de propietario y reserva.
   - **Ventana Temporal:** 30 días continuos.
   - **Método:** Estudio observacional correlacional y analítica de telemetría (logs de eventos en Angular/GA4 + registros de telemetría IoT e incidencias en backend).
     
