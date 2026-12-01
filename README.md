@@ -4845,37 +4845,37 @@ El estado actual del mercado de alquiler de vehículos en el Perú se caracteriz
 
 ### 8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims
 
-A partir del Lean UX Process (sección 1.2.2), se identificaron los siguientes elementos como material base para la experimentación:
+**A. Ideas (Ideas & Solution Concepts):**
 
-**1. Assumptions (Suposiciones):**
+- Verificación estricta de identidad (DNI/Licencia) y roles diferenciados (ROLE_OWNER / ROLE_RENTER).
 
- - Confianza: Los arrendatarios valoran más un sistema de reputación y perfiles verificados que un precio ligeramente inferior ofrecido en canales informales.
+- Monitoreo telemático IoT en tiempo real (GPS, odómetro, velocidad y combustible).
 
- - Seguridad del Propietario: Los propietarios estarán dispuestos a listar sus vehículos si cuentan con herramientas de monitoreo (IoT) y un sistema de contratos digitales que les brinde respaldo legal.
+- Sistema bidireccional de reseñas y calificaciones (1 a 5 estrellas) posterior al alquiler.
 
- - Adopción: La interfaz de la plataforma será lo suficientemente intuitiva como para que los usuarios migren desde sus métodos tradicionales (Facebook Marketplace, WhatsApp) a RentiCar.
+- Cálculo automático de tarifas por rango de fechas con retención digital de garantía.
 
-**2. Knowledge Gaps (Brechas de Conocimiento):**
+**B. Claims (Afirmaciones del Producto):**
 
- - No se conoce el grado de influencia que tiene la presencia de telemetría IoT en la decisión final del propietario para alquilar su auto.
+- "El registro con verificación de roles y contratos digitales incrementa la disposición de los propietarios a publicar sus unidades en un 40%."
 
- - Se desconoce la tarifa mínima (comisión) que los propietarios están dispuestos a pagar por la seguridad y visibilidad que ofrece la plataforma.
+- "La integración de telemetría IoT en tiempo real brinda tranquilidad patrimonial al 90% de los arrendadores durante el servicio."
 
- - No está claro qué tan dispuestos están los arrendatarios a pagar una tarifa premium por un seguro de cobertura total ofrecido dentro de la plataforma.
+- "El filtro por marca y cálculo automático de tarifas reduce el tiempo promedio de reserva a menos de 5 minutos."
 
-**3. Ideas:**
+**C. Assumptions (Premisas y Supuestos Subyacentes):**
 
- - Implementar un sistema de calificaciones bidireccional (propietario a arrendatario y viceversa) para fomentar la responsabilidad.
+- Seguridad Jurídica y Tecnológica: Los propietarios de Lima Metropolitana confiarán sus vehículos a terceros si cuentan con trazabilidad GPS y respaldo contractual digital.
 
- - Ofrecer un panel de control con telemetría en tiempo real (ubicación GPS, nivel de combustible) como diferenciador clave.
+- Adopción Digital: Tanto arrendadores como arrendatarios (25–45 años) prefieren la confirmación inmediata en plataforma web/móvil frente a acuerdos informales por WhatsApp o Facebook Marketplace.
 
- - Integrar contratos digitales automáticos al confirmar una reserva.
+**D. Knowledge Gaps (Vacíos de Conocimiento - Unknown Unknowns):**
 
-**4. Claims (Declaraciones):**
+- Tasa de Abandono del Propietario: ¿Por qué y en qué etapa los propietarios pausan o dan de baja sus vehículos tras publicar por primera vez?
 
- - RentiCar formalizará el mercado de alquiler de vehículos en Perú, reduciendo el fraude y aumentando la confianza.
+- Sensibilidad al Depósito / Comisión: ¿Qué esquema de garantía o comisión maximiza la conversión de reservas sin ahuyentar a los arrendatarios?
 
- - La digitalización del proceso de reserva y contrato reducirá significativamente el tiempo de gestión para ambas partes. 
+- Fricción por Validación: ¿En qué paso del onboarding (carga de documentos vs. datos del vehículo) ocurre la mayor caída de registros?
 
 ### 8.1.3. Experiment-Ready Questions
 
