@@ -4966,6 +4966,55 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
   * **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral $N$ y la ventana de 30 días.
   * **Método:** Prueba A/B controlada en aplicación Web/Móvil.
 
+### Experiment Card 3 (Prioridad 3) — Q2: Impacto del Indicador Visual de Telemetría IoT Activa
+
+#### Anverso (Front Side)
+* **Pregunta (Question):** ¿Qué impacto tiene mostrar un indicador visual de "Telemetría IoT Activa" en la ficha del vehículo sobre la tasa de solicitudes de reserva aprobadas por el propietario?
+* **Motivación (Why):** Los propietarios temen el mal uso o robo de sus unidades; evidenciar explícitamente que el monitoreo GPS y de sensores está activo debe reducir su resistencia al aprobar solicitudes.
+* **Lo Más Simple Útil (What):** Incorporar una insignia destacada de "Monitoreo IoT Activo (GPS + Velocidad)" en el detalle de la solicitud de reserva y en la ficha del vehículo frente a la vista estándar sin indicador explícito.
+* **Hipótesis Alternativa ($H_1$):** Mostrar el indicador visual de "Telemetría IoT Activa" incrementará la tasa de aprobación de solicitudes de reserva (`PUT /api/v1/bookings/{bookingId}/confirm`) por parte de los arrendadores en un 20% relativo frente a la interfaz sin el indicador visual.
+* **Hipótesis Nula ($H_0$):** La presencia del indicador visual de "Telemetría IoT Activa" no producirá diferencias estadísticamente significativas en la tasa de aprobación de solicitudes ($p \ge \alpha$).
+
+#### Reverso (Reverse Side)
+* **Medidas (Measures):**
+  * **Métrica Primaria Representativa:** Tasa de aprobación de solicitudes de reserva (% de solicitudes `PENDING` transicionadas a `CONFIRMED` sobre el total recibido).
+  * **Métricas de Salud (Do No Harm):** Tiempo promedio de respuesta del propietario ante una solicitud ($< 6$ horas), tasa de cancelación posterior a la confirmación ($< 3\%$).
+* **Condiciones (Conditions):**
+  * **Control (A):** Vista estándar de gestión de solicitudes (`GET /api/v1/bookings/my-requests`) sin distintivo explícito de telemetría IoT activa.
+  * **Tratamiento (B):** Vista con insignia visual de "Telemetría IoT Activa" y resumen de última conexión satelital verificada (`GET /api/v1/telemetry/vehicle/{vehicleId}/latest`).
+  * **Población:** Arrendadores (`ROLE_OWNER`) con al menos un vehículo en estado `AVAILABLE` y una solicitud recibida.
+* **Escala y Método (Scale & Rigor):**
+  * **Significancia ($\alpha$):** $0.05$ (5% probabilidad de Error Tipo I).
+  * **Poder Estadístico ($1 - \beta$):** $0.80$ (80% probabilidad de detectar el efecto real).
+  * **Efecto Mínimo Detectable (MDE):** $15\%$ relativo sobre la tasa base de aprobación.
+  * **Tamaño Muestral ($N$):** $950$ solicitudes evaluadas por variante ($N_{total} = 1,900$).
+  * **Regla de No-Peeking:** Evaluación estadística congelada hasta alcanzar el tamaño muestral $N$ y cumplir la ventana de 30 días.
+  * **Método:** Prueba A/B de interfaz (*UI Feature Flag*) en aplicación Web (Angular) y Móvil (Android Kotlin).
+
+### Experiment Card 4 (Prioridad 4) — Q5: Visibilidad de Reseñas Verificadas en el Catálogo
+
+#### Anverso (Front Side)
+* **Pregunta (Question):** ¿Qué efecto produce mostrar las reseñas verificadas (1 a 5 estrellas) en la tarjeta principal del catálogo frente a ocultarlas hasta el detalle del vehículo sobre la tasa de clics (CTR) hacia reserva?
+* **Motivación (Why):** Validar si la prueba social inmediata en el catálogo principal acelera el descubrimiento de opciones confiables y aumenta la intención de alquiler.
+* **Lo Más Simple Útil (What):** Renderizar el promedio de estrellas y contador de reseñas (`GET /api/v1/reviews/vehicle/{vehicleId}`) directamente en la tarjeta de vehículo del catálogo (`GET /api/v1/vehicles`) frente a mostrarlas únicamente dentro de la vista de detalle.
+* **Hipótesis Alternativa ($H_1$):** Exponer la calificación promedio en estrellas y cantidad de reseñas en la tarjeta principal del catálogo incrementará el CTR hacia el botón de reserva en un 18% relativo frente a ocultarlas hasta la ficha detallada.
+* **Hipótesis Nula ($H_0$):** Mostrar las calificaciones en la tarjeta principal del catálogo no generará un incremento estadísticamente significativo en el CTR hacia reserva ($p \ge \alpha$).
+
+#### Reverso (Reverse Side)
+* **Medidas (Measures):**
+  * **Métrica Primaria Representativa:** *Click-Through Rate* (CTR) hacia el flujo de reserva (% de sesiones en catálogo que hacen clic en "Reservar" o acceden al formulario de fechas).
+  * **Métricas de Salud (Do No Harm):** Tasa de concentración de clics (evitar que el 90% del tráfico se concentre en solo 3 autos dejando sin visibilidad a vehículos nuevos sin reseñas), tasa de rebote en ficha de detalle.
+* **Condiciones (Conditions):**
+  * **Control (A):** Tarjeta de vehículo en catálogo mostrando únicamente foto, marca, modelo, año y tarifa diaria (`dailyPrice`).
+  * **Tratamiento (B):** Tarjeta de vehículo enriquecida con insignia de calificación promedio (1–5 estrellas) y número de alquileres verificados (o etiqueta "Nuevo en RentiCar" si aún no tiene reseñas).
+* **Escala y Método (Scale & Rigor):**
+  * **Significancia ($\alpha$):** $0.05$.
+  * **Poder Estadístico ($1 - \beta$):** $0.80$.
+  * **Efecto Mínimo Detectable (MDE):** $15\%$ relativo sobre el CTR base.
+  * **Tamaño Muestral ($N$):** $1,400$ usuarios únicos por variante ($N_{total} = 2,800$).
+  * **Ventana Temporal y No-Peeking:** 30 días continuos sin detención anticipada.
+  * **Método:** Prueba A/B de UI en el catálogo público web y móvil.
+
 ## 8.2. Experiment Design
 
 Esta fase consiste en detallar el diseño técnico de los experimentos que surgen de las Experiment-Ready Questions de la sección anterior. Se busca así construir un marco metodológico sólido que permita confirmar o descartar las hipótesis críticas del negocio con significancia estadística.
