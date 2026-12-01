@@ -4901,27 +4901,24 @@ Se dividen rigurosamente entre Belief-led —requieren $H_1$ y $H_0$— y Explor
 
 - Q10 (WHAT) - Belief-led: ¿Qué impacto tiene el selector de idioma (ES/EN) en la Landing Page sobre la tasa de registro de visitantes internacionales o turistas?
 
-### 8.1.4. Question Backlog
+### 8.1.4. Question Prioritization Matrix (Matriz de Priorización XDPD)
 
-Priorizando las preguntas según su impacto en el modelo de negocio, se estableció el siguiente backlog:
+Fórmula aplicada: $S_{total} = C + R + I + IN$ (escala discreta de 1 a 5).
 
-| Prioridad | ID | Pregunta(Experiment-Ready Question) |
-| --------- | -- | ----------------------------------- |
-| **Alta** | *Q1* | ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados? |
-| **Alta** | *Q4* | ¿Incrementará la implementación de filtros de búsqueda (marca, precio, fechas) la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista? | 
-| **Media** | *Q2* | ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio? |
-| **Baja** | *Q3* | ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños? |
+Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo ($R$); si persiste, mayor Impacto ($I$).
 
-Para priorizar las preguntas de experimentación, se utilizó un enfoque de scoring basado en cuatro criterios: Confianza (C), Riesgo (R), Impacto (I) e Interés (IN). Cada criterio se evaluó en una escala del 1 al 5, donde 5 representa el valor más alto. El puntaje total se calculó como la suma de los cuatro criterios, y la prioridad se asignó en orden descendente. Adicionalmente, se definió un criterio de desempate en caso de puntajes iguales.
-
-Tabla de Priorización del Backlog de Preguntas
-
-| ID | Pregunta Corta | Confianza (C) | Riesgo (R) | Impacto (I) | Interés (IN) | Total (S_total) | Prioridad | Criterio de Orden / Desempate |
-| -- | -------------- | ------------- | ---------- | ----------- | ------------ | --------------- | --------- | ----------------- |
-| Q1 | ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados? | 3 | 5 | 5 | 5 | 18 | 1 | Mayor puntaje total absoluto. |
-| Q4 | ¿Incrementará la implementación de filtros de búsqueda (marca, precio, fechas) la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista? | 3 | 4 | 5 | 5 | 17 | 2 | Empate a 17. Mayor R = 4. |
-| Q2 | ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio? | 2 | 5 | 5 | 4 | 16 | 3 | Empate a 16. Mayor R = 5. |
-| Q3 | ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños? | 3 | 4 | 4 | 4 | 15 | 4 | Empate a 15. Mayor R = 4. |
+| ID | Pregunta Corta | Confianza (C) | Riesgo (R) | Impacto (I) | Interés (IN) | Total ($S_{total}$) | Prioridad | Criterio de Orden / Desempate |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Q1 | Abandono de publicación del propietario (Why) | 2 | 5 | 5 | 5 | 17 | 1 | Mayor puntaje absoluto. |
+| Q3 | Respaldo digital vs. depósito tradicional (How) | 2 | 5 | 5 | 4 | 16 | 2 | Empate 16. Mayor $R=5$, mayor $I=5$. |
+| Q2 | Impacto de indicador Telemetría IoT activa (What) | 2 | 5 | 4 | 5 | 16 | 3 | Empate 16. Mayor $R=5$, segundo $I=4$. |
+| Q5 | Visibilidad de reseñas en catálogo (What) | 3 | 4 | 5 | 4 | 16 | 4 | Empate 16. Menor $R=4$. |
+| Q8 | Cálculo automático y tiempo de reserva (How) | 2 | 5 | 4 | 4 | 15 | 5 | Empate 15. Mayor $R=5$. |
+| Q7 | Notificación push vs. correo en aprobación (When) | 3 | 4 | 4 | 4 | 15 | 6 | Empate 15. Segundo $R=4$. |
+| Q4 | Conversión por perfil de arrendatario (Who) | 3 | 3 | 4 | 5 | 15 | 7 | Empate 15. Menor $R=3$. |
+| Q6 | Distritos y categorías con demanda insatisfecha (Where) | 2 | 4 | 4 | 3 | 13 | 8 | Puntuación única. |
+| Q10 | Selector i18n (ES/EN) en conversión de turistas (What) | 3 | 3 | 3 | 3 | 12 | 9 | Empate 12. Mayor $R=3$. |
+| Q9 | Frecuencia de consulta IoT vs. incidencias (When) | 4 | 2 | 3 | 3 | 12 | 10 | Empate 12. Menor $R=2$. |
 
 ### 8.1.5. Experiment Cards
 
