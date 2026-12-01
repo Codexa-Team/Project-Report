@@ -4966,6 +4966,118 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
   * **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral $N$ y la ventana de 30 días.
   * **Método:** Prueba A/B controlada en aplicación Web/Móvil.
 
+
+
+### Experiment Card 6 (Prioridad 6) — Q7: Notificación Push vs. Correo en Aprobación
+
+#### Anverso (Front Side)
+- **Pregunta (Question):** ¿Cuándo logran los arrendadores mayor tasa de aceptación de solicitudes: con notificaciones push inmediatas en app móvil o mediante confirmación por correo electrónico?
+- **Motivación (Why):** Si el propietario no responde a tiempo a una solicitud de reserva, el arrendatario abandona el flujo o busca alternativas fuera de la plataforma, reduciendo la conversión y la liquidez de RentiCar.
+- **Lo Más Simple Útil (What):** Prueba A/B en el flujo de solicitudes de reserva donde un grupo recibe notificación push inmediata en la app móvil y el otro recibe confirmación por correo electrónico, manteniendo idéntica la vista de revisión y aprobación de la solicitud.
+- **Hipótesis Alternativa ($H_1$):** Enviar notificaciones push inmediatas en la app móvil incrementará la tasa de aceptación de solicitudes de reserva por parte de los arrendadores en un 20% relativo frente al envío por correo electrónico.
+- **Hipótesis Nula ($H_0$):** El canal de notificación (notificación push en app móvil vs. correo electrónico) no generará diferencias estadísticamente significativas en la tasa de aceptación de solicitudes de reserva ($p \ge \alpha$).
+
+#### Reverso (Reverse Side)
+- **Medidas (Measures):**
+  - **Métrica Primaria Representativa:** Tasa de aceptación de solicitudes (% de solicitudes de reserva recibidas que son aprobadas por el propietario dentro de la ventana de evaluación).
+  - **Métricas de Salud (Do No Harm):** Tasa de solicitudes expiradas o sin respuesta, tasa de rechazos rápidos/accidentales, y tasa de desactivación de notificaciones push o bajas de alerta.
+- **Condiciones (Conditions - Delimitación Poblacional):**
+  - **Inclusión:** Usuarios con rol `ROLE_OWNER` que cuenten con al menos un vehículo activo y reciban una solicitud de reserva pendiente en la ventana del experimento.
+  - **Exclusión:** Cuentas inactivas/suspendidas, solicitudes canceladas por el arrendatario antes de ser vistas o pruebas internas QA.
+- **Escala y Método (Scale & Rigor):**
+  - **Significancia ($\alpha$):** $0.05$ (5% de probabilidad de Error Tipo I).
+  - **Poder Estadístico ($1 - \beta$):** $0.80$ (80% de probabilidad de detectar un efecto real).
+  - **Efecto Mínimo Detectable (MDE):** $20\%$ relativo sobre la tasa base de aceptación de solicitudes.
+  - **Muestra y Granularidad:** $N = 800$ solicitudes elegibles por variante ($N_{total} = 1,600$) o el volumen equivalente alcanzado en la ventana definida con asignación aleatoria equilibrada entre A y B.
+  - **Ventana Temporal:** 30 días continuos.
+  - **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral $N$ y la ventana temporal definida.
+  - **Método:** Prueba A/B controlada en aplicación Web/Móvil + servicio de notificaciones (con telemetría de eventos en Angular/GA4 y backend).
+
+### Experiment Card 7 (Prioridad 7) — Q4: Conversión y Cancelación por Perfil de Arrendatario
+
+#### Anverso (Front Side)
+- **Pregunta (Question):** ¿Qué segmento de arrendatarios (usuarios recurrentes de fin de semana vs. usuarios corporativos/laborales) presenta mayor tasa de finalización de reservas y menor tasa de cancelación?
+- **Motivación (Why):** Identificar qué perfil de conductor genera mayor retención y cumplimiento permite enfocar campañas de adquisición y ajustar la disponibilidad de flota en RentiCar.
+- **Lo Más Simple Útil (What):** Selector opcional de motivo de viaje (ocio/fin de semana vs. trabajo/corporativo) en el flujo de reserva (`POST /api/v1/bookings`) combinado con análisis de cohortes de historial de reservas.
+- **Hipótesis (Hypothesis):** SIN HIPÓTESIS. Pregunta Exploratoria. Se busca descubrir patrones reales de comportamiento y cumplimiento por segmento de usuario sin introducir sesgos previos (*lurking beliefs*).
+
+#### Reverso (Reverse Side)
+- **Medidas (Measures):**
+  - **Métrica Primaria Representativa:** Tasa de finalización (`COMPLETED`) y tasa de cancelación (`CANCELLED`) segmentadas por perfil de arrendatario (fin de semana vs. corporativo/laboral).
+  - **Métricas de Salud (Do No Harm):** Tasa de completación del formulario de reserva sin caída frente al flujo base ($< 2\%$ de abandono adicional), tasa de respuesta del selector de perfil ($> 70\%$).
+- **Condiciones (Conditions - Delimitación Poblacional):**
+  - **Inclusión:** Usuarios con rol `ROLE_RENTER` que generen al menos una solicitud de reserva válida durante la ventana de observación.
+  - **Exclusión:** Reservas rechazadas por falta de disponibilidad del propietario o registros de pruebas internas QA.
+- **Escala y Método (Scale & Rigor):**
+  - **Muestra y Granularidad:** $N = 600$ reservas registradas segmentadas por cohorte de usuario (`ROLE_RENTER`).
+  - **Ventana Temporal:** 30 días continuos.
+  - **Método:** Estudio observacional de cohortes y analítica de comportamiento (eventos en Angular/GA4 + consultas sobre historial de reservas en backend).
+
+ ### Experiment Card 8 (Prioridad 8) — Q6: Distritos y Categorías con Demanda Insatisfecha
+
+#### Anverso (Front Side)
+- **Pregunta (Question):** ¿En qué distritos de Lima Metropolitana y qué categorías de vehículos (Sedán económico, SUV, Eléctrico/Híbrido) se concentra la mayor demanda orgánica de búsqueda sin oferta disponible?
+- **Motivación (Why):** Conocer dónde y en qué categorías existe demanda real sin oferta permite priorizar la captación de propietarios y vehículos en zonas clave de Lima Metropolitana.
+- **Lo Más Simple Útil (What):** Registro de eventos de búsqueda y filtrado (`GET /api/v1/vehicles`) que retornan cero o baja disponibilidad por distrito de Lima Metropolitana y categoría (Sedán económico, SUV, Eléctrico/Híbrido), acompañado de un aviso sugerente no intrusivo para ampliar fechas o recibir alertas.
+- **Hipótesis (Hypothesis):** SIN HIPÓTESIS. Pregunta Exploratoria. Se busca identificar patrones geográficos y de categoría de demanda insatisfecha sin forzar supuestos previos (*lurking beliefs*).
+
+#### Reverso (Reverse Side)
+- **Medidas (Measures):**
+  - **Métrica Primaria Representativa:** Distribución y ranking de búsquedas/consultas sin oferta disponible cruzadas por distrito de Lima Metropolitana y categoría de vehículo (Sedán económico, SUV, Eléctrico/Híbrido).
+  - **Métricas de Salud (Do No Harm):** Tasa de rebote o abandono inmediato tras una búsqueda sin resultados, y latencia/tasa de errores HTTP 400/500 en el endpoint de búsqueda.
+- **Condiciones (Conditions - Delimitación Poblacional):**
+  - **Inclusión:** Consultas de búsqueda o aplicación de filtros de ubicación/categoría en Web o Móvil dentro de Lima Metropolitana durante la ventana del estudio.
+  - **Exclusión:** Consultas automatizadas/bots, búsquedas fuera del ámbito objetivo si no aplican o pruebas internas QA.
+- **Escala y Método (Scale & Rigor):**
+  - **Muestra y Granularidad:** $N = 1,000$ eventos de búsqueda/filtrado elegibles agregados por distrito, categoría y sesión/usuario.
+  - **Ventana Temporal:** 30 días continuos.
+  - **Método:** Estudio observacional de telemetría y analítica de producto (eventos en Angular/GA4 + logs de búsqueda en backend).
+
+ ### Experiment Card 9 (Prioridad 9) — Q10: Selector i18n (ES/EN) en Conversión de Turistas
+
+#### Anverso (Front Side)
+- **Pregunta (Question):** ¿Qué impacto tiene el selector de idioma (ES/EN) en la Landing Page sobre la tasa de registro de visitantes internacionales o turistas?
+- **Motivación (Why):** Facilitar la comprensión de la propuesta de valor y del flujo en inglés puede reducir la barrera idiomática para visitantes internacionales o turistas interesados en alquilar vehículos en RentiCar.
+- **Lo Más Simple Útil (What):** Prueba A/B en la Landing Page de RentiCar donde un grupo dispone del selector de idioma (`i18n` ES/EN) visible en la cabecera y el otro mantiene únicamente la vista base en español sin selector.
+- **Hipótesis Alternativa ($H_1$):** Habilitar el selector de idioma (`ES/EN`) en la Landing Page incrementará la tasa de registro de visitantes internacionales o turistas en un 20% relativo frente a la versión solo en español.
+- **Hipótesis Nula ($H_0$):** La disponibilidad del selector de idioma (`ES/EN`) en la Landing Page no generará diferencias estadísticamente significativas en la tasa de registro de visitantes internacionales o turistas ($p \ge \alpha$).
+
+#### Reverso (Reverse Side)
+- **Medidas (Measures):**
+  - **Métrica Primaria Representativa:** Tasa de registro completado (% de sesiones de visitantes internacionales/turistas en la Landing Page que completan el registro de cuenta).
+  - **Métricas de Salud (Do No Harm):** Tasa de rebote general de la Landing Page, tiempo de carga de la página sin degradación perceptible y tasa de registro de usuarios en español sin caída significativa.
+- **Condiciones (Conditions - Delimitación Poblacional):**
+  - **Inclusión:** Sesiones de visitantes internacionales o turistas en la Landing Page de RentiCar (identificados por configuración de idioma/región del navegador o selección de inglés en el grupo de tratamiento) durante la ventana del experimento.
+  - **Exclusión:** Tráfico de bots/crawlers, sesiones internas del equipo o pruebas QA.
+- **Escala y Método (Scale & Rigor):**
+  - **Significancia ($\alpha$):** $0.05$ (5% de probabilidad de Error Tipo I).
+  - **Poder Estadístico ($1 - \beta$):** $0.80$ (80% de probabilidad de detectar un efecto real).
+  - **Efecto Mínimo Detectable (MDE):** $20\%$ relativo sobre la tasa base de registro del segmento objetivo.
+  - **Muestra y Granularidad:** $N = 500$ sesiones elegibles por variante ($N_{total} = 1,000$) o el volumen acumulado en la ventana temporal definida con asignación aleatoria equilibrada entre A y B.
+  - **Ventana Temporal:** 30 días continuos.
+  - **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral $N$ y la ventana temporal definida.
+  - **Método:** Prueba A/B controlada en la Landing Page de RentiCar (con telemetría de eventos en Angular/GA4).
+
+ ### Experiment Card 10 (Prioridad 10) — Q9: Frecuencia de Consulta IoT vs. Incidencias
+
+#### Anverso (Front Side)
+- **Pregunta (Question):** ¿Con qué frecuencia los arrendadores consultan el panel de telemetría IoT en tiempo real durante una reserva activa y qué correlación existe con reportes de incidencias?
+- **Motivación (Why):** Comprender cómo y cuándo los propietarios monitorean sus vehículos en ruta permite optimizar las alertas preventivas y priorizar mejoras en el módulo de telemetría IoT de RentiCar.
+- **Lo Más Simple Útil (What):** Instrumentación de eventos de visualización y actualización del panel de telemetría en tiempo real (`GET /api/v1/telemetry/vehicle/{id}/latest` y vista en mapa Leaflet) cruzada con el registro de reportes o incidencias ocurridas durante alquileres activos.
+- **Hipótesis (Hypothesis):** SIN HIPÓTESIS. Pregunta Exploratoria. Se busca descubrir patrones reales de frecuencia de monitoreo y su asociación con incidencias sin forzar supuestos previos (*lurking beliefs*).
+
+#### Reverso (Reverse Side)
+- **Medidas (Measures):**
+  - **Métrica Primaria Representativa:** Frecuencia media de consultas al panel de telemetría IoT por reserva activa y coeficiente de correlación entre nivel de monitoreo y tasa de incidencias reportadas.
+  - **Métricas de Salud (Do No Harm):** Latencia de carga del mapa y endpoints de telemetría ($< 2\text{ s}$), tasa de errores HTTP 400/500 en consultas IoT ($< 1\%$), y ausencia de degradación en el rendimiento de la vista del propietario.
+- **Condiciones (Conditions - Delimitación Poblacional):**
+  - **Inclusión:** Usuarios con rol `ROLE_OWNER` que mantengan al menos una reserva activa en curso durante la ventana de observación.
+  - **Exclusión:** Reservas canceladas antes de iniciar el viaje, vehículos sin flujo de telemetría activo o pruebas internas QA.
+- **Escala y Método (Scale & Rigor):**
+  - **Muestra y Granularidad:** $N = 300$ reservas activas monitoreadas con granularidad a nivel de sesión de propietario y reserva.
+  - **Ventana Temporal:** 30 días continuos.
+  - **Método:** Estudio observacional correlacional y analítica de telemetría (logs de eventos en Angular/GA4 + registros de telemetría IoT e incidencias en backend).
+    
 ## 8.2. Experiment Design
 
 Esta fase consiste en detallar el diseño técnico de los experimentos que surgen de las Experiment-Ready Questions de la sección anterior. Se busca así construir un marco metodológico sólido que permita confirmar o descartar las hipótesis críticas del negocio con significancia estadística.
