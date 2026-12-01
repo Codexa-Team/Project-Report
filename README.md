@@ -5216,7 +5216,7 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
     <td><strong>URL</strong></td>
     <td>
       
-  <a href="https://youtu.be/XnLEHaIMloE" target="_blank">https://youtu.be/B3n8FB8qZX8</a>
+  <a href="https://youtu.be/XnLEHaIMloE" target="_blank">https://youtu.be/XnLEHaIMloE</a>
 
   </td>
   </tr>
@@ -5262,7 +5262,7 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
     <td><strong>URL</strong></td>
     <td>
       
-  <a href="https://youtu.be/buCsIQXu95E" target="_blank">https://youtu.be/UtvLuMLGYto</a>
+  <a href="https://youtu.be/buCsIQXu95E" target="_blank">https://youtu.be/buCsIQXu95E</a>
 
   </td>
   </tr>
@@ -5345,7 +5345,7 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
     <td><strong>URL</strong></td>
     <td>
       
-  <a href="https://youtu.be/pra1C1ByuME" target="_blank">https://youtu.be/B3n8FB8qZX8</a>
+  <a href="https://youtu.be/pra1C1ByuME" target="_blank">https://youtu.be/pra1C1ByuME</a>
 
   </td>
   </tr>
@@ -5391,7 +5391,7 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
     <td><strong>URL</strong></td>
     <td>
       
-  <a href="https://youtu.be/fJwpxEVryro" target="_blank">https://youtu.be/UtvLuMLGYto</a>
+  <a href="https://youtu.be/fJwpxEVryro" target="_blank">https://youtu.be/fJwpxEVryro</a>
 
   </td>
   </tr>
