@@ -4879,15 +4879,27 @@ El estado actual del mercado de alquiler de vehículos en el Perú se caracteriz
 
 ### 8.1.3. Experiment-Ready Questions
 
-De las brechas de conocimiento, se formularon las siguientes preguntas listas para experimentación:
+Se dividen rigurosamente entre Belief-led —requieren $H_1$ y $H_0$— y Exploratory —sin hipótesis previa para evitar sesgos de confirmación.
 
-- Q1 (Confianza/Cliente): ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados?
+- Q1 (WHY) - Exploratory: ¿Por qué los propietarios registrados abandonan el flujo de publicación o desactivan sus vehículos antes de completar su primer alquiler exitoso?
 
-- Q2 (Valor/Propietario): ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio?
+- Q2 (WHAT) - Belief-led: ¿Qué impacto tiene mostrar un indicador visual de "Telemetría IoT Activa" en la ficha del vehículo sobre la tasa de solicitudes de reserva aprobadas por el propietario?
 
-- Q3 (Retención/Propietario): ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños?
+- Q3 (HOW) - Belief-led: ¿Cómo afecta el reemplazo del depósito en efectivo tradicional por un respaldo contractual digital verificado a la tasa de conversión de reserva del arrendatario?
 
-- Q4 (Adopción/Cliente): ¿Incrementará la implementación de filtros de búsqueda por marca, precio y fechas la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista?
+- Q4 (WHO) - Belief-led: ¿Qué segmento de arrendatarios (usuarios recurrentes de fin de semana vs. usuarios corporativos/laborales) presenta mayor tasa de finalización de reservas y menor tasa de cancelación?
+
+- Q5 (WHAT) - Belief-led: ¿Qué efecto produce mostrar las reseñas verificadas (1 a 5 estrellas) en la tarjeta principal del catálogo frente a ocultarlas hasta el detalle del vehículo sobre la tasa de clics (CTR) hacia reserva?
+
+- Q6 (WHERE) - Exploratory: ¿En qué distritos de Lima Metropolitana y qué categorías de vehículos (Sedán económico, SUV, Eléctrico/Híbrido) se concentra la mayor demanda orgánica de búsqueda sin oferta disponible?
+
+- Q7 (WHEN) - Belief-led: ¿Cuándo logran los arrendadores mayor tasa de aceptación de solicitudes: con notificaciones push inmediatas en app móvil o mediante confirmación por correo electrónico?
+
+- Q8 (HOW) - Belief-led: ¿Cómo influye el cálculo automático de tarifa total con desglose transparente en el tiempo promedio de completación del flujo de reserva?
+
+- Q9 (WHEN) - Exploratory: ¿Con qué frecuencia los arrendadores consultan el panel de telemetría IoT en tiempo real durante una reserva activa y qué correlación existe con reportes de incidencias?
+
+- Q10 (WHAT) - Belief-led: ¿Qué impacto tiene el selector de idioma (ES/EN) en la Landing Page sobre la tasa de registro de visitantes internacionales o turistas?
 
 ### 8.1.4. Question Backlog
 
