@@ -5077,55 +5077,24 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
   - **Muestra y Granularidad:** N = 300 reservas activas monitoreadas con granularidad a nivel de sesión de propietario y reserva.
   - **Ventana Temporal:** 30 días continuos.
   - **Método:** Estudio observacional correlacional y analítica de telemetría (logs de eventos en Angular/GA4 + registros de telemetría IoT e incidencias en backend).
-    
+
+### 8.1.6. Resumen de Parámetros de Diseño y Rigor Experimental
+
+| Criterio Metodológico | Estándar Aplicado en el Plan XDPD de RentiCar |
+| :--- | :--- |
+| **Probar vs. Validar** | Evaluaciones neutrales mediante hipótesis explícitas ($H_1$ y $H_0$) en todas las preguntas *Belief-led* (Q2, Q3, Q4, Q5, Q7, Q8, Q10). |
+| **Preguntas Exploratorias** | Ausencia obligatoria de $H_1/H_0$ en Q1, Q6 y Q9 para evitar sesgos de confirmación (*lurking beliefs*) y bucles método-pregunta. |
+| **Métricas de Salud** | Inclusión de métricas de resguardo (*Do No Harm*) en las 10 Experiment Cards para proteger la integridad del marketplace P2P. |
+| **Certeza Estadística** | Nivel de significancia $\alpha = 0.05$ (5% Error Tipo I) y poder estadístico $1 - \beta$ entre $0.80$ y $0.85$ (80%–85%). |
+| **Tamaño de Muestra ($N$)** | Calculado previamente según $\alpha$, $1 - \beta$ y el Efecto Mínimo Detectable (MDE) específico de cada experimento. |
+| **Regla de No-Peeking** | Congelamiento estricto del análisis estadístico hasta alcanzar el tamaño muestral $N$ y la ventana temporal definida (30 a 45 días). |
+| **Lo Más Simple Útil** | Separación clara entre el objeto de indagación (intervención mínima observable) y la implementación técnica completa. |
+
 ## 8.2. Experiment Design
 
 Esta fase consiste en detallar el diseño técnico de los experimentos que surgen de las Experiment-Ready Questions de la sección anterior. Se busca así construir un marco metodológico sólido que permita confirmar o descartar las hipótesis críticas del negocio con significancia estadística.
 
-### 8.2.1. Hypotheses
-
-A continuación, se formalizan las hipótesis nulas (H0) y alternativas (H1) para las preguntas establecidas, definiendo así la base para la validación estadística.
-
-*   **Hipótesis 1 (Adopción del Cliente - Confianza):**
-    
-    *   **Creemos que** al implementar un sistema de insignias de "Propietario Verificado" (basado en la validación de identidad y documentos) y mostrar las reseñas de forma prominente en el perfil del arrendador, los arrendatarios (Persona: Sebastián Altamirano) experimentarán una mayor confianza en la plataforma.
-        
-    *   **Resultará en** un incremento en la tasa de conversión de visitas a solicitudes de reserva, reduciendo la percepción de riesgo asociada a los canales informales.
-        
-    *   **Sabremos que esto es cierto si** la Variante B (con insignias y reseñas destacadas) logra una tasa de conversión de "visita a perfil" a "solicitud de reserva" al menos un 20% mayor que la Variante A (perfil estándar), en un período de 14 días.
-
-*   **Hipótesis 2 (Eficiencia del Catálogo - Usabilidad):**
-    
-    *   **Creemos que** al implementar un catálogo con filtros avanzados por marca, rango de precio y fechas de disponibilidad, los arrendatarios (Persona: Gino Ábalos) podrán encontrar el vehículo deseado de manera más ágil y eficiente.
-        
-    *   **Resultará en** una reducción significativa del tiempo requerido para completar una reserva, mejorando la experiencia de usuario y disminuyendo la frustración asociada a la búsqueda manual.
-        
-    *   **Sabremos que esto es cierto si** los usuarios expuestos a la Variante B (catálogo con filtros) completan la tarea de reserva en un tiempo promedio al menos un 30% menor que el Grupo A (catálogo con búsqueda simple), durante las pruebas de usabilidad.
-
-*   **Hipótesis 3 (Captación del Propietario - Valor del IoT):**
-    
-    *   **Creemos que** al ofrecer a los propietarios de vehículos (Persona: Oriana Cáceres) una demostración interactiva del panel de monitoreo telemático IoT (visualización de GPS, odómetro y nivel de combustible), percibirán un mayor valor en la plataforma y se sentirán más seguros al momento de listar sus autos.
-        
-    *   **Resultará en** un incremento en la tasa de publicación de vehículos, ya que el IoT mitiga el miedo al mal uso o robo del patrimonio.
-        
-    *   **Sabremos que esto es cierto si** el Grupo B (expuesto a la funcionalidad IoT) presenta una Tasa de Publicación al menos un 25% superior a la del Grupo A (sin la funcionalidad), y si la percepción de seguridad reportada es de 4 o superior en una escala de 1 a 5.
-
-*   **Hipótesis 4 (Retención del Propietario - Ecosistema de Seguridad):**
-    
-    *   **Creemos que** al proporcionar a los propietarios un paquete de "Protección RentiCar" (que incluye un seguro de cobertura de daños y un canal de soporte prioritario para disputas), se reducirá la incertidumbre post-alquiler y se fomentará la fidelización.
-        
-    *   **Resultará en** una mayor disposición a mantener los vehículos publicados y a reactivar las publicaciones tras el primer alquiler, consolidando una oferta estable en la plataforma.
-        
-    *   **Sabremos que esto es cierto si** los propietarios expuestos al paquete de protección (Variante B) muestran una Tasa de Retención (reactivación de publicación) al menos un 15% superior a la del grupo de control (Variante A) en los 3 meses posteriores al primer alquiler.  
-
-| Hipótesis | Pregunta | Belief (Creencia) | Hypothesis (H1) | Null Hypothesis (H0) |
-| --- | --- | --- | --- | --- |
-| H1 (Adopción del Cliente - Confianza) | Q1 | La implementación de insignias de "Propietario Verificado" y reseñas destacadas aumentará la confianza de los arrendatarios. | La Tasa de Conversión (visita a reserva) será al menos un 20% mayor en los perfiles que muestran insignias y reseñas. | La implementación de insignias y reseñas no aumentará la Tasa de Conversión en un 20% o más. |
-| H2 (Eficiencia del Catálogo - Usabilidad) | Q4 | Un catálogo con filtros avanzados (marca, precio, fechas) es más eficiente y mejora la experiencia del usuario que una lista simple. | El Tiempo Promedio para completar una reserva se reducirá en al menos un 30% con el uso de filtros avanzados. | La implementación de filtros avanzados no reducirá el Tiempo Promedio para completar una reserva en un 30% (o más). |
-| H3 (Captación del Propietario - Valor del IoT) | Q2 | Los propietarios valoran las funcionalidades de monitoreo IoT como un factor clave para sentirse seguros al alquilar su vehículo. | Los propietarios expuestos a la funcionalidad de monitoreo IoT mostrarán una tasa de publicación de vehículos al menos un 25% superior que aquellos que no la conocen. | La exposición a la funcionalidad de monitoreo IoT no aumentará la tasa de publicación de vehículos en un 25% (o más). |
-| H4 (Retención del Propietario - Ecosistema de Seguridad) | Q3 | Un ecosistema de seguridad post-alquiler (seguro de daños y gestión de disputas) fidelizará a los propietarios, incentivando la republicación de sus vehículos. | Los propietarios que reciben el paquete "Protección RentiCar" presentarán una Tasa de Retención (reactivación de publicación) al menos un 15% superior a la del grupo de control en los 3 meses posteriores al primer alquiler. | La incorporación del paquete "Protección RentiCar" no incrementará la Tasa de Retención de los propietarios en un 15% (o más) durante los 3 meses posteriores al primer alquiler. |
-
-### 8.2.2. Domain Business Metrics
+### 8.2.1. Domain Business Metrics
 
 Las métricas de negocio a nivel de dominio que se verán impactadas por los experimentos son:
 
@@ -5137,103 +5106,7 @@ Las métricas de negocio a nivel de dominio que se verán impactadas por los exp
 
 *   **Tasa de Retención de Propietarios:** Porcentaje de propietarios que, tras completar su primer alquiler, publican de nuevo en la plataforma en los siguientes 3 meses.
 
-### 8.2.3. Measures
-
-Estas son las métricas de datos crudos (cuantitativas y cualitativas) que recopilaremos directamente durante el experimento para evaluar las hipótesis.
-
-*   **Para Hipótesis 1 (Confianza en Reservas - Arrendatario):**
-
-  *   Clics en el botón "Reservar" (por variante A/B).
-
-  *   Número de impresiones (vistas) del perfil del propietario.
-
-  *   Tasa de rebote en la página de la ficha del vehículo.
-
-  *   Cualitativo: Respuestas a encuestas de salida ("¿Qué tan confiable le pareció este propietario y su vehículo?").
-
-*   **Para Hipótesis 2 (Eficiencia del Catálogo - Arrendatario):**
-
-  *   Tiempo promedio (en segundos) para completar la tarea de reserva.
-
-  *   Número de clics realizados en la interfaz de búsqueda (filtros vs. lista).
-
-  *   Tasa de éxito de la tarea (porcentaje de usuarios que completan la reserva correctamente).
-
-  *   Cualitativo: Comentarios en voz alta durante las pruebas de usabilidad sobre la facilidad de uso de los filtros.
-
-*   **Para Hipótesis 3 (Captación del Propietario - Valor del IoT):**
-
-  *   Tasa de Publicación (porcentaje de usuarios que completan el formulario de publicación de un vehículo ficticio).
-
-  *   Número de propietarios que activan la opción de monitoreo IoT tras la demostración.
-
-  *   Cualitativo: Resultados de la encuesta de percepción de seguridad (escala 1-5) y la intención de listar un vehículo real en los próximos 30 días.
-
-*   **Para Hipótesis 4 (Retención del Propietario - Ecosistema de Seguridad):**
-
-  *   Tasa de Retención (porcentaje de propietarios que reactivan su publicación en los 3 meses siguientes).
-
-  *   Número de tickets de soporte relacionados con daños o disputas (por grupo).
-
-  *   Cualitativo: Net Promoter Score (NPS) obtenido tras la experiencia de alquiler y las entrevistas de seguimiento sobre la percepción del paquete "Protección RentiCar".
-
-| Question | Measure |
-| --- | --- |
-| Q1: ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados? | Cuantitativo: Clics en el botón "Reservar" por variante. Tasa de Conversión (Visita a Perfil → Solicitud). Tasa de rebote en la página del vehículo. Cualitativo: Respuestas a encuestas de salida ("¿Qué tan confiable le pareció este propietario y su vehículo?"). |
-| Q4: ¿Incrementará la implementación de filtros de búsqueda (marca, precio, fechas) la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista? | Cuantitativo: Tiempo promedio para completar la reserva (en segundos). Número de clics en la interfaz de búsqueda. Tasa de éxito de la tarea. Cualitativo: Comentarios en voz alta durante las pruebas de usabilidad sobre la facilidad de uso de los filtros. |
-| Q2: ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio? | Cuantitativo: Tasa de Publicación (porcentaje de formularios completados). Número de activaciones de la opción de monitoreo IoT. Cualitativo: Resultados de la encuesta de percepción de seguridad (escala 1-5) y la intención de listar un vehículo real en los próximos 30 días. |
-| Q3: ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños? | Cuantitativo: Tasa de Retención (reactivación de publicación en 3 meses). Número de tickets de soporte por daños o disputas. Cualitativo: Net Promoter Score (NPS) y entrevistas de seguimiento sobre la percepción del paquete "Protección RentiCar". |
-
-### 8.2.4. Conditions
-
-Definimos las condiciones del experimento (grupos de control y variantes) para aislar el impacto de los cambios introducidos en cada hipótesis, asegurando la validez de los resultados.
-
-| Experimento | Condición Experimental (Variante B) | Condición de Control (Grupo A) |
-| --- | --- | --- |
-| Experimento 1 (Confianza en Reservas - H1) | 50% de los arrendatarios visualizan el diseño To-Be: la tarjeta del vehículo incluye una insignia de "Propietario Verificado" y la calificación promedio en estrellas, con acceso directo a las reseñas destacadas. | 50% de los arrendatarios visualizan el diseño As-Is: la tarjeta del vehículo muestra únicamente la información técnica básica y el precio, sin insignias de verificación ni reseñas visibles. |
-| Experimento 2 (Eficiencia del Catálogo - H2) | 50% de los arrendatarios utilizan la versión To-Be del catálogo: una interfaz con filtros dinámicos por marca, rango de precio y fechas de disponibilidad. | 50% de los arrendatarios utilizan la versión As-Is del catálogo: una lista simple de vehículos con una barra de búsqueda de texto libre. |
-| Experimento 3 (Captación del Propietario - H3) | 50% de los propietarios son expuestos a la demostración interactiva del panel de monitoreo IoT (GPS, odómetro, combustible) antes de completar el formulario de publicación. | 50% de los propietarios completan el formulario de publicación sin la demostración interactiva del panel de monitoreo IoT, recibiendo solo información textual sobre la funcionalidad. |
-| Experimento 4 (Retención del Propietario - H4) | 50% de los propietarios que han completado un alquiler reciben el paquete "Protección RentiCar", que incluye un seguro de cobertura de daños y un canal de soporte prioritario para disputas. | 50% de los propietarios que han completado un alquiler reciben únicamente el sistema de reseñas estándar, sin acceso al paquete de protección adicional. |
-
-### 8.2.5. Scale Calculations and Decisions
-
-Para asegurar la validez estadística de los resultados, se calcularon los parámetros necesarios para cada experimento.
-
--   **Decisión de Nivel de Confianza:** 95% (p-value < 0.05).
-
--   **Decisión de Poder Estadístico:** 80%.
-
--   **Efecto Mínimo Detectable (MDE):**
-
-  -   Para H1: Se busca detectar un incremento relativo del 20% en la tasa de conversión base, estimada en un 5%.
-
-  -   Para H2: Se busca detectar una reducción relativa del 30% en el tiempo promedio de la tarea, estimado en 120 segundos.
-
-  -   Para H3: Se busca detectar un incremento relativo del 25% en la tasa de publicación base, estimada en un 15%.
-
-  -   Para H4: Se busca detectar una reducción relativa del 15% en la tasa de churn base de propietarios, estimada en un 20%.
-
--   **Cálculo de Muestra:**
-
-  -   Para H1: Se requiere un mínimo de 3,800 visitantes únicos por variante (Total: 7,600).
-
-  -   Para H2: Se requiere un mínimo de 30 participantes por grupo en las pruebas de usabilidad (Total: 60).
-
-  -   Para H3: Se requiere un mínimo de 400 propietarios por variante (Total: 800).
-
-  -   Para H4: Se requiere un mínimo de 500 propietarios por variante (Total: 1,000).
-
--   **Duración:** Los experimentos cuantitativos (H1, H3, H4) se ejecutarán durante 21 días para capturar ciclos de comportamiento completos y alcanzar el tamaño de muestra requerido.
-
-| Factor | Valor de Decisión | Justificación y Nivel |
-| --- | --- | --- |
-| Nivel de Confianza (1−α) | 95% | Ideal. Estándar de la industria para asegurar la fiabilidad de los resultados. |
-| Poder Estadístico (1−β) | 80% | Aceptable/Ideal. Mínimo requerido para reducir la posibilidad de un Falso Negativo. |
-| Efecto Mínimo Detectable (MDE) | H1: Lift relativo del 20% en TCR. H2: Reducción del 30% en tiempo. H3: Lift del 25% en TPV. H4: Reducción del 15% en Churn. | Ideal. Define el cambio mínimo que se considera valioso para el negocio. |
-| Tamaño Muestral Calculado | H1: 7,600 visitantes. H2: 60 participantes. H3: 800 propietarios. H4: 1,000 propietarios. | Ideal. Muestra calculada para validar el MDE con 95% de confianza. |
-| Duración | 21 días (H1, H3, H4); 2 semanas (H2). | Ideal. Periodo suficiente para alcanzar el tamaño de muestra y cubrir ciclos de comportamiento. |
-
-### 8.2.6. Methods Selection
+### 8.2.2. Methods Selection
 
 Para la ejecución de los experimentos, se evaluaron diversas herramientas de análisis y experimentación, seleccionando las que mejor se adaptan a los objetivos del proyecto RentiCar.
 
@@ -5246,7 +5119,7 @@ Para la ejecución de los experimentos, se evaluaron diversas herramientas de an
 
 Tras evaluar cada una de las opciones, se seleccionaron Google Analytics y Optimizely como las herramientas principales. Google Analytics permite obtener datos estadísticos relevantes y sencillos de forma gratuita, con una amplia documentación disponible. Optimizely, por su parte, facilitará la ejecución de los test A/B y la gestión de las variantes, garantizando la validez estadística de los resultados. Para la recolección de datos cualitativos, se utilizará Hotjar por su capacidad para visualizar el comportamiento del usuario y recoger feedback en el momento.
 
-### 8.2.7. Data Analytics: Goals, KPIs and Metrics Selection
+### 8.2.3. Data Analytics: Goals, KPIs and Metrics Selection
 
 El objetivo analítico es determinar si las variantes (B) producen un resultado estadísticamente superior al control (A), utilizando los KPIs definidos para cada hipótesis.
 
@@ -5257,7 +5130,7 @@ El objetivo analítico es determinar si las variantes (B) producen un resultado 
 | H3: Captación del Propietario | Determinar si la demostración del IoT influye en la decisión del propietario de publicar su vehículo. | Tasa de Publicación de Vehículos (formularios completados). | Percepción de seguridad (encuesta), Intención de listar un vehículo real. |
 | H4: Retención del Propietario | Determinar si el paquete de protección post-alquiler reduce la incertidumbre y fomenta la fidelización. | Tasa de Retención (reactivación de publicación). | Tasa de tickets de soporte por daños/disputas, NPS. |
 
-### 8.2.8. Web and Mobile Tracking Plan
+### 8.2.4. Web and Mobile Tracking Plan
 
 Para RentiCar, el objetivo es monitorear la plataforma web y móvil para validar si los cambios introducidos en la ficha de vehículos (H1) y el panel de gestión y telemetría para arrendadores (H2) generan la confianza y el valor percibido necesarios para sostener el modelo de negocio.
 
