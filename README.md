@@ -4533,6 +4533,9 @@ Panel de resumen en tiempo real de Google Analytics 4 registrando eventos base (
 
 #### 2. Monitoreo de Backend en Producción (`Prometheus` y `Grafana` en Render)
 
+Descubrimiento de servicios activo en Prometheus ([renticar-prometheus.onrender.com/service-discovery](https://renticar-prometheus.onrender.com/service-discovery)) mostrando los pools configurados `prometheus` (`1 / 1 active targets`) y `renticar-backend` (`1 / 1 active targets`) con sus etiquetas `__metrics_path__="/actuator/prometheus"`, `__scheme__="https"` y `__scrape_interval__="15s"`:
+![Service Discovery de Prometheus en Render](assets/chapter07/monitoring-prometheus-service-discovery.png)
+
 Endpoint de scraping activo en Prometheus ([renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com/targets)) validando `renticar-backend` en estado `UP` sobre `https://renticar-backend.onrender.com/actuator/prometheus`:
 ![Targets activos de RentiCar Backend en Prometheus](assets/chapter07/monitoring-prometheus-targets.png)
 
@@ -4774,13 +4777,15 @@ La captura del entorno productivo [renticar-backend.onrender.com/swagger-ui/inde
 
 Respuesta directa en producción de [renticar-backend.onrender.com/actuator/prometheus](https://renticar-backend.onrender.com/actuator/prometheus), evidenciando la exposición en formato texto OpenMetrics/Prometheus de contadores y gauges reales de `com.codexateam.platform.CodexaTeamBackendApplication`, incluyendo tiempos de arranque (`application_started_time_seconds`), ejecutores de hilos (`executor_*`) y métricas del pool de base de datos (`hikaricp_connections`, `hikaricp_connections_acquire_seconds` y `hikaricp_connections_active`).
 
-**3. Recolección de Targets y Reglas de Alerta en Prometheus (`Render`)**
+**3. Descubrimiento de Servicios, Targets y Reglas de Alerta en Prometheus (`Render`)**
+
+![Service Discovery activo en Prometheus](assets/chapter07/monitoring-prometheus-service-discovery.png)
 
 ![Targets activos en Prometheus](assets/chapter07/monitoring-prometheus-targets.png)
 
 ![Reglas de alerta evaluadas en Prometheus](assets/chapter07/monitoring-prometheus-alerts.png)
 
-Las capturas muestran en primer lugar la consola `/targets` de [renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com/targets) con el job `renticar-backend` (`1/1 up`, estado `UP`, scrape duration `68.801 ms`) recolectando cada `15s` desde `/actuator/prometheus`; y en segundo lugar la vista `/alerts` evaluando `alert_rules.yml` (`renticar_backend_alerts`), donde `ElevatedHttpErrorRate` pasa a estado **`FIRING`** cuando la tasa de respuestas `4xx`/`5xx` supera el umbral definido mientras `RentiCarBackendDown`, `HighHttpServerErrorRate` y `HighJvmHeapUsage` permanecen saludables.
+Las capturas evidencian, primero, el panel `/service-discovery` de Prometheus confirmando los dos pools activos (`prometheus` y `renticar-backend` con `1 / 1 active targets`, `__metrics_path__="/actuator/prometheus"`, `__scheme__="https"` y `__scrape_interval__="15s"`); segundo, la consola `/targets` de [renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com/targets) con `renticar-backend` en estado `UP` (`68.801 ms`); y tercero, la vista `/alerts` evaluando `alert_rules.yml` (`renticar_backend_alerts`), donde `ElevatedHttpErrorRate` pasa a estado **`FIRING`** cuando la tasa de respuestas `4xx`/`5xx` supera el umbral definido mientras `RentiCarBackendDown`, `HighHttpServerErrorRate` y `HighJvmHeapUsage` permanecen saludables.
 
 **4. Dashboard Operativo en Grafana (`11` Paneles de Monitoreo Continuo)**
 
