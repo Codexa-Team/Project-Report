@@ -4526,15 +4526,20 @@ Panel de resumen en tiempo real de Google Analytics 4 registrando eventos base (
 Endpoint de scraping activo en Prometheus ([renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com/targets)) validando `renticar-backend` en estado `UP` sobre `https://renticar-backend.onrender.com/actuator/prometheus`:
 ![Targets activos de RentiCar Backend en Prometheus](assets/chapter07/monitoring-prometheus-targets.png)
 
-Tablero operativo en Grafana ([renticar-grafana.onrender.com](https://renticar-grafana.onrender.com)) mostrando disponibilidad del backend, total de peticiones HTTP por código de respuesta, memoria Heap JVM, uso de CPU y conexiones de base de datos HikariCP:
+Gráfica temporal en Prometheus ([renticar-prometheus.onrender.com/graph](https://renticar-prometheus.onrender.com/graph)) contrastando el tráfico exitoso (`status="200"`) frente a errores HTTP controlados (`status="400"`, `status="401"` y `status="404"`):
+![Gráfica de peticiones exitosas y errores HTTP en Prometheus](assets/chapter07/monitoring-prometheus-graph-errors.png)
+
+Tablero operativo en Grafana ([renticar-grafana.onrender.com](https://renticar-grafana.onrender.com)) con series continuas de tráfico (`851` solicitudes totales y `185` errores `4xx` visibles en los paneles de tasa de errores y códigos de estado), latencia promedio HTTP, memoria Heap JVM, uso de CPU y conexiones HikariCP:
 ![Dashboard de observabilidad RentiCar en Grafana](assets/chapter07/monitoring-grafana-dashboard.png)
 
 ### 7.4.3. Alerting Pipeline Components
 
 La detección de anomalías sobre el backend Spring Boot se define en `Backend/monitoring/prometheus/alert_rules.yml` a partir de las métricas recolectadas desde `/actuator/prometheus`:
 
-- **Reglas de Alerta en Prometheus (`renticar_backend_alerts`):** Evalúa disponibilidad (`RentiCarBackendDown` cuando `up{job="renticar-backend"} == 0` por más de 1 minuto), tasa de errores de servidor (`HighHttpServerErrorRate` sobre códigos `5xx`) y saturación de memoria Heap JVM (`HighJvmHeapUsage` > 85%).
-- **Visualización en Grafana:** Consolida los indicadores de disponibilidad (`UP/DOWN`) y umbrales operativos de hilos JVM, CPU y conexiones HikariCP en tiempo real (enrutamiento automático vía Alertmanager pendiente de integración con webhooks externos).
+- **Reglas de Alerta en Prometheus (`renticar_backend_alerts`):** Evalúa disponibilidad (`RentiCarBackendDown` cuando `up{job="renticar-backend"} == 0` por más de 1 minuto), tasa sostenida de errores (`ElevatedHttpErrorRate` sobre códigos `4xx`/`5xx` > 0.05 req/s, `HighHttpServerErrorRate` sobre `5xx`) y saturación de memoria Heap JVM (`HighJvmHeapUsage` > 85%).
+- **Validación en Vivo:** Ante ráfagas de errores HTTP (`400`, `401`, `404`), la regla `ElevatedHttpErrorRate` pasa a estado **`FIRING`** en Prometheus (`/alerts`), mientras los indicadores visuales en Grafana resaltan los errores en rojo/naranja (enrutamiento automático vía Alertmanager pendiente de integración con webhooks externos).
+
+![Estado de reglas y alerta ElevatedHttpErrorRate activa en Prometheus](assets/chapter07/monitoring-prometheus-alerts.png)
 
 ### 7.4.4. Notification Pipeline Components
 
