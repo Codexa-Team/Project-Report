@@ -5039,31 +5039,6 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
   * **Regla de No-Peeking:** Evaluación congelada hasta completar $N$ sesiones válidas durante 30 días.
   * **Método:** Prueba A/B funcional instrumentada con eventos de tiempo en Google Analytics 4.
 
-### Experiment Card 6 (Prioridad 6) — Q7: Canal de Notificación en Aprobación de Solicitudes
-
-#### Anverso (Front Side)
-* **Pregunta (Question):** ¿Cuándo logran los arrendadores mayor tasa de aceptación de solicitudes: con notificaciones push inmediatas en la app móvil o mediante notificación por correo electrónico?
-* **Motivación (Why):** La demora en la respuesta del propietario provoca que el arrendatario desista o busque alternativas informales; es clave validar el canal de alerta más efectivo.
-* **Lo Más Simple Útil (What):** Enviar alertas instantáneas mediante notificación push nativa en Android (Kotlin) al crearse una reserva en estado `PENDING` frente al despacho exclusivo por correo electrónico transaccional.
-* **Hipótesis Alternativa ($H_1$):** El envío de notificaciones push inmediatas en la app móvil incrementará la tasa de aceptación de solicitudes dentro de las primeras 4 horas en un 35% relativo frente al envío exclusivo por correo electrónico.
-* **Hipótesis Nula ($H_0$):** El canal de notificación (push móvil vs. correo electrónico) no generará diferencias estadísticamente significativas en la tasa de aceptación oportuna de solicitudes ($p \ge \alpha$).
-
-#### Reverso (Reverse Side)
-* **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** Tasa de solicitudes confirmadas (`CONFIRMED`) dentro de las primeras 4 horas desde su creación (%).
-  * **Métricas de Salud (Do No Harm):** Tasa de desactivación de permisos de notificación en Android ($< 5\%$), tasa de solicitudes expiradas sin respuesta.
-* **Condiciones (Conditions):**
-  * **Control (A):** Despacho de notificación únicamente vía correo electrónico al registrarse una solicitud `PENDING`.
-  * **Tratamiento (B):** Despacho simultáneo de notificación push móvil nativa con acceso directo (*deep link*) a la bandeja de solicitudes (`GET /api/v1/bookings/my-requests`).
-  * **Población:** Propietarios (`ROLE_OWNER`) con la aplicación móvil Android instalada y sesión activa.
-* **Escala y Método (Scale & Rigor):**
-  * **Significancia ($\alpha$):** $0.05$.
-  * **Poder Estadístico ($1 - \beta$):** $0.80$.
-  * **Efecto Mínimo Detectable (MDE):** $20\%$ relativo en la tasa de respuesta oportuna.
-  * **Tamaño Muestral ($N$):** $650$ solicitudes recibidas por grupo ($N_{total} = 1,300$).
-  * **Ventana Temporal y No-Peeking:** 30 días continuos sin interrupción anticipada.
-  * **Método:** Experimento A/B comportamental en el servicio de notificaciones del backend.
-
 ## 8.2. Experiment Design
 
 Esta fase consiste en detallar el diseño técnico de los experimentos que surgen de las Experiment-Ready Questions de la sección anterior. Se busca así construir un marco metodológico sólido que permita confirmar o descartar las hipótesis críticas del negocio con significancia estadística.
