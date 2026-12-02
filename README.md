@@ -4973,9 +4973,9 @@ Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo (
 #### Anverso (Front Side)
 - **Pregunta (Question):** ¿Cuándo logran los arrendadores mayor tasa de aceptación de solicitudes: con notificaciones push inmediatas en app móvil o mediante confirmación por correo electrónico?
 - **Motivación (Why):** Si el propietario no responde a tiempo a una solicitud de reserva, el arrendatario abandona el flujo o busca alternativas fuera de la plataforma, reduciendo la conversión y la liquidez de RentiCar.
-- **Lo Más Simple Útil (What):** Prueba A/B en el flujo de solicitudes de reserva donde un grupo recibe notificación push inmediata en la app móvil y el otro recibe confirmación por correo electrónico, manteniendo idéntica la vista de revisión y aprobación de la solicitud.
-- **Hipótesis Alternativa ($H_1$):** Enviar notificaciones push inmediatas en la app móvil incrementará la tasa de aceptación de solicitudes de reserva por parte de los arrendadores en un 20% relativo frente al envío por correo electrónico.
-- **Hipótesis Nula ($H_0$):** El canal de notificación (notificación push en app móvil vs. correo electrónico) no generará diferencias estadísticamente significativas en la tasa de aceptación de solicitudes de reserva ($p \ge \alpha$).
+- **Lo Más Simple Útil (What):** Enviar alertas instantáneas mediante notificación push nativa en Android (Kotlin) al crearse una reserva en estado PENDING frente al despacho exclusivo por correo electrónico transaccional.
+- **Hipótesis Alternativa (H_1):** Enviar notificaciones push inmediatas en la app móvil incrementará la tasa de aceptación de solicitudes de reserva por parte de los arrendadores en un 20% relativo frente al envío por correo electrónico.
+- **Hipótesis Nula (H_0):** El canal de notificación (notificación push en app móvil vs. correo electrónico) no generará diferencias estadísticamente significativas en la tasa de aceptación de solicitudes de reserva (p \ge \alpha).
 
 #### Reverso (Reverse Side)
 - **Medidas (Measures):**
