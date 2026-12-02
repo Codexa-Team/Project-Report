@@ -3683,6 +3683,11 @@ La Landing Page de **RentiCar** fue diseñada para brindar una primera impresió
   <em>Figura 5.2.2.2: Landing Page implementada y desplegada en producción</em>
 </p>
 
+<p align="center">
+  <img src="assets/chapter05/landing-page-how-to-use.png" alt="Sección How to use en Landing Page" width="75%"/><br>
+  <em>Figura 5.2.2.3: Sección interactiva "How to use" con guía paso a paso para Arrendatarios y Arrendadores</em>
+</p>
+
 **Características Principales Implementadas en la Landing Page:**
 - **Encabezado y Navegación Adaptable:** Barra de navegación fija con logotipo corporativo, enlaces a las secciones ("Inicio", "Por qué elegirnos", "Autos populares", "Opiniones") y selector dinámico de idioma (i18n).
 - **Hero Section con Llamado a la Acción:** Propuesta de valor clara orientada a la movilidad compartida en el Perú con botones directos hacia el registro y la exploración del catálogo.
@@ -3708,6 +3713,11 @@ La aplicación web de **RentiCar** fue construida en **Angular**, utilizando Ang
 <p align="center">
   <img src="assets/chapter05/frontend-catalog-web-evidence.png" alt="Pantalla de Exploración de la Web App" width="75%"/><br>
   <em>Figura 5.2.3.2: Navegación por el catálogo interactivo de vehículos y panel de reservas</em>
+</p>
+
+<p align="center">
+  <img src="assets/chapter05/frontend-catalog-price-filter.png" alt="Filtro de priorización por precio en catálogo de vehículos" width="75%"/><br>
+  <em>Figura 5.2.3.3: Catálogo de vehículos con selector de priorización por precio (menor a mayor)</em>
 </p>
 
 **Módulos Clave del Frontend Verificados:**
@@ -4468,24 +4478,36 @@ El monitoreo continuo en RentiCar supervisa la actividad del sitio web publicado
 
 ### 7.4.1. Tools and Practices
 
-La estrategia actual combina analítica web activa en el frontend con herramientas de telemetría backend contempladas para futuras iteraciones:
+La estrategia de monitoreo continuo combina analítica de comportamiento web en el frontend mediante **Google Analytics 4 (GA4)** con observabilidad operativa del backend Java mediante **Spring Boot Actuator**, **Prometheus** y **Grafana**, ejecutándose tanto en el entorno local (`docker-compose.yml`) como en producción sobre **Render**:
 
 | Herramienta | Capa y Estado | Propósito en el Proyecto |
 | :--- | :--- | :--- |
-| **Google Tag Manager & Google Analytics 4 (GA4)** | Frontend Web (Activo) | Registra visitas y eventos base (`page_view`, `first_visit`, `scroll`, `session_start`) en el flujo `RentiCar Web` (`G-7T0SJBF5L2`) mediante `GTM-5P5DVR9F`. |
-| **Spring Boot Actuator** | Backend Java (Dependencia base) | Incluido mediante `spring-boot-starter-actuator` en `Backend/pom.xml` para soporte de estado y métricas internas de la aplicación (aún sin exposición pública ni reglas conectadas). |
-| **Prometheus, Alertmanager y Grafana** | Alertas y Visualización (Planteado) | Stack contemplado para recolección de métricas, evaluación de umbrales y paneles operativos del backend (pendiente de configuración y despliegue). |
+| **Google Tag Manager & Google Analytics 4 (GA4)** | Frontend Web (Activo) | Registra visitas y eventos de uso en el flujo `RentiCar Web` (`G-7T0SJBF5L2`, ID de flujo `16317947655`) mediante `GTM-5P5DVR9F`. |
+| **Spring Boot Actuator + Micrometer** | Backend Java (Activo) | Expone métricas JVM, HTTP y pool HikariCP en `/actuator/prometheus`, `/actuator/health` y `/actuator/metrics` (`micrometer-registry-prometheus` en `Backend/pom.xml`). |
+| **Prometheus (`prom/prometheus:v2.54.1`)** | Recolección y Alertas (Activo) | Desplegado en [renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com) y en Docker local (`:9090`); realiza scraping HTTPS cada 15 s sobre `renticar-backend.onrender.com/actuator/prometheus`. |
+| **Grafana (`grafana/grafana:11.2.2`)** | Visualización Operativa (Activo) | Desplegado en [renticar-grafana.onrender.com](https://renticar-grafana.onrender.com) y en Docker local (`:3000`); renderiza el tablero aprovisionado `RentiCar Backend - Continuous Monitoring Dashboard`. |
+
+**Información Extraída de Google Analytics 4 (`RentiCar Web`):**
+
+| Indicador / Evento Observado en GA4 | Valor Registrado | Descripción Operativa |
+| :--- | :--- | :--- |
+| **Usuarios activos (últimos 30 min / 5 min)** | `2` (`100%` All Users) | Usuarios concurrentes capturados en el panel en tiempo real sobre `https://renticar-frontend.onrender.com`. |
+| **`page_view` (Vistas de página)** | `4` (`40%` de eventos) | Vistas registradas bajo el título `RentiCar - Plataforma de Alquiler y Gestión Vehicular`. |
+| **`first_visit`** | `2` | Primeros ingresos detectados en sesiones iniciales de prueba en producción. |
+| **`scroll`** | `2` | Desplazamientos medidos automáticamente mediante Medición Mejorada de GA4. |
+| **`session_start`** | `2` | Inicios de sesión de navegación web registrados en el flujo `16317947655`. |
 
 **Prácticas Clave:**
 
-* Revisar el panel en tiempo real de Google Analytics 4 y los logs del servicio en Render después de desplegar cambios en `main`.
-* Observar cambios bruscos en visitas o eventos base (`page_view`, `first_visit`, `scroll`, `session_start`) tras una actualización publicada.
-* Contrastar el uso real registrado en GA4 con el plan de experimentación del Capítulo VIII para priorizar mejoras sobre evidencia observada.
-* Mantener `spring-boot-starter-actuator` como base en el backend para acoplar Prometheus, Alertmanager y Grafana en etapas posteriores.
+* Contrastar las métricas de tráfico y eventos base en Google Analytics 4 (`page_view`, `first_visit`, `scroll`, `session_start`) con el plan de experimentación del Capítulo VIII.
+* Verificar en `/targets` de Prometheus que el trabajo `renticar-backend` permanezca en estado `UP` después de cada despliegue en Render.
+* Supervisar en Grafana el estado del servicio (`up`), el volumen de solicitudes HTTP por código de estado, la memoria Heap JVM, el uso de CPU y las conexiones activas/inactivas de HikariCP.
 
 ### 7.4.2. Monitoring Pipeline Components
 
-El monitoreo de uso web en RentiCar se implementa con Google Tag Manager (`GTM-5P5DVR9F`) conectado al flujo **RentiCar Web** en Google Analytics 4 (`G-7T0SJBF5L2`).
+El pipeline de monitoreo se articula en dos frentes complementarios: telemetría web de usuario final (**GTM / GA4**) y observabilidad técnica de infraestructura y API (**Actuator / Prometheus / Grafana**).
+
+#### 1. Monitoreo Web en Frontend (`GTM-5P5DVR9F` y `G-7T0SJBF5L2`)
 
 Etiqueta de Google generada y verificada para su instalación en el sitio web (`GTM-5P5DVR9F`):
 ![Detección Exitosa de Etiqueta de Google](assets/chapter07/monitoring-ga4-tag-detected.png)
@@ -4499,12 +4521,20 @@ Configuración del flujo de datos web `RentiCar Web` (`https://renticar-frontend
 Panel de resumen en tiempo real de Google Analytics 4 registrando eventos base (`page_view`, `first_visit`, `scroll`, `session_start`):
 ![Panel en Tiempo Real de Google Analytics 4](assets/chapter07/monitoring-ga4-dashboard.png)
 
+#### 2. Monitoreo de Backend en Producción (`Prometheus` y `Grafana` en Render)
+
+Endpoint de scraping activo en Prometheus ([renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com/targets)) validando `renticar-backend` en estado `UP` sobre `https://renticar-backend.onrender.com/actuator/prometheus`:
+![Targets activos de RentiCar Backend en Prometheus](assets/chapter07/monitoring-prometheus-targets.png)
+
+Tablero operativo en Grafana ([renticar-grafana.onrender.com](https://renticar-grafana.onrender.com)) mostrando disponibilidad del backend, total de peticiones HTTP por código de respuesta, memoria Heap JVM, uso de CPU y conexiones de base de datos HikariCP:
+![Dashboard de observabilidad RentiCar en Grafana](assets/chapter07/monitoring-grafana-dashboard.png)
+
 ### 7.4.3. Alerting Pipeline Components
 
-El componente de alertas define la detección de fallos de disponibilidad y rendimiento a partir de las métricas expuestas por el backend (`spring-boot-starter-actuator` en `Backend/pom.xml`), planteado sobre las siguientes herramientas (aún sin archivo de reglas o despliegue en infraestructura):
+La detección de anomalías sobre el backend Spring Boot se define en `Backend/monitoring/prometheus/alert_rules.yml` a partir de las métricas recolectadas desde `/actuator/prometheus`:
 
-- **Prometheus con Alertmanager:** Recopila métricas desde los endpoints de Actuator y evalúa umbrales de error o latencia para enrutar alertas según su gravedad hacia los canales del equipo.
-- **Grafana:** Consolida la visualización de series temporales y la definición de alertas visuales sobre paneles operativos del backend Spring Boot.
+- **Reglas de Alerta en Prometheus (`renticar_backend_alerts`):** Evalúa disponibilidad (`RentiCarBackendDown` cuando `up{job="renticar-backend"} == 0` por más de 1 minuto), tasa de errores de servidor (`HighHttpServerErrorRate` sobre códigos `5xx`) y saturación de memoria Heap JVM (`HighJvmHeapUsage` > 85%).
+- **Visualización en Grafana:** Consolida los indicadores de disponibilidad (`UP/DOWN`) y umbrales operativos de hilos JVM, CPU y conexiones HikariCP en tiempo real (enrutamiento automático vía Alertmanager pendiente de integración con webhooks externos).
 
 ### 7.4.4. Notification Pipeline Components
 
@@ -4597,9 +4627,11 @@ La configuración del pipeline de Integración Continua en Jenkins permitió aut
 
 - [Enlace a la organizacion](https://github.com/Codexa-Team)
 - [Enlace al repositorio del Frontend](https://github.com/Codexa-Team/Front-End)
-- [Enlace del Frontend Desplegado](https://front-end-open-source.onrender.com/)
+- [Enlace del Frontend Desplegado](https://renticar-frontend.onrender.com/)
 - [Enlace al repositorio del Backend](https://github.com/Codexa-Team/Backend)
-- [Enlace del Backend Desplegado](https://back-end-open-source.onrender.com/)
+- [Enlace del Backend Desplegado](https://renticar-backend.onrender.com/)
+- [Enlace de Prometheus Desplegado](https://renticar-prometheus.onrender.com/)
+- [Enlace de Grafana Desplegado](https://renticar-grafana.onrender.com/)
 - [Enlace al repositorio de la landing Page](https://github.com/Codexa-Team/Landing-Page)
 - [Enlace de la Landing Page Desplegada](https://codexa-team.github.io/Landing-Page/)
 - [Enlace de al repositorio del Reporte](https://github.com/Codexa-Team/Project-Report)
