@@ -5189,6 +5189,95 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
 
 #### 8.3.4.2. Registro de Entrevistas.
 
+*Entrevistas a arrendadores de vehiculos*
+---
+<br>
+
+<table align="center">
+  <tr>
+    <th colspan="2" style="text-align:center">Entrevista 1</th>
+  </tr>
+  <tr>
+    <td><strong>Entrevistado</strong></td>
+    <td>Victor Candia</td>
+  </tr>
+  <tr>
+    <td><strong>Edad</strong></td>
+    <td>28 años</td>
+  </tr>
+  <tr>
+    <td><strong>Distrito</strong></td>
+    <td>San Miguel</td>
+  </tr>
+  <tr>
+    <td><strong>Timing</strong></td>
+    <td>0:16-5:01</td>
+  </tr>
+  <tr>
+    <td><strong>URL</strong></td>
+    <td>
+      
+  <a href="https://www.youtube.com/watch?v=K5De52p0nZs" target="_blank">https://www.youtube.com/watch?v=K5De52p0nZs</a>
+
+  </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:justify">
+      Resumen: <br>
+      En la entrevista, Víctor Candia, un empresario de 28 años y propietario de varios vehículos en San Miguel, destaca positivamente las mejoras de seguridad y monitoreo de la plataforma de alquiler de autos. Valora como indispensables las calificaciones y reseñas visibles de los arrendatarios, así como los indicadores de combustible y temperatura del motor, aunque sugiere añadir kilometraje en tiempo real, alertas de conducción, estado de batería y confirmación de bloqueo de puertas. Finalmente, califica la mejora con un 5 de 5, resalta la claridad de la nueva sección de la landing page para generar ingresos con respaldo y confirma una probabilidad de 9 sobre 10 de utilizar la aplicación.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:center"><br>
+      <img src="assets/interviews/Seg1-VictorCandia.png" alt="Seg1-VictorCandia" width="1000"><br>
+    </td>
+  </tr>
+</table>
+
+
+*Entrevistas a arrendatarios de vehiculos*
+---
+<table align="center">
+  <tr>
+    <th colspan="2" style="text-align:center">Entrevista 1</th>
+  </tr>
+  <tr>
+    <td><strong>Entrevistado</strong></td>
+    <td>Stephany Soto</td>
+  </tr>
+  <tr>
+    <td><strong>Edad</strong></td>
+    <td>20 años</td>
+  </tr>
+  <tr>
+    <td><strong>Distrito</strong></td>
+    <td>Lince</td>
+  </tr>
+  <tr>
+    <td><strong>Timing</strong></td>
+    <td>0:10-3:54</td>
+  </tr>
+  <tr>
+    <td><strong>URL</strong></td>
+    <td>
+      
+  <a href="https://youtu.be/XPkOWoaGzsM" target="_blank">https://youtu.be/XPkOWoaGzsM</a>
+
+  </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:justify">
+      Resumen: <br>
+      Stephany, una estudiante universitaria de 20 años residente en Lince que busca alquilar un auto para uso diario, evalúa positivamente las mejoras de RentiCar. Destaca la utilidad de las calificaciones y reseñas visibles, el orden del catálogo, los filtros disponibles, la claridad de la landing page y la transparencia del monitoreo por GPS. Finalmente, califica la mejora con un 5 de 5, proyecta un buen crecimiento a largo plazo para la aplicación y sugiere incorporar filtros más detallados, un mapa interactivo por ubicación y la cobertura del seguro en cada ficha.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:center"><br>
+      <img src="assets/interviews/Seg2-StephSoto.png" alt="Seg2-StephSoto" width="1000"><br>
+    </td>
+  </tr>
+</table>
+
 ## 8.4. Experiment Aftermath & Analysis
 
 ### 8.4.1. Analysis and Interpretation of Results
@@ -5227,6 +5316,94 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
 
 ### Video App Validation
 
+*Entrevistas App Validation a arrendadores de vehiculos*
+---
+<br>
+
+<table align="center">
+  <tr>
+    <th colspan="2" style="text-align:center">Entrevista 1</th>
+  </tr>
+  <tr>
+    <td><strong>Entrevistado</strong></td>
+    <td>Victor Candia</td>
+  </tr>
+  <tr>
+    <td><strong>Edad</strong></td>
+    <td>28 años</td>
+  </tr>
+  <tr>
+    <td><strong>Distrito</strong></td>
+    <td>San Miguel</td>
+  </tr>
+  <tr>
+    <td><strong>Timing</strong></td>
+    <td>0:00-5:14</td>
+  </tr>
+  <tr>
+    <td><strong>URL</strong></td>
+    <td>
+      
+  <a href="https://www.youtube.com/watch?v=K5De52p0nZs" target="_blank">https://www.youtube.com/watch?v=K5De52p0nZs</a>
+
+  </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:justify">
+      Resumen: <br>
+      En la entrevista, Víctor Candia, un empresario de 28 años residente en San Miguel y propietario de vehículos, califica su experiencia con la aplicación web como ágil, clara y profesional. Destaca la facilidad para publicar su auto, la utilidad del mapa IoT en tiempo real para mantener el control y la seguridad que ofrece frente a las redes sociales o arrendadoras tradicionales, aunque señala como poco intuitiva la transición desde la gestión del anuncio hacia el panel de monitoreo. Finalmente, sugiere incorporar alertas por exceso de velocidad o conducción brusca, un contador de kilometraje, geocercas y mayor visibilidad sobre la cobertura del seguro.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:center"><br>
+      <img src="assets/interviews/AppV1-VictorC.png" alt="Seg1-VictorCandia" width="1000"><br>
+    </td>
+  </tr>
+</table>
+
+
+*Entrevistas a arrendatarios de vehiculos*
+---
+<table align="center">
+  <tr>
+    <th colspan="2" style="text-align:center">Entrevista 1</th>
+  </tr>
+  <tr>
+    <td><strong>Entrevistado</strong></td>
+    <td>Stephany Soto</td>
+  </tr>
+  <tr>
+    <td><strong>Edad</strong></td>
+    <td>20 años</td>
+  </tr>
+  <tr>
+    <td><strong>Distrito</strong></td>
+    <td>Lince</td>
+  </tr>
+  <tr>
+    <td><strong>Timing</strong></td>
+    <td>0:12-5:09</td>
+  </tr>
+  <tr>
+    <td><strong>URL</strong></td>
+    <td>
+      
+  <a href="https://youtu.be/En3F4XFVwZc" target="_blank">https://youtu.be/En3F4XFVwZc</a>
+
+  </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:justify">
+      Resumen: <br>
+      Stephanie Soto, una estudiante universitaria de 20 años residente en Lince que busca alquilar un vehículo, describe su experiencia en la aplicación como fluida, limpia e intuitiva, asegurando que la usaría como primera opción frente a las arrendadoras tradicionales. Destaca el orden del catálogo, la claridad de las secciones y la utilidad de las calificaciones para confiar en los propietarios, aunque dudó brevemente al ingresar sus datos y licencia de conducir. Finalmente, sugiere añadir fotos y nivel de combustible al devolver el auto, un chat interno, un mapa de vehículos cercanos y detalles sobre el seguro.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:center"><br>
+      <img src="assets/interviews/AppV2-Steph.png" alt="AppV2-StephSoto" width="1000"><br>
+    </td>
+  </tr>
+</table>
 ### Video About-The-Team
 
 # Bibliografía
