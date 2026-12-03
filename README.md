@@ -5204,7 +5204,12 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
 <p>
-  A partir de los resultados de Google Analytics 4 (<code>G-7T0SJBF5L2</code>, del 3 de septiembre al 1 de diciembre de 2026: <strong>51 usuarios activos</strong>, <strong>94 vistas</strong> y <strong>355 eventos</strong>) y de los incrementos desplegados en el sprint (guía interactiva <code>#how-to-use</code> en Landing Page, selector <code>#priceSort</code> en <code>/vehicles</code>, rastreo IoT en <code>/tracking/:id</code>, monitoreo con Actuator/Prometheus/Grafana y validación con Checkstyle, SonarQube 9.9.8 y Selenium BDD), se reordenó la prioridad de las preguntas de investigación:
+  Con base en los resultados obtenidos en Google Analytics 4 (<code>G-7T0SJBF5L2</code>, del 3 de septiembre al 1 de diciembre de 2026: <strong>51 usuarios activos</strong>, <strong>94 vistas</strong> y <strong>355 eventos</strong>) y en la evidencia de los incrementos desplegados durante el sprint (<code>#how-to-use</code> en Landing Page, <code>#priceSort</code> en <code>/vehicles</code>, rastreo IoT en <code>/tracking/:id</code>, observabilidad con Actuator/Prometheus/Grafana y validación con Checkstyle, SonarQube 9.9.8 y Selenium BDD), se recalculó el puntaje del backlog aplicando la fórmula:
+</p>
+
+<p>
+  <strong>Fórmula aplicada:</strong> <code>S_total = C + R + I + IN</code> (escala discreta de 1 a 5 para cada dimensión: Cercanía/Claridad <code>C</code>, Riesgo <code>R</code>, Impacto <code>I</code> e Incertidumbre <code>IN</code>).<br>
+  <strong>Regla de desempate:</strong> En caso de empate en <code>S_total</code>, se prioriza mayor Riesgo (<code>R</code>); si persiste, mayor Impacto (<code>I</code>).
 </p>
 
 <table>
@@ -5212,7 +5217,11 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
     <tr>
       <th>Nuevo Orden</th>
       <th>Pregunta de Investigación</th>
-      <th>Ajuste de Prioridad</th>
+      <th>C</th>
+      <th>R</th>
+      <th>I</th>
+      <th>IN</th>
+      <th>S<sub>total</sub></th>
       <th>Evidencia y Justificación del Re-score</th>
     </tr>
   </thead>
@@ -5220,70 +5229,109 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
     <tr>
       <td><strong>#1</strong></td>
       <td>¿Cómo afecta el reemplazo del depósito en efectivo tradicional por un respaldo contractual digital verificado a la tasa de conversión de reserva del arrendatario?</td>
-      <td><strong>Sube</strong></td>
-      <td>En GA4, de 9 vistas en <code>/vehicles/1</code> solo 3 avanzaron a <code>/booking/1</code> (<strong>33.3%</strong>), mostrando la mayor caída antes de confirmar la reserva.</td>
+      <td>5</td>
+      <td>5</td>
+      <td>5</td>
+      <td>4</td>
+      <td><strong>19</strong></td>
+      <td>En GA4, de 9 vistas en <code>/vehicles/1</code> solo 3 avanzaron a <code>/booking/1</code> (<strong>33.3%</strong>), confirmando alto riesgo e impacto directo en la conversión antes de reservar.</td>
     </tr>
     <tr>
       <td><strong>#2</strong></td>
       <td>¿Por qué los propietarios registrados abandonan el flujo de publicación o desactivan sus vehículos antes de completar su primer alquiler exitoso?</td>
-      <td><strong>Se mantiene alta</strong></td>
-      <td><code>/login</code> concentra 52 de 94 vistas (<strong>55.32%</strong>) y <code>/publish-vehicle</code> suma 9 vistas; se apoya en la guía <em>For Owners</em> incorporada en <code>#how-to-use</code> (<code>EXP-US-001</code>).</td>
+      <td>5</td>
+      <td>5</td>
+      <td>4</td>
+      <td>4</td>
+      <td><strong>18</strong></td>
+      <td><code>/login</code> concentra 52 de 94 vistas (<strong>55.32%</strong>) y <code>/publish-vehicle</code> suma 9 vistas; aunque se incorporó la guía <em>For Owners</em> en <code>#how-to-use</code>, persiste el riesgo de abandono en oferta.</td>
     </tr>
     <tr>
       <td><strong>#3</strong></td>
       <td>¿Qué efecto produce mostrar las reseñas verificadas (1 a 5 estrellas) y el ordenamiento por precio en la tarjeta principal del catálogo sobre la tasa de clics (CTR) hacia reserva?</td>
-      <td><strong>Sube</strong></td>
-      <td>Con <code>#priceSort</code> desplegado en <code>/vehicles</code> (<code>EXP-US-002</code>), ordenar por tarifa diaria ayuda a ubicar rápido opciones acordes al presupuesto y mejorar el paso a <code>/booking/1</code>.</td>
+      <td>5</td>
+      <td>4</td>
+      <td>5</td>
+      <td>4</td>
+      <td><strong>18</strong></td>
+      <td>Empata en <code>S_total = 18</code> con la prioridad #2, pero queda #3 por menor Riesgo (<code>R = 4</code> vs. <code>R = 5</code>). Con <code>#priceSort</code> ya activo en <code>/vehicles</code>, falta validar su efecto combinado con reseñas hacia <code>/booking/1</code>.</td>
     </tr>
     <tr>
       <td><strong>#4</strong></td>
       <td>¿Qué impacto tiene mostrar un indicador visual de "Telemetría IoT Activa" en la ficha del vehículo sobre la tasa de solicitudes de reserva aprobadas por el propietario?</td>
-      <td><strong>Se mantiene alta</strong></td>
-      <td><code>/tracking/1</code> registró 9 vistas y el monitor de rastreo en tiempo real (<code>/tracking/:id</code>) ya es un recorrido activo para supervisar estado, velocidad y combustible.</td>
+      <td>4</td>
+      <td>5</td>
+      <td>4</td>
+      <td>3</td>
+      <td><strong>16</strong></td>
+      <td><code>/tracking/1</code> registró 9 vistas y el panel en tiempo real (<code>/tracking/:id</code>) ya opera en producción, reduciendo incertidumbre (<code>IN = 3</code>) pero manteniendo alto riesgo de confianza (<code>R = 5</code>).</td>
     </tr>
     <tr>
       <td><strong>#5</strong></td>
       <td>¿Cómo influye el cálculo automático de tarifa total con desglose transparente en tiempo real sobre el tiempo promedio de completación del flujo de reserva?</td>
-      <td><strong>Sube</strong></td>
-      <td>Ataca la transición entre el detalle del vehículo (<code>/vehicles/1</code>) y la reserva (<code>/booking/1</code>) para evitar abandonos por falta de claridad en el costo.</td>
+      <td>4</td>
+      <td>4</td>
+      <td>5</td>
+      <td>3</td>
+      <td><strong>16</strong></td>
+      <td>Empata en <code>S_total = 16</code> con la prioridad #4, ubicándose #5 por regla de desempate al tener menor Riesgo (<code>R = 4</code> vs. <code>R = 5</code>), pese a su alto impacto (<code>I = 5</code>) en agilizar <code>/booking/1</code>.</td>
     </tr>
     <tr>
       <td><strong>#6</strong></td>
       <td>¿Cuándo logran los arrendadores mayor tasa de aceptación de solicitudes: con notificaciones push inmediatas en app móvil o mediante confirmación por correo electrónico?</td>
-      <td><strong>Se mantiene media</strong></td>
-      <td>Permite acelerar la respuesta del arrendador una vez que aumente el volumen de solicitudes iniciadas en el embudo de reserva.</td>
+      <td>4</td>
+      <td>4</td>
+      <td>4</td>
+      <td>3</td>
+      <td><strong>15</strong></td>
+      <td>Mantiene relevancia operativa para reducir tiempos de respuesta del arrendador una vez escalado el embudo inicial de reserva.</td>
     </tr>
     <tr>
       <td><strong>#7</strong></td>
       <td>¿Qué segmento de arrendatarios (usuarios recurrentes de fin de semana vs. usuarios corporativos/laborales) presenta mayor tasa de finalización de reservas y menor tasa de cancelación?</td>
-      <td><strong>Se mantiene media</strong></td>
-      <td>El <strong>94.12%</strong> de los usuarios activos (48/51) inició formularios (<code>form_start</code>) y el <strong>76.47%</strong> de sesiones tuvo interacción (39 sesiones), dando base para segmentar comportamientos.</td>
+      <td>4</td>
+      <td>3</td>
+      <td>4</td>
+      <td>4</td>
+      <td><strong>15</strong></td>
+      <td>Empata en <code>S_total = 15</code> con la prioridad #6, quedando #7 por menor Riesgo (<code>R = 3</code> vs. <code>R = 4</code>). El <strong>94.12%</strong> de usuarios (48/51) registró <code>form_start</code>, habilitando análisis por cohorte.</td>
     </tr>
     <tr>
       <td><strong>#8</strong></td>
       <td>¿En qué distritos de Lima Metropolitana y qué categorías de vehículos se concentra la mayor demanda orgánica de búsqueda sin oferta disponible?</td>
-      <td><strong>Se mantiene media</strong></td>
-      <td>Complementa la oferta visible en <code>/vehicles</code> y la administración en <code>/my-vehicles</code> (ruta con mayor tiempo medio de interacción: 5 s).</td>
+      <td>3</td>
+      <td>3</td>
+      <td>4</td>
+      <td>4</td>
+      <td><strong>14</strong></td>
+      <td>Orienta la expansión de oferta en <code>/vehicles</code> y la gestión en <code>/my-vehicles</code> (ruta con mayor tiempo medio de interacción: 5 s).</td>
     </tr>
     <tr>
       <td><strong>#9</strong></td>
       <td>¿Con qué frecuencia los arrendadores consultan el panel de telemetría IoT en tiempo real durante una reserva activa y qué correlación existe con reportes de incidencias?</td>
-      <td><strong>Baja ligeramente</strong></td>
-      <td>Aunque <code>/tracking/1</code> muestra actividad (9 vistas) y el backend está respaldado por Actuator/Prometheus/Grafana y Checkstyle/SonarQube 9.9.8 (<code>EXP-US-003</code>, <code>EXP-US-004</code>), su análisis detallado se pospone tras estabilizar la conversión.</td>
+      <td>3</td>
+      <td>3</td>
+      <td>3</td>
+      <td>3</td>
+      <td><strong>12</strong></td>
+      <td>Con <code>/tracking/1</code> activo (9 vistas) y respaldo operativo en Actuator/Prometheus/Grafana (<code>EXP-US-003</code>), el riesgo técnico inmediato es controlado.</td>
     </tr>
     <tr>
       <td><strong>#10</strong></td>
       <td>¿Qué impacto tiene el selector de idioma (ES/EN) en la Landing Page sobre la tasa de registro de visitantes internacionales o turistas?</td>
-      <td><strong>Baja</strong></td>
-      <td>Solo 3 de 51 usuarios (<strong>5.88%</strong>) usaron el navegador en inglés frente a 48 usuarios (<strong>94.12%</strong>) en español desde Perú, manteniendo el soporte i18n ya cubierto en <code>EXP-US-002</code> sin prioridad máxima.</td>
+      <td>3</td>
+      <td>2</td>
+      <td>3</td>
+      <td>2</td>
+      <td><strong>10</strong></td>
+      <td>Solo 3 de 51 usuarios (<strong>5.88%</strong>) navegaron en inglés frente a 48 (<strong>94.12%</strong>) en español desde Perú, y el soporte i18n ya está cubierto en <code>EXP-US-002</code>.</td>
     </tr>
   </tbody>
 </table>
 
 <p>
-  <strong>Conclusión de re-priorización:</strong> La evidencia en producción confirma que el foco inmediato del equipo debe estar en mejorar la conversión de <code>/vehicles/1</code> a <code>/booking/1</code> (<strong>#1, #3, #5</strong>) y reforzar la claridad de acceso y publicación (<strong>#2, #4</strong>), dejando en prioridad baja el idioma inglés (<strong>#10</strong>) dado su bajo peso en la muestra actual.
+  <strong>Síntesis de re-priorización:</strong> Al aplicar <code>S_total = C + R + I + IN</code> y la regla de desempate por Riesgo (<code>R</code>) e Impacto (<code>I</code>), las preguntas vinculadas a conversión de reserva y oferta activa encabezan el backlog (<strong>#1 con 19 pts</strong>, <strong>#2 y #3 con 18 pts</strong>), seguidas por confianza telemática y rapidez del flujo (<strong>#4 y #5 con 16 pts</strong>), mientras que el idioma inglés desciende al último lugar (<strong>#10 con 10 pts</strong>) por su baja participación en producción.
 </p>
-
 ## 8.5. Continuous Learning
 
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
