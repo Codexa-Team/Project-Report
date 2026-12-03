@@ -5429,6 +5429,34 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
 
 ## Video App Validation
 
+### Entrevistas por Segmento
+
+#### Segmento 1: Dueño del Automovil
+
+1. Después de haber navegado y probado la aplicación para poner tu automovil para alquilar, ¿Cómo describirías tu experiencia general con ella?
+2. Luego de completar el proceso de registrar tu automovil, ¿Como describirias tu experiencia haciendolo?
+3. ¿Te sirvió el mapa IoT en vivo sobre la posicion de tu automovil?
+4. De todo lo que navegaste hoy, ¿cuál dirías que fue el paso menos intuitivo o el momento en el que tuviste que pensar más para saber dónde hacer clic?
+5. ¿Pudiste identificar sin problemas las diferentes secciones y sus funcionalidades dentro de la pagina?
+6. ¿Sentiste que el diseño de la pagina era confiable y profesional desde el primer momento?
+7. ¿La función de geolocalización y mapa te ayudó verificar mejor el estado de tu automovil?
+8. Basado en lo que viste hoy, ¿qué información sentiste que te hizo falta para tener tranquilidad total mientras alguien tiene tu automovil?
+9. Si pensaras en poner tu automovil en renta, ¿Optarias por nuestra aplicacion web u otras alternativas?
+
+#### Segmento 2: Usuario que busca alquilar un vehiculo
+
+1. Después de haber navegado y probado la aplicación, ¿cómo describirías tu experiencia general con la aplicacion?
+2. Luego de completar el proceso de alquilar un automovil ¿Cómo sentiste la cantidad de información que te pidió la aplicación y los pasos para el proceso? ¿Hubo algún dato que dudaste en llenar?
+3. ¿Te parecio ordenada la busqueda de automoviles?
+4. Respecto a la devolucion de automoviles, ¿Te parecio sencilla la funcion, o sentiste que deberia ser un poco mas tecnica?
+5. ¿Pudiste identificar sin problemas las diferentes secciones y sus funcionalidades dentro de la pagina?
+6. ¿Sentiste que es mas facil todo el proceso de alquilar automoviles por aqui que en la vida real?
+7. ¿Sentiste util la funcionalidad de calificacion de usuarios para tener confianza o no con los dueños de automoviles?
+8. ¿Usarias principalmente nuestra aplicacion como catalogo principal?
+9. Basado en lo que viste hoy, ¿Que funcionalidad sentiste que hacia falta en el proceso de alquilacion de automoviles?
+
+### Registro de Entrevistas
+
 *Entrevistas App Validation a arrendadores de vehiculos*
 ---
 <br>
@@ -5601,34 +5629,6 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
     </td>
   </tr>
 </table>
-
-### Entrevistas por Segmento
-
-#### Segmento 1: Dueño del Automovil
-
-1. Después de haber navegado y probado la aplicación para poner tu automovil para alquilar, ¿Cómo describirías tu experiencia general con ella?
-2. Luego de completar el proceso de registrar tu automovil, ¿Como describirias tu experiencia haciendolo?
-3. ¿Te sirvió el mapa IoT en vivo sobre la posicion de tu automovil?
-4. De todo lo que navegaste hoy, ¿cuál dirías que fue el paso menos intuitivo o el momento en el que tuviste que pensar más para saber dónde hacer clic?
-5. ¿Pudiste identificar sin problemas las diferentes secciones y sus funcionalidades dentro de la pagina?
-6. ¿Sentiste que el diseño de la pagina era confiable y profesional desde el primer momento?
-7. ¿La función de geolocalización y mapa te ayudó verificar mejor el estado de tu automovil?
-8. Basado en lo que viste hoy, ¿qué información sentiste que te hizo falta para tener tranquilidad total mientras alguien tiene tu automovil?
-9. Si pensaras en poner tu automovil en renta, ¿Optarias por nuestra aplicacion web u otras alternativas?
-
-#### Segmento 2: Usuario que busca alquilar un vehiculo
-
-1. Después de haber navegado y probado la aplicación, ¿cómo describirías tu experiencia general con la aplicacion?
-2. Luego de completar el proceso de alquilar un automovil ¿Cómo sentiste la cantidad de información que te pidió la aplicación y los pasos para el proceso? ¿Hubo algún dato que dudaste en llenar?
-3. ¿Te parecio ordenada la busqueda de automoviles?
-4. Respecto a la devolucion de automoviles, ¿Te parecio sencilla la funcion, o sentiste que deberia ser un poco mas tecnica?
-5. ¿Pudiste identificar sin problemas las diferentes secciones y sus funcionalidades dentro de la pagina?
-6. ¿Sentiste que es mas facil todo el proceso de alquilar automoviles por aqui que en la vida real?
-7. ¿Sentiste util la funcionalidad de calificacion de usuarios para tener confianza o no con los dueños de automoviles?
-8. ¿Usarias principalmente nuestra aplicacion como catalogo principal?
-9. Basado en lo que viste hoy, ¿Que funcionalidad sentiste que hacia falta en el proceso de alquilacion de automoviles?
-
-### Registro de Entrevistas
 
 ## Video About-The-Team
 
