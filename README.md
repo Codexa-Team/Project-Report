@@ -4919,287 +4919,147 @@ El estado actual del mercado de alquiler de vehículos en el Perú se caracteriz
 
 ### 8.1.3. Experiment-Ready Questions
 
-Se dividen rigurosamente entre Belief-led —requieren $H_1$ y $H_0$— y Exploratory —sin hipótesis previa para evitar sesgos de confirmación.
+De las brechas de conocimiento, se formularon las siguientes preguntas listas para experimentación:
 
-- Q1 (WHY) - Exploratory: ¿Por qué los propietarios registrados abandonan el flujo de publicación o desactivan sus vehículos antes de completar su primer alquiler exitoso?
+- Q1 (Confianza/Cliente): ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados?
 
-- Q2 (WHAT) - Belief-led: ¿Qué impacto tiene mostrar un indicador visual de "Telemetría IoT Activa" en la ficha del vehículo sobre la tasa de solicitudes de reserva aprobadas por el propietario?
+- Q2 (Valor/Propietario): ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio?
 
-- Q3 (HOW) - Belief-led: ¿Cómo afecta el reemplazo del depósito en efectivo tradicional por un respaldo contractual digital verificado a la tasa de conversión de reserva del arrendatario?
+- Q3 (Retención/Propietario): ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños?
 
-- Q4 (WHO) - Belief-led: ¿Qué segmento de arrendatarios (usuarios recurrentes de fin de semana vs. usuarios corporativos/laborales) presenta mayor tasa de finalización de reservas y menor tasa de cancelación?
+- Q4 (Adopción/Cliente): ¿Incrementará la implementación de filtros de búsqueda por marca, precio y fechas la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista?
 
-- Q5 (WHAT) - Belief-led: ¿Qué efecto produce mostrar las reseñas verificadas (1 a 5 estrellas) en la tarjeta principal del catálogo frente a ocultarlas hasta el detalle del vehículo sobre la tasa de clics (CTR) hacia reserva?
+### 8.1.4. Question Backlog
 
-- Q6 (WHERE) - Exploratory: ¿En qué distritos de Lima Metropolitana y qué categorías de vehículos (Sedán económico, SUV, Eléctrico/Híbrido) se concentra la mayor demanda orgánica de búsqueda sin oferta disponible?
+Priorizando las preguntas según su impacto en el modelo de negocio, se estableció el siguiente backlog:
 
-- Q7 (WHEN) - Belief-led: ¿Cuándo logran los arrendadores mayor tasa de aceptación de solicitudes: con notificaciones push inmediatas en app móvil o mediante confirmación por correo electrónico?
+| Prioridad | ID | Pregunta(Experiment-Ready Question) |
+| --------- | -- | ----------------------------------- |
+| **Alta** | *Q1* | ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados? |
+| **Alta** | *Q4* | ¿Incrementará la implementación de filtros de búsqueda (marca, precio, fechas) la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista? | 
+| **Media** | *Q2* | ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio? |
+| **Baja** | *Q3* | ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños? |
 
-- Q8 (HOW) - Belief-led: ¿Cómo influye el cálculo automático de tarifa total con desglose transparente en el tiempo promedio de completación del flujo de reserva?
+Para priorizar las preguntas de experimentación, se utilizó un enfoque de scoring basado en cuatro criterios: Confianza (C), Riesgo (R), Impacto (I) e Interés (IN). Cada criterio se evaluó en una escala del 1 al 5, donde 5 representa el valor más alto. El puntaje total se calculó como la suma de los cuatro criterios, y la prioridad se asignó en orden descendente. Adicionalmente, se definió un criterio de desempate en caso de puntajes iguales.
 
-- Q9 (WHEN) - Exploratory: ¿Con qué frecuencia los arrendadores consultan el panel de telemetría IoT en tiempo real durante una reserva activa y qué correlación existe con reportes de incidencias?
+Tabla de Priorización del Backlog de Preguntas
 
-- Q10 (WHAT) - Belief-led: ¿Qué impacto tiene el selector de idioma (ES/EN) en la Landing Page sobre la tasa de registro de visitantes internacionales o turistas?
-
-### 8.1.4. Question Prioritization Matrix 
-
-Fórmula aplicada: $S_{total} = C + R + I + IN$ (escala discreta de 1 a 5).
-
-Regla de Desempate: En caso de empate en $S_{total}$, se prioriza mayor Riesgo ($R$); si persiste, mayor Impacto ($I$).
-
-| ID | Pregunta Corta | Confianza (C) | Riesgo (R) | Impacto (I) | Interés (IN) | Total ($S_{total}$) | Prioridad | Criterio de Orden / Desempate |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| Q1 | Abandono de publicación del propietario (Why) | 2 | 5 | 5 | 5 | 17 | 1 | Mayor puntaje absoluto. |
-| Q3 | Respaldo digital vs. depósito tradicional (How) | 2 | 5 | 5 | 4 | 16 | 2 | Empate 16. Mayor $R=5$, mayor $I=5$. |
-| Q2 | Impacto de indicador Telemetría IoT activa (What) | 2 | 5 | 4 | 5 | 16 | 3 | Empate 16. Mayor $R=5$, segundo $I=4$. |
-| Q5 | Visibilidad de reseñas en catálogo (What) | 3 | 4 | 5 | 4 | 16 | 4 | Empate 16. Menor $R=4$. |
-| Q8 | Cálculo automático y tiempo de reserva (How) | 2 | 5 | 4 | 4 | 15 | 5 | Empate 15. Mayor $R=5$. |
-| Q7 | Notificación push vs. correo en aprobación (When) | 3 | 4 | 4 | 4 | 15 | 6 | Empate 15. Segundo $R=4$. |
-| Q4 | Conversión por perfil de arrendatario (Who) | 3 | 3 | 4 | 5 | 15 | 7 | Empate 15. Menor $R=3$. |
-| Q6 | Distritos y categorías con demanda insatisfecha (Where) | 2 | 4 | 4 | 3 | 13 | 8 | Puntuación única. |
-| Q10 | Selector i18n (ES/EN) en conversión de turistas (What) | 3 | 3 | 3 | 3 | 12 | 9 | Empate 12. Mayor $R=3$. |
-| Q9 | Frecuencia de consulta IoT vs. incidencias (When) | 4 | 2 | 3 | 3 | 12 | 10 | Empate 12. Menor $R=2$. |
+| ID | Pregunta Corta | Confianza (C) | Riesgo (R) | Impacto (I) | Interés (IN) | Total (S_total) | Prioridad | Criterio de Orden / Desempate |
+| -- | -------------- | ------------- | ---------- | ----------- | ------------ | --------------- | --------- | ----------------- |
+| Q1 | ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados? | 3 | 5 | 5 | 5 | 18 | 1 | Mayor puntaje total absoluto. |
+| Q4 | ¿Incrementará la implementación de filtros de búsqueda (marca, precio, fechas) la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista? | 3 | 4 | 5 | 5 | 17 | 2 | Empate a 17. Mayor R = 4. |
+| Q2 | ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio? | 2 | 5 | 5 | 4 | 16 | 3 | Empate a 16. Mayor R = 5. |
+| Q3 | ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños? | 3 | 4 | 4 | 4 | 15 | 4 | Empate a 15. Mayor R = 4. |
 
 ### 8.1.5. Tarjetas de Experimento (Experiment Cards)
 
-### Experiment Card 1 (Prioridad 1) — Q1: Abandono de Publicación del Propietario
+Basados en las preguntas establecidas y ordenadas por prioridad (**Q1**, **Q4**, **Q2** y **Q3**) e integrando las hipótesis, métricas, condiciones, muestras y herramientas.
 
-#### Anverso (Front Side)
-* **Pregunta (Question):** ¿Por qué los propietarios registrados abandonan el flujo de publicación o desactivan sus vehículos antes de completar su primer alquiler exitoso?
-* **Motivación (Why):** Si los arrendadores no publican ni mantienen activa su flota, la oferta del marketplace P2P colapsa y el producto pierde liquidez.
-* **Lo Más Simple Útil (What):** Intercepto modal no bloqueante activado al pausar/eliminar una publicación o abandonar el formulario de registro de vehículo, complementado con micro-entrevistas de 10 minutos.
-* **Hipótesis (Hypothesis):** SIN HIPÓTESIS. Pregunta Exploratoria. No existe una creencia previa comprobada sobre la causa raíz de deserción; forzar $H_1/H_0$ introduciría sesgos de confirmación (*lurking beliefs*).
+#### Experiment Card 1 (Prioridad 1) — Q1: Reseñas Verificadas y Perfiles Detallados en Conversión de Reservas
 
-#### Reverso (Reverse Side)
+**Anverso (Front Side)**
+* **Pregunta (Question):** ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados?
+* **Motivación (Why):** Los arrendatarios perciben riesgo al alquilar en canales informales o a desconocidos; mostrar insignias de "Propietario Verificado" (validación de identidad y documentos) y reseñas verificadas destacadas fortalece la confianza e impulsa la conversión de visita a reserva.
+* **Lo Más Simple Útil (What):** Variante experimental del catálogo/perfil del vehículo con insignia de "Propietario Verificado", calificación promedio en estrellas y reseñas destacadas frente a la tarjeta/perfil estándar con información técnica básica y precio.
+* **Hipótesis (Hypothesis):**
+  * **Hipótesis Alternativa ($H_1$):** Mostrar insignias de "Propietario Verificado" y reseñas destacadas incrementará la tasa de conversión (visita a perfil → solicitud de reserva) al menos en un **20%** sobre una tasa base estimada del **5%** frente al perfil estándar.
+  * **Hipótesis Nula ($H_0$):** La implementación de insignias y reseñas no aumentará la tasa de conversión en un **20%** o más.
+
+**Reverso (Reverse Side)**
 * **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** Distribución porcentual de motivos de abandono/pausa (desconfianza por seguridad, fricción en carga de fotos/documentos, comisión, falta de demanda).
-  * **Métricas de Salud (Do No Harm):** Tasa de respuesta del intercepto ($> 40\%$), tasa de completación del flujo de registro sin errores HTTP 400/500.
-* **Condiciones (Conditions - Delimitación Poblacional):**
-  * **Inclusión:** Usuarios con rol `ROLE_OWNER` que inician el alta de un vehículo o cambian su estado de `AVAILABLE` a `MAINTENANCE`/baja en los primeros 30 días.
-  * **Exclusión:** Cuentas bloqueadas por validación fallida de identidad o pruebas internas QA.
-* **Escala y Método (Scale & Rigor):**
-  * **Muestra y Granularidad:** $N = 200$ encuestas *in-app* completadas + $15$ entrevistas cualitativas de profundidad (saturación de patrones).
-  * **Ventana Temporal:** 30 días continuos.
-  * **Método:** *Mixed Methods* (Telemetría de eventos en Angular/GA4 + Entrevistas semiestructuradas).
-
-### Experiment Card 2 (Prioridad 2) — Q3: Respaldo Contractual Digital vs. Depósito Tradicional
-
-#### Anverso (Front Side)
-* **Pregunta (Question):** ¿Cómo afecta el reemplazo del depósito de garantía en efectivo por un contrato digital verificado con retención protegida a la tasa de conversión de reserva del arrendatario?
-* **Motivación (Why):** Las entrevistas revelaron que exigir depósitos elevados a desconocidos es la principal barrera de entrada para los arrendatarios.
-* **Lo Más Simple Útil (What):** Mostrar en el checkout de reserva la modalidad de "Contrato Digital Verificado sin Depósito en Efectivo" frente al flujo estándar con garantía tradicional.
-* **Hipótesis Alternativa ($H_1$):** Incorporar el contrato digital verificado sin depósito en efectivo incrementará la tasa de conversión de solicitudes de reserva (`POST /api/v1/bookings`) en un 25% relativo frente al flujo con depósito tradicional.
-* **Hipótesis Nula ($H_0$):** El esquema de contrato digital sin depósito no generará diferencias estadísticamente significativas en la tasa de conversión de reservas ($p \ge \alpha$).
-
-#### Reverso (Reverse Side)
-* **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** Tasa de conversión de reserva (% de usuarios que confirman solicitud tras visualizar detalle del vehículo).
-  * **Métricas de Salud (Do No Harm):** Tasa de disputas o daños reportados al finalizar el alquiler ($< 2\%$), tasa de cancelación posterior por parte del propietario.
+  * **Métrica Primaria Representativa:** Tasa de Conversión de Reservas (solicitudes de reserva completadas / visitas a perfil o catálogo) y clics en el botón "Reservar" por variante.
+  * **Métricas de Salud (Do No Harm):** Tasa de rebote en la ficha del vehículo, tiempo en página y confianza percibida en encuestas de salida (escala 1–5, objetivo $\ge 4$).
 * **Condiciones (Conditions):**
-  * **Control (A):** Flujo de reserva con exigencia de depósito de garantía tradicional.
-  * **Tratamiento (B):** Flujo de reserva respaldado por Contrato Digital y verificación de identidad sin depósito en efectivo.
-* **Escala y Método (Scale & Rigor):**
-  * **Significancia ($\alpha$):** $0.05$ (5% probabilidad de Error Tipo I).
-  * **Poder Estadístico ($1 - \beta$):** $0.80$ (80% probabilidad de detectar efecto real).
-  * **Efecto Mínimo Detectable (MDE):** $20\%$ relativo sobre la tasa base de conversión.
-  * **Tamaño Muestral ($N$):** $800$ usuarios únicos por variante ($N_{total} = 1,600$).
-  * **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral $N$ y la ventana de 30 días.
-  * **Método:** Prueba A/B controlada en aplicación Web/Móvil.
+  * **Inclusión:** Arrendatarios que visualizan el catálogo o ficha de vehículos (Variante B / 50%: diseño To-Be con insignia de "Propietario Verificado", calificación en estrellas y reseñas destacadas; Grupo Control A / 50%: diseño As-Is con información técnica básica y precio).
+  * **Exclusión:** Tráfico interno de pruebas del equipo, bots o sesiones incompletas.
+* **Escala y Método (Scale & Method):**
+  * **Muestra y Granularidad:** Mínimo de $3,800$ visitantes únicos por variante (**Total: $7,600$ visitantes**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **20%** relativo sobre una base del **5%**.
+  * **Ventana Temporal:** 21 días continuos.
+  * **Método:** Prueba A/B controlada ejecutada con **Optimizely** y **Google Analytics**, complementada con análisis cualitativo visual en **Hotjar** y encuestas de salida.
 
-### Experiment Card 3 (Prioridad 3) — Q2: Impacto del Indicador Visual de Telemetría IoT Activa
+---
 
-#### Anverso (Front Side)
-* **Pregunta (Question):** ¿Qué impacto tiene mostrar un indicador visual de "Telemetría IoT Activa" en la ficha del vehículo sobre la tasa de solicitudes de reserva aprobadas por el propietario?
-* **Motivación (Why):** Los propietarios temen el mal uso o robo de sus unidades; evidenciar explícitamente que el monitoreo GPS y de sensores está activo debe reducir su resistencia al aprobar solicitudes.
-* **Lo Más Simple Útil (What):** Incorporar una insignia destacada de "Monitoreo IoT Activo (GPS + Velocidad)" en el detalle de la solicitud de reserva y en la ficha del vehículo frente a la vista estándar sin indicador explícito.
-* **Hipótesis Alternativa ($H_1$):** Mostrar el indicador visual de "Telemetría IoT Activa" incrementará la tasa de aprobación de solicitudes de reserva (`PUT /api/v1/bookings/{bookingId}/confirm`) por parte de los arrendadores en un 20% relativo frente a la interfaz sin el indicador visual.
-* **Hipótesis Nula ($H_0$):** La presencia del indicador visual de "Telemetría IoT Activa" no producirá diferencias estadísticamente significativas en la tasa de aprobación de solicitudes ($p \ge \alpha$).
+#### Experiment Card 2 (Prioridad 2) — Q4: Filtros de Búsqueda (Marca, Precio y Fechas) en Solicitudes de Reserva
 
-#### Reverso (Reverse Side)
+**Anverso (Front Side)**
+* **Pregunta (Question):** ¿Incrementará la implementación de filtros de búsqueda por marca, precio y fechas la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista?
+* **Motivación (Why):** Buscar manualmente en una lista simple dificulta encontrar un vehículo adecuado a tiempo y presupuesto; filtrar por marca, rango de precio y fechas de disponibilidad acelera la selección y reduce la fricción hacia la reserva.
+* **Lo Más Simple Útil (What):** Interfaz del catálogo con filtros dinámicos por marca, rango de precio y fechas de disponibilidad frente a la versión As-Is con lista simple y búsqueda de texto libre.
+* **Hipótesis (Hypothesis):**
+  * **Hipótesis Alternativa ($H_1$):** El uso de filtros avanzados por marca, precio y fechas reducirá el tiempo promedio para completar una reserva al menos en un **30%** respecto a una línea base estimada de **120 segundos** (e incrementará la tasa de solicitudes de reserva) frente a la búsqueda simple por lista.
+  * **Hipótesis Nula ($H_0$):** La implementación de filtros avanzados no reducirá el tiempo promedio para completar una reserva en un **30%** (o más).
+
+**Reverso (Reverse Side)**
 * **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** Tasa de aprobación de solicitudes de reserva (% de solicitudes `PENDING` transicionadas a `CONFIRMED` sobre el total recibido).
-  * **Métricas de Salud (Do No Harm):** Tiempo promedio de respuesta del propietario ante una solicitud ($< 6$ horas), tasa de cancelación posterior a la confirmación ($< 3\%$).
+  * **Métrica Primaria Representativa:** Tiempo Promedio para completar la tarea de reserva (en segundos) y tasa de solicitudes de reserva.
+  * **Métricas de Salud (Do No Harm):** Tasa de éxito de la tarea (objetivo $> 80\%$), número de clics en la interfaz de búsqueda y comentarios cualitativos en voz alta sobre facilidad de uso.
 * **Condiciones (Conditions):**
-  * **Control (A):** Vista estándar de gestión de solicitudes (`GET /api/v1/bookings/my-requests`) sin distintivo explícito de telemetría IoT activa.
-  * **Tratamiento (B):** Vista con insignia visual de "Telemetría IoT Activa" y resumen de última conexión satelital verificada (`GET /api/v1/telemetry/vehicle/{vehicleId}/latest`).
-  * **Población:** Arrendadores (`ROLE_OWNER`) con al menos un vehículo en estado `AVAILABLE` y una solicitud recibida.
-* **Escala y Método (Scale & Rigor):**
-  * **Significancia ($\alpha$):** $0.05$ (5% probabilidad de Error Tipo I).
-  * **Poder Estadístico ($1 - \beta$):** $0.80$ (80% probabilidad de detectar el efecto real).
-  * **Efecto Mínimo Detectable (MDE):** $15\%$ relativo sobre la tasa base de aprobación.
-  * **Tamaño Muestral ($N$):** $950$ solicitudes evaluadas por variante ($N_{total} = 1,900$).
-  * **Regla de No-Peeking:** Evaluación estadística congelada hasta alcanzar el tamaño muestral $N$ y cumplir la ventana de 30 días.
-  * **Método:** Prueba A/B de interfaz (*UI Feature Flag*) en aplicación Web (Angular) y Móvil (Android Kotlin).
+  * **Inclusión:** Arrendatarios que buscan un vehículo por marca, rango de precio y fechas de disponibilidad (Variante B / 50%: catálogo To-Be con filtros dinámicos; Grupo Control A / 50%: catálogo As-Is con lista simple y barra de búsqueda de texto libre).
+  * **Exclusión:** Participantes fuera del segmento objetivo o tareas interrumpidas por fallos externos no asociados al catálogo.
+* **Escala y Método (Scale & Method):**
+  * **Muestra y Granularidad:** Mínimo de $30$ participantes por grupo (**Total: $60$ participantes**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **30%** de reducción sobre una base de **120 segundos**.
+  * **Ventana Temporal:** 2 semanas (14 días).
+  * **Método:** Pruebas de usabilidad y experimento controlado apoyado en **Optimizely**, **Google Analytics** y **Hotjar** (grabaciones/mapas de calor y comentarios en voz alta).
 
-### Experiment Card 4 (Prioridad 4) — Q5: Visibilidad de Reseñas Verificadas en el Catálogo
+---
 
-#### Anverso (Front Side)
-* **Pregunta (Question):** ¿Qué efecto produce mostrar las reseñas verificadas (1 a 5 estrellas) en la tarjeta principal del catálogo frente a ocultarlas hasta el detalle del vehículo sobre la tasa de clics (CTR) hacia reserva?
-* **Motivación (Why):** Validar si la prueba social inmediata en el catálogo principal acelera el descubrimiento de opciones confiables y aumenta la intención de alquiler.
-* **Lo Más Simple Útil (What):** Renderizar el promedio de estrellas y contador de reseñas (`GET /api/v1/reviews/vehicle/{vehicleId}`) directamente en la tarjeta de vehículo del catálogo (`GET /api/v1/vehicles`) frente a mostrarlas únicamente dentro de la vista de detalle.
-* **Hipótesis Alternativa ($H_1$):** Exponer la calificación promedio en estrellas y cantidad de reseñas en la tarjeta principal del catálogo incrementará el CTR hacia el botón de reserva en un 18% relativo frente a ocultarlas hasta la ficha detallada.
-* **Hipótesis Nula ($H_0$):** Mostrar las calificaciones en la tarjeta principal del catálogo no generará un incremento estadísticamente significativo en el CTR hacia reserva ($p \ge \alpha$).
+#### Experiment Card 3 (Prioridad 3) — Q2: Valor del Monitoreo IoT Frente a Reducción de Comisión para Propietarios
 
-#### Reverso (Reverse Side)
+**Anverso (Front Side)**
+* **Pregunta (Question):** ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio?
+* **Motivación (Why):** Los propietarios sienten temor por el mal uso o robo de su vehículo al alquilarlo; evaluar el efecto de la demostración interactiva de telemetría IoT (GPS, odómetro y nivel de combustible en mapa) frente a incentivos económicos permite definir qué palanca impulsa más la publicación.
+* **Lo Más Simple Útil (What):** Demostración interactiva del panel de monitoreo IoT (visualización de GPS, odómetro y nivel de combustible) previa al formulario de publicación frente al flujo sin demostración interactiva (solo información textual y contrato/comisión base).
+* **Hipótesis (Hypothesis):**
+  * **Hipótesis Alternativa ($H_1$):** Los propietarios expuestos a la demostración interactiva de monitoreo IoT mostrarán una Tasa de Publicación de Vehículos al menos un **25%** superior sobre una tasa base estimada del **15%** y una percepción de seguridad $\ge 4$ (escala 1–5) frente al grupo sin la demostración.
+  * **Hipótesis Nula ($H_0$):** La exposición a la funcionalidad de monitoreo IoT no aumentará la tasa de publicación de vehículos en un **25%** (o más).
+
+**Reverso (Reverse Side)**
 * **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** *Click-Through Rate* (CTR) hacia el flujo de reserva (% de sesiones en catálogo que hacen clic en "Reservar" o acceden al formulario de fechas).
-  * **Métricas de Salud (Do No Harm):** Tasa de concentración de clics (evitar que el 90% del tráfico se concentre en solo 3 autos dejando sin visibilidad a vehículos nuevos sin reseñas), tasa de rebote en ficha de detalle.
+  * **Métrica Primaria Representativa:** Tasa de Publicación de Vehículos (formularios completados / propietarios registrados o participantes) y preferencia relativa entre monitoreo IoT y reducción de comisión.
+  * **Métricas de Salud (Do No Harm):** Percepción de seguridad (escala 1–5, objetivo $\ge 4$) e intención de listar un vehículo real en los próximos 30 días.
 * **Condiciones (Conditions):**
-  * **Control (A):** Tarjeta de vehículo en catálogo mostrando únicamente foto, marca, modelo, año y tarifa diaria (`dailyPrice`).
-  * **Tratamiento (B):** Tarjeta de vehículo enriquecida con insignia de calificación promedio (1–5 estrellas) y número de alquileres verificados (o etiqueta "Nuevo en RentiCar" si aún no tiene reseñas).
-* **Escala y Método (Scale & Rigor):**
-  * **Significancia ($\alpha$):** $0.05$.
-  * **Poder Estadístico ($1 - \beta$):** $0.80$.
-  * **Efecto Mínimo Detectable (MDE):** $15\%$ relativo sobre el CTR base.
-  * **Tamaño Muestral ($N$):** $1,400$ usuarios únicos por variante ($N_{total} = 2,800$).
-  * **Ventana Temporal y No-Peeking:** 30 días continuos sin detención anticipada.
-  * **Método:** Prueba A/B de UI en el catálogo público web y móvil.
+  * **Inclusión:** Propietarios de vehículos (Variante B / 50%: expuestos a la demostración interactiva del panel IoT con GPS, odómetro y combustible antes de publicar; Grupo Control A / 50%: completan el flujo sin demostración interactiva, con información textual).
+  * **Exclusión:** Registros duplicados, pruebas internas o usuarios sin vehículo/perfil válido.
+* **Escala y Método (Scale & Method):**
+  * **Muestra y Granularidad:** Mínimo de $400$ propietarios por variante (**Total: $800$ propietarios**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **25%** relativo sobre una TPV base del **15%**.
+  * **Ventana Temporal:** 21 días continuos.
+  * **Método:** Experimento controlado / prueba de concepto instrumentada con **Optimizely** y **Google Analytics**, más encuesta de percepción de seguridad e intención de publicación a 30 días.
 
-### Experiment Card 5 (Prioridad 5) — Q8: Cálculo Automático de Tarifa y Tiempo de Reserva
+---
 
-#### Anverso (Front Side)
-* **Pregunta (Question):** ¿Cómo influye el cálculo automático de tarifa total con desglose transparente en tiempo real sobre el tiempo promedio de completación del flujo de reserva?
-* **Motivación (Why):** Los arrendatarios abandonan procesos cuando desconocen el costo total final o deben calcular manualmente tarifas por días y comisiones.
-* **Lo Más Simple Útil (What):** Implementar un widget reactivo en el selector de fechas que actualiza instantáneamente el total (`calculateTotalPrice()`) con desglose por día y tarifa de servicio frente a mostrar el total recién en la pantalla final de confirmación.
-* **Hipótesis Alternativa ($H_1$):** El cálculo automático reactivo con desglose transparente durante la selección de fechas reducirá el tiempo promedio de completación de reserva (`POST /api/v1/bookings`) por debajo de los 5 minutos (reducción relativa del 30% frente al flujo secuencial sin desglose previo).
-* **Hipótesis Nula ($H_0$):** El cálculo automático reactivo con desglose en tiempo real no reducirá de forma estadísticamente significativa el tiempo de completación del flujo de reserva ($p \ge \alpha$).
+#### Experiment Card 4 (Prioridad 4) — Q3: Seguro de Daños y Retención de Propietarios Tras el Primer Alquiler
 
-#### Reverso (Reverse Side)
+**Anverso (Front Side)**
+* **Pregunta (Question):** ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños?
+* **Motivación (Why):** Tras el primer alquiler, el temor a daños no cubiertos o disputas sin respaldo puede provocar el retiro de vehículos; ofrecer el paquete "Protección RentiCar" (seguro de cobertura de daños y soporte prioritario para disputas) busca reducir el *churn* y fidelizar la oferta.
+* **Lo Más Simple Útil (What):** Paquete "Protección RentiCar" (seguro de cobertura de daños + canal de soporte prioritario para disputas) tras completar un alquiler frente a la condición de control con el sistema de reseñas estándar sin el paquete de protección adicional.
+* **Hipótesis (Hypothesis):**
+  * **Hipótesis Alternativa ($H_1$):** Los propietarios que reciben el paquete "Protección RentiCar" presentarán una Tasa de Retención (reactivación/mantenimiento de publicación) superior, equivalente a una reducción relativa del **15%** en la tasa de *churn* base estimada en **20%** (o incremento de retención $\ge 15\%$) frente al grupo de control en los 3 meses posteriores al primer alquiler.
+  * **Hipótesis Nula ($H_0$):** La incorporación del paquete "Protección RentiCar" no incrementará la tasa de retención de los propietarios en un **15%** (o más) —ni reducirá el *churn* en la proporción objetivo— durante los 3 meses posteriores al primer alquiler.
+
+**Reverso (Reverse Side)**
 * **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** Tiempo mediano y promedio (en segundos) desde la selección de fecha de inicio hasta el envío exitoso de `POST /api/v1/bookings`.
-  * **Métricas de Salud (Do No Harm):** Tasa de abandono en el selector de fechas ($< 15\%$), tasa de errores de validación HTTP 400 por solapamiento de fechas.
+  * **Métrica Primaria Representativa:** Tasa de Retención de Propietarios (% de propietarios que reactivan o mantienen su publicación en los 3 meses siguientes al primer alquiler).
+  * **Métricas de Salud (Do No Harm):** Número/tasa de tickets de soporte por daños o disputas y Net Promoter Score (NPS) tras la experiencia de alquiler.
 * **Condiciones (Conditions):**
-  * **Control (A):** Flujo estándar donde el usuario elige fechas y visualiza el importe total consolidado únicamente en el paso final de resumen.
-  * **Tratamiento (B):** Flujo con cálculo reactivo instantáneo en pantalla y desglose transparente (tarifa diaria $\times$ días + tarifa de protección) al modificar cualquier fecha.
-* **Escala y Método (Scale & Rigor):**
-  * **Significancia ($\alpha$):** $0.05$.
-  * **Poder Estadístico ($1 - \beta$):** $0.80$.
-  * **Efecto Mínimo Detectable (MDE):** Reducción de $60$ segundos (o $20\%$ relativo) en el tiempo de flujo.
-  * **Tamaño Muestral ($N$):** $750$ flujos de reserva iniciados por variante ($N_{total} = 1,500$).
-  * **Regla de No-Peeking:** Evaluación congelada hasta completar $N$ sesiones válidas durante 30 días.
-  * **Método:** Prueba A/B funcional instrumentada con eventos de tiempo en Google Analytics 4.
-
-### Experiment Card 6 (Prioridad 6) — Q7: Notificación Push vs. Correo en Aprobación
-
-#### Anverso (Front Side)
-- **Pregunta (Question):** ¿Cuándo logran los arrendadores mayor tasa de aceptación de solicitudes: con notificaciones push inmediatas en app móvil o mediante confirmación por correo electrónico?
-- **Motivación (Why):** Si el propietario no responde a tiempo a una solicitud de reserva, el arrendatario abandona el flujo o busca alternativas fuera de la plataforma, reduciendo la conversión y la liquidez de RentiCar.
-- **Lo Más Simple Útil (What):** Enviar alertas instantáneas mediante notificación push nativa en Android (Kotlin) al crearse una reserva en estado PENDING frente al despacho exclusivo por correo electrónico transaccional.
-- **Hipótesis Alternativa (H_1):** Enviar notificaciones push inmediatas en la app móvil incrementará la tasa de aceptación de solicitudes de reserva por parte de los arrendadores en un 20% relativo frente al envío por correo electrónico.
-- **Hipótesis Nula (H_0):** El canal de notificación (notificación push en app móvil vs. correo electrónico) no generará diferencias estadísticamente significativas en la tasa de aceptación de solicitudes de reserva (p \ge \alpha).
-
-#### Reverso (Reverse Side)
-- **Medidas (Measures):**
-  - **Métrica Primaria Representativa:** Tasa de aceptación de solicitudes (% de solicitudes de reserva recibidas que son aprobadas por el propietario dentro de la ventana de evaluación).
-  - **Métricas de Salud (Do No Harm):** Tasa de solicitudes expiradas o sin respuesta, tasa de rechazos rápidos/accidentales, y tasa de desactivación de notificaciones push.
-- **Condiciones (Conditions - Delimitación Poblacional):**
-  - **Inclusión:** Usuarios con rol `ROLE_OWNER` que cuenten con al menos un vehículo activo y reciban una solicitud de reserva pendiente en la ventana del experimento.
-  - **Exclusión:** Cuentas inactivas/suspendidas, solicitudes canceladas por el arrendatario antes de ser vistas o pruebas internas QA.
-- **Escala y Método (Scale & Rigor):**
-  - **Significancia ($\alpha$):** 0.05 (5% de probabilidad de Error Tipo I).
-  - **Poder Estadístico ($1 - \beta$):** 0.80 (80% de probabilidad de detectar un efecto real).
-  - **Efecto Mínimo Detectable (MDE):** 20\% relativo sobre la tasa base de aceptación de solicitudes.
-  - **Muestra y Granularidad:** N = 800 solicitudes elegibles por variante (N_{total} = 1,600) o el volumen equivalente alcanzado en la ventana definida con asignación aleatoria equilibrada entre A y B.
-  - **Ventana Temporal:** 30 días continuos.
-  - **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral N y la ventana temporal definida.
-  - **Método:** Prueba A/B controlada en aplicación Web/Móvil + servicio de notificaciones (con telemetría de eventos en Angular/GA4 y backend).
-
-### Experiment Card 7 (Prioridad 7) — Q4: Conversión y Cancelación por Perfil de Arrendatario
-
-#### Anverso (Front Side)
-- **Pregunta (Question):** ¿Qué segmento de arrendatarios (usuarios recurrentes de fin de semana vs. usuarios corporativos/laborales) presenta mayor tasa de finalización de reservas y menor tasa de cancelación?
-- **Motivación (Why):** Identificar qué perfil de conductor genera mayor retención y cumplimiento permite enfocar campañas de adquisición y ajustar la disponibilidad de flota en RentiCar.
-- **Lo Más Simple Útil (What):** Selector opcional de motivo de viaje (ocio/fin de semana vs. trabajo/corporativo) en el flujo de reserva (`POST /api/v1/bookings`) combinado con análisis de cohortes de historial de reservas.
-- **Hipótesis (Hypothesis):** SIN HIPÓTESIS. Pregunta Exploratoria. Se busca descubrir patrones reales de comportamiento y cumplimiento por segmento de usuario sin introducir sesgos previos (*lurking beliefs*).
-
-#### Reverso (Reverse Side)
-- **Medidas (Measures):**
-  - **Métrica Primaria Representativa:** Tasa de finalización (`COMPLETED`) y tasa de cancelación (`CANCELLED`) segmentadas por perfil de arrendatario (fin de semana vs. corporativo/laboral).
-  - **Métricas de Salud (Do No Harm):** Tasa de completación del formulario de reserva sin caída frente al flujo base (< 2% de abandono adicional), tasa de respuesta del selector de perfil (> 70%).
-- **Condiciones (Conditions - Delimitación Poblacional):**
-  - **Inclusión:** Usuarios con rol `ROLE_RENTER` que generen al menos una solicitud de reserva válida durante la ventana de observación.
-  - **Exclusión:** Reservas rechazadas por falta de disponibilidad del propietario o registros de pruebas internas QA.
-- **Escala y Método (Scale & Rigor):**
-  - **Muestra y Granularidad:** N = 600 reservas registradas segmentadas por cohorte de usuario (`ROLE_RENTER`).
-  - **Ventana Temporal:** 30 días continuos.
-  - **Método:** Estudio observacional de cohortes y analítica de comportamiento (eventos en Angular/GA4 + consultas sobre historial de reservas en backend).
-
-### Experiment Card 8 (Prioridad 8) — Q6: Distritos y Categorías con Demanda Insatisfecha
-
-#### Anverso (Front Side)
-- **Pregunta (Question):** ¿En qué distritos de Lima Metropolitana y qué categorías de vehículos (Sedán económico, SUV, Eléctrico/Híbrido) se concentra la mayor demanda orgánica de búsqueda sin oferta disponible?
-- **Motivación (Why):** Conocer dónde y en qué categorías existe demanda real sin oferta permite priorizar la captación de propietarios y vehículos en zonas clave de Lima Metropolitana.
-- **Lo Más Simple Útil (What):** Registro de eventos de búsqueda y filtrado (`GET /api/v1/vehicles`) que retornan cero o baja disponibilidad por distrito de Lima Metropolitana y categoría (Sedán económico, SUV, Eléctrico/Híbrido), acompañado de un aviso sugerente no intrusivo para ampliar fechas o recibir alertas.
-- **Hipótesis (Hypothesis):** SIN HIPÓTESIS. Pregunta Exploratoria. Se busca identificar patrones geográficos y de categoría de demanda insatisfecha sin forzar supuestos previos (*lurking beliefs*).
-
-#### Reverso (Reverse Side)
-- **Medidas (Measures):**
-  - **Métrica Primaria Representativa:** Distribución y ranking de búsquedas/consultas sin oferta disponible cruzadas por distrito de Lima Metropolitana y categoría de vehículo (Sedán económico, SUV, Eléctrico/Híbrido).
-  - **Métricas de Salud (Do No Harm):** Tasa de rebote o abandono inmediato tras una búsqueda sin resultados, y latencia/tasa de errores HTTP 400/500 en el endpoint de búsqueda.
-- **Condiciones (Conditions - Delimitación Poblacional):**
-  - **Inclusión:** Consultas de búsqueda o aplicación de filtros de ubicación/categoría en Web o Móvil dentro de Lima Metropolitana durante la ventana del estudio.
-  - **Exclusión:** Consultas automatizadas/bots, búsquedas fuera del ámbito objetivo si no aplican o pruebas internas QA.
-- **Escala y Método (Scale & Rigor):**
-  - **Muestra y Granularidad:** N = 1,000 eventos de búsqueda/filtrado elegibles agregados por distrito, categoría y sesión/usuario.
-  - **Ventana Temporal:** 30 días continuos.
-  - **Método:** Estudio observacional de telemetría y analítica de producto (eventos en Angular/GA4 + logs de búsqueda en backend).
-
-### Experiment Card 9 (Prioridad 9) — Q10: Selector i18n (ES/EN) en Conversión de Turistas
-
-#### Anverso (Front Side)
-- **Pregunta (Question):** ¿Qué impacto tiene el selector de idioma (ES/EN) en la Landing Page sobre la tasa de registro de visitantes internacionales o turistas?
-- **Motivación (Why):** Facilitar la comprensión de la propuesta de valor y del flujo en inglés puede reducir la barrera idiomática para visitantes internacionales o turistas interesados en alquilar vehículos en RentiCar.
-- **Lo Más Simple Útil (What):** Prueba A/B en la Landing Page de RentiCar donde un grupo dispone del selector de idioma (`i18n` ES/EN) visible en la cabecera y el otro mantiene únicamente la vista base en español sin selector.
-- **Hipótesis Alternativa (H_1):** Habilitar el selector de idioma (`ES/EN`) en la Landing Page incrementará la tasa de registro de visitantes internacionales o turistas en un 20% relativo frente a la versión solo en español.
-- **Hipótesis Nula (H_0):** La disponibilidad del selector de idioma (`ES/EN`) en la Landing Page no generará diferencias estadísticamente significativas en la tasa de registro de visitantes internacionales o turistas ($p \ge \alpha$).
-
-#### Reverso (Reverse Side)
-- **Medidas (Measures):**
-  - **Métrica Primaria Representativa:** Tasa de registro completado (% de sesiones de visitantes internacionales/turistas en la Landing Page que completan el registro de cuenta).
-  - **Métricas de Salud (Do No Harm):** Tasa de rebote general de la Landing Page, tiempo de carga de la página sin degradación perceptible y tasa de registro de usuarios en español sin caída significativa.
-- **Condiciones (Conditions - Delimitación Poblacional):**
-  - **Inclusión:** Sesiones de visitantes internacionales o turistas en la Landing Page de RentiCar (identificados por configuración de idioma/región del navegador o selección de inglés en el grupo de tratamiento) durante la ventana del experimento.
-  - **Exclusión:** Tráfico de bots/crawlers, sesiones internas del equipo o pruebas QA.
-- **Escala y Método (Scale & Rigor):**
-  - **Significancia ($\alpha$):** 0.05 (5% de probabilidad de Error Tipo I).
-  - **Poder Estadístico ($1 - \beta$):** 0.80 (80% de probabilidad de detectar un efecto real).
-  - **Efecto Mínimo Detectable (MDE):** 20% relativo sobre la tasa base de registro del segmento objetivo.
-  - **Muestra y Granularidad:** N = 500 sesiones elegibles por variante (N_{total} = 1,000) o el volumen acumulado en la ventana temporal definida con asignación aleatoria equilibrada entre A y B.
-  - **Ventana Temporal:** 30 días continuos.
-  - **Regla de No-Peeking:** Evaluación estadística congelada hasta completar el tamaño muestral N y la ventana temporal definida.
-  - **Método:** Prueba A/B controlada en la Landing Page de RentiCar (con telemetría de eventos en Angular/GA4).
-
-### Experiment Card 10 (Prioridad 10) — Q9: Frecuencia de Consulta IoT vs. Incidencias
-
-#### Anverso (Front Side)
-- **Pregunta (Question):** ¿Con qué frecuencia los arrendadores consultan el panel de telemetría IoT en tiempo real durante una reserva activa y qué correlación existe con reportes de incidencias?
-- **Motivación (Why):** Comprender cómo y cuándo los propietarios monitorean sus vehículos en ruta permite optimizar las alertas preventivas y priorizar mejoras en el módulo de telemetría IoT de RentiCar.
-- **Lo Más Simple Útil (What):** Instrumentación de eventos de visualización y actualización del panel de telemetría en tiempo real (`GET /api/v1/telemetry/vehicle/{id}/latest` y vista en mapa Leaflet) cruzada con el registro de reportes o incidencias ocurridas durante alquileres activos.
-- **Hipótesis (Hypothesis):** SIN HIPÓTESIS. Pregunta Exploratoria. Se busca descubrir patrones reales de frecuencia de monitoreo y su asociación con incidencias sin forzar supuestos previos (*lurking beliefs*).
-
-#### Reverso (Reverse Side)
-- **Medidas (Measures):**
-  - **Métrica Primaria Representativa:** Frecuencia media de consultas al panel de telemetría IoT por reserva activa y coeficiente de correlación entre nivel de monitoreo y tasa de incidencias reportadas.
-  - **Métricas de Salud (Do No Harm):** Latencia de carga del mapa y endpoints de telemetría (< 2 s), tasa de errores HTTP 400/500 en consultas IoT ($< 1\%$), y ausencia de degradación en el rendimiento de la vista del propietario.
-- **Condiciones (Conditions - Delimitación Poblacional):**
-  - **Inclusión:** Usuarios con rol `ROLE_OWNER` que mantengan al menos una reserva activa en curso durante la ventana de observación.
-  - **Exclusión:** Reservas canceladas antes de iniciar el viaje, vehículos sin flujo de telemetría activo o pruebas internas QA.
-- **Escala y Método (Scale & Rigor):**
-  - **Muestra y Granularidad:** N = 300 reservas activas monitoreadas con granularidad a nivel de sesión de propietario y reserva.
-  - **Ventana Temporal:** 30 días continuos.
-  - **Método:** Estudio observacional correlacional y analítica de telemetría (logs de eventos en Angular/GA4 + registros de telemetría IoT e incidencias en backend).
-
+  * **Inclusión:** Propietarios que han completado al menos un alquiler en la plataforma (Variante B / 50%: reciben el paquete "Protección RentiCar" con seguro de cobertura de daños y soporte prioritario para disputas; Grupo Control A / 50%: reciben únicamente el sistema de reseñas estándar).
+  * **Exclusión:** Bajas por motivos ajenos al servicio (como venta definitiva del vehículo) o cuentas inactivas sin alquiler completado.
+* **Escala y Método (Scale & Method):**
+  * **Muestra y Granularidad:** Mínimo de $500$ propietarios por variante (**Total: $1,000$ propietarios**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **15%** de reducción sobre un *churn* base del **20%**.
+  * **Ventana Temporal:** 21 días para la asignación/ejecución experimental y seguimiento de retención hasta 3 meses posteriores al primer alquiler.
+  * **Método:** Experimento por cohortes gestionado con **Optimizely** y **Google Analytics**, complementado con seguimiento de tickets de soporte, NPS y entrevistas de seguimiento.
+    
 ### 8.1.6. Resumen de Parámetros de Diseño y Rigor Experimental
 
 | Criterio Metodológico | Estándar Aplicado en el Plan XDPD de RentiCar |
 | :--- | :--- |
-| **Probar vs. Validar** | Evaluaciones neutrales mediante hipótesis explícitas ($H_1$ y $H_0$) en todas las preguntas *Belief-led* (Q2, Q3, Q4, Q5, Q7, Q8, Q10). |
-| **Preguntas Exploratorias** | Ausencia obligatoria de $H_1/H_0$ en Q1, Q6 y Q9 para evitar sesgos de confirmación (*lurking beliefs*) y bucles método-pregunta. |
-| **Métricas de Salud** | Inclusión de métricas de resguardo (*Do No Harm*) en las 10 Experiment Cards para proteger la integridad del marketplace P2P. |
-| **Certeza Estadística** | Nivel de significancia $\alpha = 0.05$ (5% Error Tipo I) y poder estadístico $1 - \beta$ entre $0.80$ y $0.85$ (80%–85%). |
-| **Tamaño de Muestra ($N$)** | Calculado previamente según $\alpha$, $1 - \beta$ y el Efecto Mínimo Detectable (MDE) específico de cada experimento. |
-| **Regla de No-Peeking** | Congelamiento estricto del análisis estadístico hasta alcanzar el tamaño muestral $N$ y la ventana temporal definida (30 a 45 días). |
-| **Lo Más Simple Útil** | Separación clara entre el objeto de indagación (intervención mínima observable) y la implementación técnica completa. |
+| **Probar vs. Validar** | Evaluaciones neutrales mediante hipótesis explícitas ($H_1$ y $H_0$) formuladas en las 4 preguntas *Belief-led* del backlog (**Q1**, **Q4**, **Q2** y **Q3**). |
+| **Preguntas Exploratorias** | Ausencia de preguntas exploratorias abiertas en este ciclo; las 4 preguntas priorizadas (**Q1–Q4**) se estructuraron como hipótesis verificables (*Belief-led*) para contrastar cambios concretos en conversión, usabilidad, captación y retención. |
+| **Métricas de Salud** | Inclusión de métricas de resguardo (*Do No Harm*) en las **4 Experiment Cards** (tasa de rebote, tiempo en página, confianza percibida, tasa de éxito de tarea, percepción de seguridad, NPS y tickets por daños/disputas) para proteger la integridad del marketplace P2P. |
+| **Certeza Estadística** | Nivel de significancia $\alpha = 0.05$ (nivel de confianza del 95%, 5% Error Tipo I) y poder estadístico $1 - \beta = 0.80$ (80%). |
+| **Tamaño de Muestra ($N$)** | Calculado previamente según $\alpha = 0.05$, $1 - \beta = 0.80$ y el Efecto Mínimo Detectable (MDE) específico de cada experimento: **7,600 visitantes** (Q1), **60 participantes** (Q4), **800 propietarios** (Q2) y **1,000 propietarios** (Q3). |
+| **Regla de No-Peeking** | Congelamiento estricto del análisis estadístico hasta alcanzar el tamaño muestral $N$ y la ventana temporal definida (**14 días** para Q4 y **21 días** para Q1, Q2 y Q3, más seguimiento de retención a 3 meses en Q3). |
+| **Lo Más Simple Útil** | Separación clara entre el objeto de indagación (intervención mínima observable: insignia y reseñas en tarjeta, filtros en catálogo, demo interactiva IoT y paquete de protección) y la implementación técnica completa. |
 
 ## 8.2. Experiment Design
 
