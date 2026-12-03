@@ -393,6 +393,7 @@ ambientales y sociales.
             <br>
             AV2: Evalué el impacto de las entrevistas de usuario, el desarrollo integral de la aplicación móvil y la redacción del informe técnico en esta entrega: en lo económico, la validación temprana con usuarios y la implementación eficiente de las funcionalidades del segundo segmento evitan costos de refactorización tardía; en lo social, estructurar una interfaz móvil intuitiva y confiable garantiza una experiencia accesible y de valor para los usuarios finales; en lo ambiental, optimizar el rendimiento y la arquitectura del desarrollo móvil reduce la sobrecarga computacional innecesaria; y en lo global, consolidar la documentación del informe y la sincronización con el equipo facilita la escalabilidad y el mantenimiento del proyecto a largo plazo.
             </br>
+            TB2: Contribuí en la redacción del documento técnico y realicé la revisión del backend limpio, considerando las necesidades de cada segmento junto con factores de seguridad, privacidad y confianza (reputación y reseñas, indicadores de combustible y temperatura, y transparencia). Asimismo, llevé a cabo las entrevistas con los usuarios, comprobando que las mejoras implementadas en la plataforma resultaron claras y confiables.
             </td>
             <td>
             AV1: A partir de las entrevistas, el equipo identificó la necesidad de una plataforma centralizada de alquiler de vehículos y documentó el impacto socioeconómico y ambiental del proyecto. Con esta base estratégica, diseñaron una solución digital accesible y escalable —optimizando la landing page y la interfaz móvil— para garantizar transacciones seguras, fomentar la confianza y mejorar la experiencia de los usuarios.
@@ -5817,6 +5818,27 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
     </td>
   </tr>
 </table>
+
+---
+
+## CONCLUSIONES
+
+
+**Aplicación integral de Domain-Driven Design (DDD) como base estructural del sistema.** A lo largo de los cuatro sprints, implementamos con rigor el enfoque *Domain-Driven Design*, lo que nos permitió modelar el sistema en torno a las reglas reales del alquiler vehicular P2P y segmentarlo en cinco *Bounded Contexts* claramente definidos. Esta estrategia favoreció una solución escalable, mantenible y con bajo acoplamiento mediante *Anti-Corruption Layers* (`ListingsContextFacade` y `BookingContextFacade`), reflejada en la implementación exitosa de los módulos `IAM`, `Listings & Fleet Management`, `Booking & Digital Contract`, `IoT Monitoring & Route Simulation` y `Reviews & Reputation`.
+
+**Desarrollo completo de la solución con visión modular y centrada en el usuario.** El sistema final integra autenticación y perfiles diferenciados por rol (`ROLE_OWNER` y `ROLE_RENTER`), gestión de flota con validación de disponibilidad, cálculo automático de tarifas por fechas, monitoreo telemático IoT en mapa interactivo (Leaflet) y un sistema de reputación restringido únicamente a reservas completadas (`COMPLETED`). Cada módulo respondió directamente a una necesidad prioritaria detectada en la investigación inicial, asegurando impacto real tanto en arrendadores particulares como en arrendatarios dentro de una experiencia multidispositivo (web SPA en Angular 20 y aplicación móvil nativa).
+
+**Evolución progresiva y consistente en los 4 sprints.** A lo largo del ciclo de desarrollo, cada sprint abordó objetivos técnicos y funcionales de manera incremental: desde el descubrimiento de necesidades y la validación de hipótesis mediante *Experiment Cards* hasta el despliegue y prueba de funcionalidades clave. Esta metodología ágil nos permitió iterar rápidamente sobre el *feedback* obtenido en las rondas de entrevistas *To-Be* y en las métricas de Google Analytics 4 (GA4), ajustando componentes críticos del dominio para entregar una plataforma robusta al finalizar el proyecto.
+
+**Trabajo colaborativo y madurez del equipo en entornos reales de ingeniería de software.** **Codexa-Team** demostró madurez técnica y organizacional al distribuir responsabilidades de forma eficiente, resolver conflictos de integración entre frontend web, aplicación móvil y backend en Spring Boot 3.x, y tomar decisiones fundamentadas en el dominio. A medida que el proyecto avanzaba, se fortaleció la sinergia entre los roles de análisis, arquitectura, diseño UI/UX, desarrollo y aseguramiento de la calidad, consolidando un flujo de trabajo productivo y alineado a los objetivos del producto.
+
+**Alineamiento entre descubrimiento de usuario y diseño técnico.** Las metodologías aplicadas —como entrevistas en profundidad, *Lean UX*, *Customer Journey Mapping* y sesiones de *Shareback*— fueron clave para construir una solución centrada en el usuario. Estas herramientas no solo enriquecieron la comprensión de las fricciones en los alquileres informales, sino que permitieron traducir *insights* reales sobre confianza bidireccional y control operativo en decisiones técnicas concretas a nivel de entidades, agregados, servicios de dominio y alertas telemáticas.
+
+**Base sólida para la evolución futura del producto en nuevos mercados.** La arquitectura actual basada en contextos desacoplados y APIs RESTful permite escalar la plataforma hacia nuevas ciudades y segmentos de movilidad con mínima fricción técnica. Asimismo, esta estructura facilita la incorporación futura de integraciones externas (pasarelas de pago automatizadas, validación documental biométrica, seguros por viaje y sensores IoT físicos en tiempo real) sin comprometer la estabilidad del núcleo del negocio.
+
+**Cumplimiento de los objetivos estratégicos del proyecto.** **RentiCar** finaliza su desarrollo como una solución madura que conecta de forma confiable a propietarios de vehículos particulares con conductores que buscan movilidad temporal flexible, reduciendo significativamente los riesgos de informalidad, estafas y falta de trazabilidad presentes en redes sociales. La plataforma logra resolver los principales *pain points* del mercado inicial y queda preparada para su validación en condiciones reales de uso con métricas claras de éxito.
+
+El proyecto **RentiCar** concluye con la creación exitosa de una plataforma de software madura y de nivel profesional. El equipo demostró una alta competencia técnica al aplicar una arquitectura robusta con *Domain-Driven Design* (DDD), un riguroso plan de aseguramiento de calidad con pruebas automatizadas (Checkstyle, SonarQube y suites E2E en Selenium/Cucumber) y un ecosistema DevOps para la integración y despliegue continuo (CI/CD). El resultado es una solución bien documentada que no solo resuelve un problema real del mercado —conectar de forma segura a arrendadores y arrendatarios mediante reputación verificada y monitoreo IoT—, sino que también valida sus hipótesis de negocio a través de la experimentación continua.
 
 ## Video About-The-Team
 
