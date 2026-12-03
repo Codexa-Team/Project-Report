@@ -5234,6 +5234,49 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
   </tr>
 </table>
 
+<br>
+
+<table align="center">
+  <tr>
+    <th colspan="2" style="text-align:center">Entrevista 2</th>
+  </tr>
+  <tr>
+    <td><strong>Entrevistado</strong></td>
+    <td>Alvaro Nuñez</td>
+  </tr>
+  <tr>
+    <td><strong>Edad</strong></td>
+    <td>21 años</td>
+  </tr>
+  <tr>
+    <td><strong>Distrito</strong></td>
+    <td>San Miguel</td>
+  </tr>
+  <tr>
+    <td><strong>Timing</strong></td>
+    <td>0:10-3:001</td>
+  </tr>
+  <tr>
+    <td><strong>URL</strong></td>
+    <td>
+      
+  <a href="https://youtu.be/XnLEHaIMloE" target="_blank">https://youtu.be/XnLEHaIMloE</a>
+
+  </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:justify">
+      Resumen: <br>
+      Destaca la utilidad del sistema de calificaciones y reseñas para generar confianza al alquilar su auto y evitar que quede en desuso. Valora ver indicadores de gasolina y temperatura dentro del seguimiento con telemetría para detectar exigencias excesivas o faltantes a tiempo. Indica que la información es clara, el nuevo segmento de la landing page explica bien el valor del servicio y el seguimiento con telemetría convierte a la plataforma en una gran oportunidad.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:center"><br>
+      <img src="assets/interviews/Seg1-Shey.png" alt="Seg1-VictorCandia" width="1000"><br>
+    </td>
+  </tr>
+</table>
+
 
 *Entrevistas a arrendatarios de vehiculos*
 ---
@@ -5274,6 +5317,47 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
   <tr>
     <td colspan="2" style="text-align:center"><br>
       <img src="assets/interviews/Seg2-StephSoto.png" alt="Seg2-StephSoto" width="1000"><br>
+    </td>
+  </tr>
+</table>
+
+<table align="center">
+  <tr>
+    <th colspan="2" style="text-align:center">Entrevista 2</th>
+  </tr>
+  <tr>
+    <td><strong>Entrevistado</strong></td>
+    <td>Fabricio Arias Dextre</td>
+  </tr>
+  <tr>
+    <td><strong>Edad</strong></td>
+    <td>21 años</td>
+  </tr>
+  <tr>
+    <td><strong>Distrito</strong></td>
+    <td>Lince</td>
+  </tr>
+  <tr>
+    <td><strong>Timing</strong></td>
+    <td>0:18-3:50</td>
+  </tr>
+  <tr>
+    <td><strong>URL</strong></td>
+    <td>
+      
+  <a href="https://youtu.be/buCsIQXu95E" target="_blank">https://youtu.be/buCsIQXu95E</a>
+
+  </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:justify">
+      Resumen: <br>
+      Explica que alquilar un vehículo le ayudaría a desplazarse a tiempo entre las sedes de San Isidro, Villa y Monterrico, y que las calificaciones y reseñas son determinantes para elegir arrendadores confiables. Destaca el catálogo ordenado, la opción para ordenar según prioridad y el GPS aceptable si se comunica con claridad respetando la privacidad. Puntúa la mejora con 5 sobre 5 y pide filtros de transmisión, políticas de cancelación o depósito y fotos claras del interior y maletero.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:center"><br>
+      <img src="assets/interviews/Seg2-Shey.png" alt="Seg2-StephSoto" width="1000"><br>
     </td>
   </tr>
 </table>
@@ -5361,6 +5445,49 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
   </tr>
 </table>
 
+<br>
+
+<table align="center">
+  <tr>
+    <th colspan="2" style="text-align:center">Entrevista 2</th>
+  </tr>
+  <tr>
+    <td><strong>Entrevistado</strong></td>
+    <td>Alvaro Nuñez</td>
+  </tr>
+  <tr>
+    <td><strong>Edad</strong></td>
+    <td>21 años</td>
+  </tr>
+  <tr>
+    <td><strong>Distrito</strong></td>
+    <td>San Miguel</td>
+  </tr>
+  <tr>
+    <td><strong>Timing</strong></td>
+    <td>0:12-4:20</td>
+  </tr>
+  <tr>
+    <td><strong>URL</strong></td>
+    <td>
+      
+  <a href="https://youtu.be/pra1C1ByuME" target="_blank">https://youtu.be/pra1C1ByuME</a>
+
+  </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:justify">
+      Resumen: <br>
+      Señala que la navegación general es intuitiva para moverse entre registros, panel, seguimiento y vista principal, con un registro de vehículo bien estructurado y sin saturar. Considera que el diseño es confiable y moderno, y que el mapa IoT en vivo y la geolocalización funcionan con fluidez. Menciona que le costó ubicar las opciones de configuración o disponibilidad, sugiere una marca de última posición al salir del auto y prefiere la versión web.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:center"><br>
+      <img src="assets/interviews/AppV1-Shey.png" alt="Seg1-VictorCandia" width="1000"><br>
+    </td>
+  </tr>
+</table>
+
 
 *Entrevistas a arrendatarios de vehiculos*
 ---
@@ -5404,6 +5531,48 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
     </td>
   </tr>
 </table>
+
+<table align="center">
+  <tr>
+    <th colspan="2" style="text-align:center">Entrevista 2</th>
+  </tr>
+  <tr>
+    <td><strong>Entrevistado</strong></td>
+    <td>Fabrizio Arias Dextre</td>
+  </tr>
+  <tr>
+    <td><strong>Edad</strong></td>
+    <td>21 años</td>
+  </tr>
+  <tr>
+    <td><strong>Distrito</strong></td>
+    <td>Lince</td>
+  </tr>
+  <tr>
+    <td><strong>Timing</strong></td>
+    <td>0:15-4:40</td>
+  </tr>
+  <tr>
+    <td><strong>URL</strong></td>
+    <td>
+      
+  <a href="https://youtu.be/fJwpxEVryro" target="_blank">https://youtu.be/fJwpxEVryro</a>
+
+  </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:justify">
+      Resumen: <br>
+      Describe una experiencia fluida, estructurada y más ágil que el alquiler presencial o informal, con un listado ordenado sin saturar y calificaciones del dueño que dan confianza al reservar. Señala que la cantidad de datos es razonable, aunque dudó en fechas, horas y requisitos del conductor y sugiere ayudas o ejemplos, además de resaltar más botones clave como reservar o continuar. Recomienda mantener el catálogo actualizado con precios transparentes, sumar un checklist guiado (fotos, combustible y estado) al devolver el auto, y añadir filtros de transmisión, pasajeros, precio total y políticas de cancelación junto con un resumen previo a confirmar.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align:center"><br>
+      <img src="assets/interviews/AppV2-Shey.png" alt="AppV2-Shey" width="1000"><br>
+    </td>
+  </tr>
+</table>
+
 ### Video About-The-Team
 
 # Bibliografía
