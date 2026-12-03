@@ -244,9 +244,14 @@ U202313403 - Via Luna, Bruce
             - [8.3.3.4. Implemented To-Be Native-Mobile Application Evidence](#8334-implemented-to-be-native-mobile-application-evidence)
             - [8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence](#8335-implemented-to-be-restful-api-andor-serverless-backend-evidence)
             - [8.3.3.6. Team Collaboration Insights](#8336-team-collaboration-insights)
-        - [8.3.4. To-Be Validation Interviews](#834-to-be-validation-interviews)
-            - [8.3.4.1. Diseño de Entrevistas](#8341-diseño-de-entrevistas)
-            - [8.3.4.2. Registro de Entrevistas](#8342-registro-de-entrevistas)
+    - [8.4. Experiment Aftermath & Analysis](#84-experiment-aftermath--analysis)
+        - [8.4.1. Analysis and Interpretation of Results](#841-analysis-and-interpretation-of-results)
+        - [8.4.2. Re-scored and Re-prioritized Question Backlog](#842-re-scored-and-re-prioritized-question-backlog)
+    - [8.5. Continuous Learning](#85-continuous-learning)
+        - [8.5.1. Shareback Session Artifacts: Learning Workflow](#851-shareback-session-artifacts-learning-workflow)
+    - [8.6. To-Be Software Platform Pre-launch](#86-to-be-software-platform-pre-launch)
+        - [8.6.1. About-the-Product Intro Video](#861-about-the-product-intro-video)
+        - [8.6.2. Resumen usando Gees](#862-resumen-usando-gees)
 - [Conclusiones](#conclusiones)
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
@@ -4742,7 +4747,19 @@ La captura muestra el componente `app-vehicle-list` autenticado en producción c
 Al cambiar el selector `#priceSort` a **`Price: High to Low`**, el método `onPriceSortChange()` actualiza la copia reactiva del arreglo ordenando los vehículos disponibles en sentido descendente por `pricePerDay`: `Hyundai Tucson` (`2023`, `S/ 240 / day`), `Toyota Corolla` (`2022`, `S/ 180 / day`) y `Nissan Sentra` (`2021`, `S/ 160 / day`), manteniendo operativos el selector de idioma `ES`/`EN` y las tarjetas en grilla uniforme.
 
 
-# AQUI AGREGA LO DE IOT
+**3. Monitor de Rastreo IoT en Tiempo Real (`/tracking/:id`)**
+
+![Monitor de Rastreo IoT en Tiempo Real sobre mapa de Lima](assets/chapter08/tobe-frontend-iot-tracking.jpg)
+
+La captura evidencia la vista de telemetría IoT desplegada para el arrendador (`Prueba Arrendador`) sobre un mapa interactivo de Lima Metropolitana. En el panel lateral flotante **Monitor de Rastreo en Tiempo Real** se muestran en vivo el estado operativo del vehículo (`DETENIDO`), la velocidad actual (`0 km/h`), el nivel de combustible (`100%`), la asignación de conductor y el indicador de actualización en tiempo real, brindando visibilidad directa sobre la unidad durante el ciclo de alquiler.
+
+**4. Catálogo de Vehículos con Filtro por Precio — Diseño Responsivo (Vista Mobile `375×812`)**
+
+<div align="center">
+  <img src="assets/chapter08/tobe-frontend-price-filter-mobile.png" alt="Catálogo de vehículos con filtro por precio en Vista Mobile 375x812" style="width: 50%; max-width: 300px; height: auto; display: block; margin: 0 auto;">
+</div>
+
+En el viewport móvil (`375×812`) de `renticar-frontend.onrender.com/vehicles`, la barra lateral se repliega en un menú superior compacto manteniendo visibles los controles de idioma (`ES`/`EN`) y cierre de sesión, apilando el selector `Prioritize by price: Price: Low to High` junto a las tarjetas vehiculares a ancho completo sin desbordamiento horizontal.
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
@@ -4752,13 +4769,7 @@ Durante este sprint de experimentación no se introdujeron cambios funcionales e
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
-Para habilitar la historia **`EXP-US-003`** y sostener la operación experimental del catálogo y reservas (`EXP-US-002` y `EXP-US-004`), se realizaron modificaciones verificadas en `Backend`:
-
-# PONLO EN TEXTO HUMANO PS
-
-- **`Backend/pom.xml` y `src/main/resources/application.properties`:** Incorporación de `spring-boot-starter-actuator` y `micrometer-registry-prometheus`, habilitando `management.endpoints.web.exposure.include=health,info,metrics,prometheus`, `management.endpoint.health.show-details=always` y `management.prometheus.metrics.export.enabled=true`.
-- **`WebSecurityConfiguration.java` (`FilterChain`):** Permiso explícito de `/actuator/**` junto con `/api/v1/authentication/**`, `/api/v1/vehicles/**`, `/api/v1/reviews/vehicle/**`, `/v3/api-docs/**` y `/swagger-ui/**` para permitir el scraping HTTPS de Prometheus y la consulta pública de documentación OpenAPI.
-- **`Backend/monitoring/`:** Despliegue de contenedores dedicados en Render para `Prometheus` (`prometheus.render.yml` + `alert_rules.yml`) y `Grafana` (`renticar-dashboard.json`).
+Para respaldar el funcionamiento del catálogo, las reservas, el seguimiento telemático y el monitoreo continuo de la plataforma durante las pruebas de experimentación, se incorporaron en el servidor mejoras orientadas a la observabilidad y disponibilidad del servicio. En concreto, se habilitaron rutas dedicadas para reportar el estado de salud y las métricas internas de rendimiento de la aplicación, se configuraron los permisos de seguridad necesarios para que la documentación interactiva de la API y los indicadores operativos puedan consultarse de forma estable en producción, y se integró el entorno en la nube con herramientas de supervisión continua.
 
 **1. Documentación OpenAPI / Swagger UI en Producción (`Render`)**
 
@@ -4777,31 +4788,81 @@ Respuesta directa en producción de [renticar-backend.onrender.com/actuator/prom
 
 #### 8.3.3.6. Team Collaboration Insights
 
-# Cambia las imagenes por las otras donde salen los commits con graficos chicos y la cantidad de lineas
+A continuación, se documenta la actividad de colaboración e integración continua registrada en **GitHub Insights (`Contributors` — `Commits over time`)** a través de los repositorios oficiales de la organización `Codexa-Team`:
 
-A continuación, se documenta la actividad de colaboración e integración continua registrada  a través de los repositorios oficiales de la organización:
+**Landing Page (`Codexa-Team/Landing-Page`):**
 
-**Landing Page**
+![GitHub Insights Contributors de Landing-Page](assets/chapter08/tobe-insights-landing-page.png)
 
-![GitHub Insights Pulse de Landing-Page](assets/chapter08/tobe-insights-landing-page.png)
+En el repositorio `Codexa-Team/Landing-Page`, el historial de contribuciones en `main` registra `1` commit reciente en la semana del `29 de noviembre de 2026` (`182 ++` inserciones y `1 --` eliminación), correspondiente a la incorporación y despliegue de la nueva sección interactiva *"How to use"* en la página de aterrizaje.
 
-En el repositorio `Codexa-Team/Landing-Page`, el reporte mensual de GitHub Pulse registra `1` autor activo con `1` commit enviado directamente a `main` (`9e72e00`, correspondiente a la incorporación de la sección `#how-to-use`), modificando `3` archivos (`index.html`, `main.js` y `styles.css`) con `182` inserciones y `1` eliminación.
+**Frontend (`Codexa-Team/Front-End`):**
 
-**Frontend**
+![GitHub Insights Contributors de Front-End](assets/chapter08/tobe-insights-frontend.png)
 
-![GitHub Insights Pulse de Front-End](assets/chapter08/tobe-insights-frontend.png)
+En `Codexa-Team/Front-End`, el panel de contribuyentes contabiliza `11` commits integrados en `main` (`1,412 ++` inserciones y `779 --` eliminaciones), distribuidos entre la semana del `9 de noviembre` (`10` commits) y la semana del `30 de noviembre` (`1` commit), consolidando la configuración de entornos en Render, la etiqueta Google Tag Manager, la priorización por precio en el catálogo y las pruebas E2E automatizadas.
 
-En `Codexa-Team/Front-End`, GitHub Pulse contabiliza `11` commits integrados en `main` (`11` commits en todas las ramas) con `41` archivos modificados (`1,314` inserciones y `36` eliminaciones), consolidando la configuración de entornos Render/local, la integración de GTM `GTM-5P5DVR9F`, el filtro de priorización por precio en `VehicleListComponent` y la suite Selenium BDD en inglés (`testing-web`).
+**Backend (`Codexa-Team/Backend`):**
 
-**Backend**
+![GitHub Insights Contributors de Backend](assets/chapter08/tobe-insights-backend.png)
 
-![GitHub Insights Pulse de Backend](assets/chapter08/tobe-insights-backend.png)
-
-En `Codexa-Team/Backend`, GitHub Pulse muestra `9` commits en `main` (`9` commits en todas las ramas) que abarcaron `192` archivos modificados (`2,469` inserciones y `577` eliminaciones), reflejando la refactorización completa para alcanzar `0` violaciones Checkstyle, `0` code smells en SonarQube `9.9.8` y la implementación del stack de métricas Actuator, Prometheus y Grafana.
+En `Codexa-Team/Backend`, el gráfico de contribuciones evidencia `9` commits hacia `main` (`2,945 ++` inserciones y `1,073 --` eliminaciones), concentrados entre la semana del `9 de noviembre` (`6` commits) y la semana del `30 de noviembre` (`3` commits), reflejando la estandarización de calidad estática y la exposición de métricas operativas para monitoreo continuo.
 
 ---
 
-# Tienes que hacer la 8.4.1. Analysis and Interpretation of Results y 8.6.1. About-the-Product Intro Video para terminar con lo tuyo, luego lo merges a la rama develop-to_be_questions para que los otros terminen lo suyo y ya
+## 8.4. Experiment Aftermath & Analysis
+
+### 8.4.1. Analysis and Interpretation of Results
+
+Con el objetivo de evaluar el comportamiento real de los usuarios en producción tras la integración de **Google Tag Manager (`GTM-5P5DVR9F`)** y **Google Analytics 4 (`G-7T0SJBF5L2`)**, se extrajo el reporte oficial de **`Páginas y pantallas: Ruta de página y clase de pantalla`** de la propiedad **`Codexa-Team`** para la ventana de los últimos `28` días (**`4 de noviembre – 1 de diciembre de 2026`**):
+
+![Reporte de Páginas y Pantallas en Google Analytics 4 (4 nov - 1 dic 2026)](assets/chapter08/analytics-pages-screens-28d.png)
+
+La siguiente tabla resume exactamente las métricas por ruta registradas en el periodo analizado (`Total: 94 vistas`, `51 usuarios activos`, `1,84 vistas por usuario activo` y `355 eventos`):
+
+| Ruta de página | Vistas | % del total de vistas | Usuarios activos | % de usuarios activos | Vistas por usuario | Tiempo medio de interacción | Número de eventos |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Total general`** | **`94`** | **`100%`** | **`51`** | **`100%`** | **`1,84`** | **`1 s`** | **`355`** |
+| `/login` | `52` | `55,32%` | `51` | `100%` | `1,02` | `0 s` | `241` (`67,89%`) |
+| `/publish-vehicle` | `9` | `9,57%` | `9` | `17,65%` | `1,00` | `0 s` | `27` (`7,61%`) |
+| `/tracking/1` | `9` | `9,57%` | `9` | `17,65%` | `1,00` | `0 s` | `21` (`5,92%`) |
+| `/vehicles/1` | `9` | `9,57%` | `9` | `17,65%` | `1,00` | `0 s` | `18` (`5,07%`) |
+| `/my-vehicles` | `5` | `5,32%` | `11` | `21,57%` | `0,45` | `5 s` | `16` (`4,51%`) |
+| `/` | `3` | `3,19%` | `3` | `5,88%` | `1,00` | `0 s` | `9` (`2,54%`) |
+| `/booking/1` | `3` | `3,19%` | `3` | `5,88%` | `1,00` | `1 s` | `3` (`0,85%`) |
+| `/register` | `3` | `3,19%` | `9` | `17,65%` | `0,33` | `0 s` | `12` (`3,38%`) |
+| `/my-bookings` | `1` | `1,06%` | `5` | `9,80%` | `0,20` | `1 s` | `5` (`1,41%`) |
+| `/dashboard` | `0` | `0,00%` | `3` | `5,88%` | `0,00` | `1 s` | `3` (`0,85%`) |
+
+**Interpretación de Resultados:**
+
+1. **Concentración inicial en autenticación y sesiones de validación:** El pico temporal de la gráfica diaria ocurre entre el `11` y `12 de noviembre de 2026`, concentrando el acceso en `/login` (`52` vistas, equivalentes al `55,32%` del tráfico total y `241` eventos), dado que la aplicación requiere autenticación JWT para acceder a los módulos privados de alquiler y gestión vehicular.
+2. **Validación del flujo de arrendadores e IoT (`H2`):** Las rutas orientadas a propietarios y monitoreo telemático —`/publish-vehicle` (`9` vistas, `27` eventos), `/tracking/1` (`9` vistas, `21` eventos) y `/my-vehicles` (`5` vistas con `11` usuarios activos y el mayor tiempo de interacción promedio registrado, `5 s`)— concentran juntas `23` vistas y `64` eventos, confirmando que el seguimiento IoT en tiempo real y la administración de flota despiertan interés sostenido tras el inicio de sesión.
+3. **Embudo de exploración hacia reserva (`H1`):** En el recorrido del arrendatario, el detalle del vehículo (`/vehicles/1`) alcanzó `9` vistas (`9` usuarios únicos) y derivó en `3` vistas sobre el flujo de reserva (`/booking/1`), lo que equivale a una razón de paso observada de `33,3%` (`3` de `9`) desde la ficha de detalle hacia el formulario de reserva dentro de la muestra analizada.
+4. **Oportunidad de mejora detectada por datos:** El bajo porcentaje de vistas directas hacia `/my-bookings` (`1` vista) y la alta proporción de sesiones que permanecen en `/login` evidencian la necesidad de facilitar el descubrimiento inicial del producto y la comparación rápida de tarifas, justificando la incorporación de la guía *"How to use"* en la Landing Page (`EXP-US-001`) y el selector de priorización por precio (`EXP-US-002`) para reducir la fricción en los siguientes ciclos de medición.
+
+### 8.4.2. Re-scored and Re-prioritized Question Backlog
+
+## 8.5. Continuous Learning
+
+### 8.5.1. Shareback Session Artifacts: Learning Workflow
+
+## 8.6. To-Be Software Platform Pre-launch
+
+### 8.6.1. About-the-Product Intro Video
+
+Para presentar integralmente la propuesta de valor de **RentiCar** y demostrar la operación de sus módulos de alquiler, publicación de flota, reseñas y monitoreo IoT en un entorno integrado, se dispone del video oficial de demostración del producto elaborado por **Codexa-Team**:
+
+*   **Enlace oficial del video:** [https://youtu.be/t_m6u7wnkCs](https://youtu.be/t_m6u7wnkCs)
+
+<p align="center">
+  <img src="assets/chapter05/video-about-the-product.png" alt="Presentación About-the-Product de RentiCar" width="70%"/><br>
+  <em>Figura 8.6.1: Video demostrativo About-the-Product de la plataforma RentiCar</em>
+</p>
+
+En esta demostración audiovisual se expone el recorrido funcional de la plataforma para ambos segmentos objetivo (arrendatarios y propietarios), cubriendo el registro con roles diferenciados, la exploración del catálogo vehicular, la gestión de reservas y la supervisión telemática IoT, consolidando el material de pre-lanzamiento del ecosistema web y móvil.
+
+### 8.6.2. Resumen usando Gees
 
 # Conclusiones
 
