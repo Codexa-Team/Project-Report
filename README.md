@@ -228,14 +228,17 @@ U202313403 - Via Luna, Bruce
         - [8.1.1. As-Is Summary](#811-as-is-summary)
         - [8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims](#812-raw-material-assumptions-knowledge-gaps-ideas-claims)
         - [8.1.3. Experiment-Ready Questions](#813-experiment-ready-questions)
-        - [8.1.4. Question Prioritization Matrix](#814-question-prioritization-matrix)
-        - [8.1.5. Tarjetas de Experimento (Experiment Cards)](#815-tarjetas-de-experimento-experiment-cards)
-        - [8.1.6. Resumen de Parámetros de Diseño y Rigor Experimental](#816-resumen-de-parámetros-de-diseño-y-rigor-experimental)
+        - [8.1.4. Question Backlog](#814-question-backlog)
+        - [8.1.5. Experiment Cards](#815-experiment-cards)
     - [8.2. Experiment Design](#82-experiment-design)
-        - [8.2.1. Domain Business Metrics](#821-domain-business-metrics)
-        - [8.2.2. Methods Selection](#822-methods-selection)
-        - [8.2.3. Data Analytics: Goals, KPIs and Metrics Selection](#823-data-analytics-goals-kpis-and-metrics-selection)
-        - [8.2.4. Web and Mobile Tracking Plan](#824-web-and-mobile-tracking-plan)
+        - [8.2.1. Hypotheses](#821-hypotheses)
+        - [8.2.2. Domain Business Metrics](#822-domain-business-metrics)
+        - [8.2.3. Measures](#823-measures)
+        - [8.2.4. Conditions](#824-conditions)
+        - [8.2.5. Scale Calculations and Decisions](#825-scale-calculations-and-decisions)
+        - [8.2.6. Methods Selection](#826-methods-selection)
+        - [8.2.7. Data Analytics: Goals, KPIs and Metrics Selection](#827-data-analytics-goals-kpis-and-metrics-selection)
+        - [8.2.8. Web and Mobile Tracking Plan](#828-web-and-mobile-tracking-plan)
     - [8.3. Experimentation](#83-experimentation)
         - [8.3.1. To-Be User Stories](#831-to-be-user-stories)
         - [8.3.2. To-Be Product Backlog](#832-to-be-product-backlog)
@@ -256,6 +259,7 @@ U202313403 - Via Luna, Bruce
         - [8.5.1. Shareback Session Artifacts: Learning Workflow](#851-shareback-session-artifacts-learning-workflow)
     - [8.6. To-Be Software Platform Pre-launch](#86-to-be-software-platform-pre-launch)
         - [8.6.1. About-the-Product Intro Video](#861-about-the-product-intro-video)
+        - [8.6.2. Resumen usando Gees](#862-resumen-usando-gees)
 - [Conclusiones](#conclusiones)
   - [Video App Validation](#video-app-validation)
   - [Video About-The-Team](#video-about-the-team)
@@ -295,7 +299,6 @@ software.</td>
             <br>
             AV2: Configuré Checkstyle en el backend y corregí el código Java hasta dejarlo sin violaciones ni fallos en las pruebas, además de corregir hallazgos previos en SonarQube y ordenar en inglés la suite E2E con Selenium y Cucumber. También integré Google Analytics 4 en el frontend y audité el informe para usar solo capturas reales, quitar métricas sin respaldo y aclarar lo pendiente.
             </br>
-            TB2: Integré la observabilidad de producción exponiendo métricas reales mediante Spring Boot Actuator (`/actuator/prometheus`), Prometheus y tableros en Grafana junto con el monitoreo web continuo vía GTM y Google Analytics 4 sobre las hipótesis de negocio H1 y H2. Además, actualicé el catálogo de vehículos con imágenes reales desde CarVector API, produje el video demostrativo oficial About-the-Product en español y consolidé el informe técnico manteniendo evidencias auténticas, integridad del historial de ramas y cero métricas inventadas.
             <br></br>
             Bruce Via:
             <br>
@@ -304,9 +307,8 @@ software.</td>
             <br>
             AV2: Analice e identifique los procesos, herramientas y necesidades para los desarrollos continuo y la entrega continua del proyecto junto con sus funciones.
             </br>
-            TB2: Diseñe las entrevistas, reorganizacion de correcciones necesarias para el proyecto junto a la definicion el Sprint a desarrollar en la fase final del proyecto verificando la integracion de los sistemas y componentes de los integrantes para una correcta ejecucion
              <br></br>
-            Sheila Rojas:
+            Sheyla Rojas:
             <br>
             AV1: Durante el desarrollo del proyecto, participé en la realización de la entrevista y en el análisis de la información obtenida, considerando las necesidades y características de los usuarios. Por otro lado, apoyé  en el diseño de la versión móvil de la aplicación, procurando que la información presentada fuera clara, accesible y adecuada para los usuarios.
             </br>
@@ -314,7 +316,6 @@ software.</td>
             <br>
             AV2: Asegure la responsabilidad profesional y el compromiso con los estándares de calidad mediante la dockerización del entorno y la implementación de SonarQube para el análisis estático, la seguridad y la mantenibilidad del código fuente. Asimismo, se aportaron criterios técnicos y puntos clave en las fases de preview, demostrando las buenas prácticas de desarrollo y la responsabilidad necesaria para garantizar la correcta ejecución del proyecto.
             </br>
-            TB2: En RentiCar, identifiqué fricciones de confianza y usabilidad en dueños y arrendatarios, diseñé las Experiment Cards (hipótesis, métricas y criterios de éxito antes de probar para evitar sesgos) y ejecuté entrevistas en dos rondas (inicial y tras las mejoras del frontend) para validar los cambios y registrar aprendizajes y próximos pasos
             <br></br>
             Cesar Linares:
             <br>
@@ -323,7 +324,6 @@ software.</td>
             <br>
             AV2: Planifiqué y diseñé los experimentos (secciones 8.1 y 8.2.1), definiendo las hipótesis, los criterios de éxito y las condiciones de control para validar las suposiciones del negocio de manera ética y objetiva. Asimismo, estructuré el backlog de preguntas y las Experiment Cards, asegurando que cada experimento tuviera un propósito claro y un diseño metodológico riguroso para la toma de decisiones informadas.
             </br>
-            TB2: Consolidé la planificación y el diseño completo del marco de Experiment-Driven Development (secciones 8.1 y 8.2), estructurando desde el resumen As-Is, la matriz de materia prima (supuestos, brechas de conocimiento, ideas y afirmaciones) y el backlog de preguntas, hasta la formalización de las Experiment Cards, hipótesis, métricas de negocio del dominio, medidas, condiciones de control, cálculos de escala y selección de métodos. Con ello aseguré la validez estadística, la transparencia y la objetividad ética en cada experimento para respaldar decisiones técnicas fundamentadas en evidencia real
             <br></br>
             Sergio Landa:
             <br>
@@ -339,8 +339,6 @@ software.</td>
             TB1: En esta etapa, el equipo demostró un alto nivel de responsabilidad profesional y apego a los estándares de calidad de la industria mediante la adopción de metodologías de prueba formales (TDD con JUnit 5/Mockito y BDD con Karate/Gherkin). Se verificó exhaustivamente la estabilidad del backend y la correcta articulación de los bounded contexts, complementándolo con la automatización del pipeline de Integración Continua (CI con Jenkins) para asegurar compilaciones limpias y confiables. Asimismo, se garantizó la inclusión y accesibilidad en el diseño y desarrollo de la aplicación móvil nativa, manteniendo una documentación técnica transparente y rigurosa en el informe final.
             <br><br>
             AV2: Se fortaleció la calidad, seguridad y continuidad del proyecto mediante la configuración de Checkstyle, SonarQube y Docker, corrigiendo errores y mejorando la mantenibilidad del código. También se implementó Google Analytics 4, se organizaron y validaron las pruebas E2E con Selenium y Cucumber, y se analizaron los procesos relacionados con la integración y entrega continua. Asimismo, se planificaron experimentos mediante hipótesis, criterios de éxito, preguntas y Experiment Cards para validar las suposiciones del negocio. Se realizaron entrevistas para verificar los requerimientos de la solución y se desarrolló integralmente la aplicación móvil del segundo segmento, incluyendo su arquitectura, componentes nativos, interfaces funcionales y sincronización con el backend. Finalmente, se revisaron y consolidaron la documentación y los entregables, garantizando coherencia técnica, responsabilidad profesional y cumplimiento de los estándares de calidad.
-            <br><br>
-            TB2: En esta etapa final, el equipo consolidó la experimentación basada en evidencia y la observabilidad en producción, demostrando responsabilidad ética y profesional al validar las hipótesis de negocio mediante entrevistas, Experiment Cards, Google Tag Manager, Google Analytics 4, Prometheus y Grafana con datos y capturas reales. Se verificó la integración completa entre frontend, backend, aplicación móvil y telemetría IoT, documentando con transparencia los aprendizajes obtenidos y asegurando la trazabilidad integral del código fuente, las pruebas y el informe técnico final.
             </td>
         </tr>
         <tr>
@@ -358,7 +356,6 @@ ambientales y sociales.
             <br>
             AV2: Evalué el impacto de la verificación estática, las pruebas E2E y el monitoreo en esta entrega: en lo económico, automatizar el estilo y los flujos críticos reduce el trabajo y errores tardíos; en lo social, probar reservas, vehículos y telemetría entrega una aplicación más clara y confiable; en lo ambiental, usar analítica ligera sin desplegar servidores extra evita consumo innecesario; y en lo global, adoptar Google Java Style, Cucumber y GA4 facilita el mantenimiento del sistema.
             </br>
-            TB2: Evalué el impacto de la observabilidad en vivo, la experimentación y la consolidación final de RentiCar: en lo económico, monitorear latencias, tasas de error HTTP y embudos de conversión en tiempo real permite priorizar mejoras sobre evidencia sin desperdiciar recursos; en lo social, incorporar guías claras por rol, catálogo realista, filtro de precios y rastreo IoT fortalece la confianza entre arrendadores y arrendatarios; en lo ambiental, emplear contenedores y telemetría ligera sin infraestructura sobredimensionada evita consumo energético innecesario; y en lo global, estandarizar la operación sobre Prometheus, Grafana, OpenAPI 3.1 y GA4 respalda la sostenibilidad y escalabilidad del sistema.
             <br></br>
             Bruce Via:
             <br>
@@ -366,7 +363,6 @@ ambientales y sociales.
             TB1: Evalue las capacidades del backend para definir las diferentes pruebas basadas en sus funcionalidades, utilidad y aporte al proyecto dentro de su desarrollo como desarrollador DevOps<br>
             AV2: Identifique y documente la arquitectura tecnica de los diferentes procesos ademas de comunicar con otros grupos sobre la auditoria dada a nuestros proyectos de forma mutua
             </br>
-            TB2: Evalue y asigne adecuadamente las tareas de los miembros para la fase final del proyecto que incluye cambios en tanto en frontend como backend, asignacion y organizacion de la parte experimental (Experiment Cards) del proyecto para el mantenimiento y entrega correcta del reporte
             <br></br>
             Sheyla Rojas:
             <br>
@@ -375,7 +371,6 @@ ambientales y sociales.
             <br>
             AV2: Participe en el análisis y soporte de la interfaz de Renticar para que el usuario pueda tener una experiencia de alta calidad y le genere un impacto economicamente y socialmente positiva. La incorporación de prácticas de containerización con Docker y la validación continua de la calidad técnica mediante SonarQube, complementadas con revisiones y aportes en preview, evidenciaron la escalabilidad y la robustez de la solución frente a requerimientos de alto estándar.
             </br>
-            TB2: Diseñé y validé las pruebas considerando las necesidades de cada segmento junto con factores de seguridad, privacidad y confianza (reputación y reseñas, indicadores de combustible y temperatura, y transparencia) comprobando en las entrevistas posteriores que las mejoras del frontend resultaron claras y confiables para el usuario.
             <br></br>
             Cesar Linares:
             <br>
@@ -384,7 +379,6 @@ ambientales y sociales.
             <br>
             AV2: Evalué el impacto de las decisiones de experimentación en el contexto del negocio: en lo económico, la validación de hipótesis permite priorizar inversiones en funcionalidades de alto impacto (como el IoT y la verificación de perfiles), reduciendo el riesgo de desarrollar características de bajo valor; en lo social, los experimentos orientados a la confianza y la usabilidad buscan mejorar la experiencia de los usuarios y fomentar la adopción de la plataforma; en lo ambiental, la selección de herramientas de analítica ligera y la optimización de los experimentos evitan el consumo innecesario de recursos; y en lo global, la adopción de metodologías de experimentación (A/B testing) alinea el proyecto con estándares internacionales de desarrollo de productos digitales.
             </br>
-            TB2: Evalué el impacto integral del diseño experimental completo (secciones 8.1 y 8.2) en la toma de decisiones del proyecto: en lo económico, los cálculos de escala y la definición de métricas de negocio del dominio permiten acotar el tamaño de muestra y evitar inversiones en funcionalidades no validadas; en lo social, el diseño de condiciones y medidas centradas en la confianza, reputación y seguridad del usuario promueve interacciones transparentes y equitativas entre arrendadores y arrendatarios; en lo ambiental, delimitar rigorosamente la escala y duración de los experimentos reduce el procesamiento innecesario de datos y el consumo energético en la nube; y en lo global, la selección de métodos estandarizados de experimentación alinea el ciclo de vida de RentiCar con prácticas internacionales de ingeniería de software basada en evidencia
             <br></br>
             Sergio Landa:
             <br>
@@ -393,7 +387,6 @@ ambientales y sociales.
             <br>
             AV2: Evalué el impacto de las entrevistas de usuario, el desarrollo integral de la aplicación móvil y la redacción del informe técnico en esta entrega: en lo económico, la validación temprana con usuarios y la implementación eficiente de las funcionalidades del segundo segmento evitan costos de refactorización tardía; en lo social, estructurar una interfaz móvil intuitiva y confiable garantiza una experiencia accesible y de valor para los usuarios finales; en lo ambiental, optimizar el rendimiento y la arquitectura del desarrollo móvil reduce la sobrecarga computacional innecesaria; y en lo global, consolidar la documentación del informe y la sincronización con el equipo facilita la escalabilidad y el mantenimiento del proyecto a largo plazo.
             </br>
-            TB2: Contribuí en la redacción del documento técnico y realicé la revisión del backend limpio, considerando las necesidades de cada segmento junto con factores de seguridad, privacidad y confianza (reputación y reseñas, indicadores de combustible y temperatura, y transparencia). Asimismo, llevé a cabo las entrevistas con los usuarios, comprobando que las mejoras implementadas en la plataforma resultaron claras y confiables.
             </td>
             <td>
             AV1: A partir de las entrevistas, el equipo identificó la necesidad de una plataforma centralizada de alquiler de vehículos y documentó el impacto socioeconómico y ambiental del proyecto. Con esta base estratégica, diseñaron una solución digital accesible y escalable —optimizando la landing page y la interfaz móvil— para garantizar transacciones seguras, fomentar la confianza y mejorar la experiencia de los usuarios.
@@ -401,8 +394,6 @@ ambientales y sociales.
             TB1: El equipo analizó y sustentó el impacto multidimensional de las soluciones implementadas: en lo económico, la automatización del testing y la integración continua reducen costos operativos y fallos tempranos en producción, mientras que la solución móvil amplía la competitividad y alcance comercial del modelo P2P; en lo social, se entrega un producto accesible, confiable y seguro que fomenta la confianza ciudadana en la movilidad colaborativa; en lo ambiental, se optimizan los recursos computacionales del pipeline y se fomenta la digitalización de contratos para reducir el uso de papel; y en lo global, se adoptaron estándares y arquitecturas escalables que permiten la interoperabilidad y alineación con las mejores prácticas internacionales de ingeniería de software.
             <br><br>
             AV2:  Se evaluó el impacto económico, social, ambiental y global de las decisiones técnicas y metodológicas aplicadas al proyecto RentiCar. La automatización de estándares de código, las pruebas E2E, el monitoreo con Google Analytics 4, la contenerización con Docker y el análisis mediante SonarQube permitieron reducir errores, costos de mantenimiento y consumo innecesario de recursos, además de fortalecer la calidad, seguridad y escalabilidad de la solución. También se documentó la arquitectura técnica y se compartieron resultados de auditoría con otros equipos, promoviendo la mejora continua y la adopción de buenas prácticas. La planificación de experimentos y la validación de hipótesis facilitaron la priorización de funcionalidades de alto valor, mientras que las entrevistas con usuarios y el desarrollo de la aplicación móvil contribuyeron a crear una experiencia más accesible, confiable e intuitiva. Finalmente, la consolidación de la documentación técnica y la coordinación del equipo favorecieron el mantenimiento y crecimiento futuro del proyecto.
-            <br><br>
-            TB2: El equipo evaluó de forma integral el impacto económico, social, ambiental y global de RentiCar en su fase final. En lo económico, la validación experimental de hipótesis junto con el monitoreo en tiempo real mediante Prometheus, Grafana y Google Analytics 4 optimizan la priorización funcional y reducen el riesgo de retrabajos costosos; en lo social, las mejoras en usabilidad, claridad de precios, reputación y rastreo IoT consolidan la confianza y seguridad para propietarios y arrendatarios; en lo ambiental, la digitalización completa del alquiler y la delimitación controlada de los experimentos evitan procesamiento y consumo energético innecesarios; y en lo global, la adopción de estándares abiertos de observabilidad, calidad de código y despliegue continuo posiciona la plataforma para su mantenimiento y escalamiento futuro.
             </td>
         </tr>
     </tbody>
@@ -3740,11 +3731,6 @@ La Landing Page de **RentiCar** fue diseñada para brindar una primera impresió
   <em>Figura 5.2.2.2: Landing Page implementada y desplegada en producción</em>
 </p>
 
-<p align="center">
-  <img src="assets/chapter05/landing-page-how-to-use.png" alt="Sección How to use en Landing Page" width="75%"/><br>
-  <em>Figura 5.2.2.3: Sección interactiva "How to use" con guía paso a paso para Arrendatarios y Arrendadores</em>
-</p>
-
 **Características Principales Implementadas en la Landing Page:**
 - **Encabezado y Navegación Adaptable:** Barra de navegación fija con logotipo corporativo, enlaces a las secciones ("Inicio", "Por qué elegirnos", "Autos populares", "Opiniones") y selector dinámico de idioma (i18n).
 - **Hero Section con Llamado a la Acción:** Propuesta de valor clara orientada a la movilidad compartida en el Perú con botones directos hacia el registro y la exploración del catálogo.
@@ -3770,11 +3756,6 @@ La aplicación web de **RentiCar** fue construida en **Angular**, utilizando Ang
 <p align="center">
   <img src="assets/chapter05/frontend-catalog-web-evidence.png" alt="Pantalla de Exploración de la Web App" width="75%"/><br>
   <em>Figura 5.2.3.2: Navegación por el catálogo interactivo de vehículos y panel de reservas</em>
-</p>
-
-<p align="center">
-  <img src="assets/chapter05/frontend-catalog-price-filter.png" alt="Filtro de priorización por precio en catálogo de vehículos" width="75%"/><br>
-  <em>Figura 5.2.3.3: Catálogo de vehículos con selector de priorización por precio (menor a mayor)</em>
 </p>
 
 **Módulos Clave del Frontend Verificados:**
@@ -3966,8 +3947,8 @@ En este apartado se documenta el video promocional y técnico elaborado por **Co
 | **Startup Responsable:** | Codexa-Team |
 | **Producto Presentado:** | RentiCar (Aplicación Web Angular + Backend Spring Boot + TiDB) |
 | **Integrantes Participantes:** | Bruce Vía Luna, César Linares, Sergio Landa, Estefano Solís, Sheila Angeles |
-| **Duración Aproximada:** | 4:45 minutos |
-| **Enlace Oficial del Video:** | [Ver Video About-the-Product en YouTube (https://youtu.be/EqsTplCvyPg)](https://youtu.be/EqsTplCvyPg) |
+| **Duración Aproximada:** | 9:27 minutos |
+| **Enlace Oficial del Video:** | [Ver Video About-the-Product en YouTube (https://youtu.be/t_m6u7wnkCs)](https://youtu.be/t_m6u7wnkCs) |
 
 **Objetivos del Video Demostrativo:**
 1. Presentar la propuesta de valor de **RentiCar** y la problemática de movilidad informal resuelta en el Perú.
@@ -4807,36 +4788,24 @@ El monitoreo continuo en RentiCar supervisa la actividad del sitio web publicado
 
 ### 7.4.1. Tools and Practices
 
-La estrategia de monitoreo continuo combina analítica de comportamiento web en el frontend mediante **Google Analytics 4 (GA4)** con observabilidad operativa del backend Java mediante **Spring Boot Actuator**, **Prometheus** y **Grafana**, ejecutándose tanto en el entorno local (`docker-compose.yml`) como en producción sobre **Render**:
+La estrategia actual combina analítica web activa en el frontend con herramientas de telemetría backend contempladas para futuras iteraciones:
 
 | Herramienta | Capa y Estado | Propósito en el Proyecto |
 | :--- | :--- | :--- |
-| **Google Tag Manager & Google Analytics 4 (GA4)** | Frontend Web (Activo) | Registra visitas y eventos de uso en el flujo `RentiCar Web` (`G-7T0SJBF5L2`, ID de flujo `16317947655`) mediante `GTM-5P5DVR9F`. |
-| **Spring Boot Actuator + Micrometer** | Backend Java (Activo) | Expone métricas JVM, HTTP y pool HikariCP en `/actuator/prometheus`, `/actuator/health` y `/actuator/metrics` (`micrometer-registry-prometheus` en `Backend/pom.xml`). |
-| **Prometheus (`prom/prometheus:v2.54.1`)** | Recolección y Alertas (Activo) | Desplegado en [renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com) y en Docker local (`:9090`); realiza scraping HTTPS cada 15 s sobre `renticar-backend.onrender.com/actuator/prometheus`. |
-| **Grafana (`grafana/grafana:11.2.2`)** | Visualización Operativa (Activo) | Desplegado en [renticar-grafana.onrender.com](https://renticar-grafana.onrender.com) y en Docker local (`:3000`); renderiza el tablero aprovisionado `RentiCar Backend - Continuous Monitoring Dashboard`. |
-
-**Información Extraída de Google Analytics 4 (`RentiCar Web`):**
-
-| Indicador / Evento Observado en GA4 | Valor Registrado | Descripción Operativa |
-| :--- | :--- | :--- |
-| **Usuarios activos (últimos 30 min / 5 min)** | `2` (`100%` All Users) | Usuarios concurrentes capturados en el panel en tiempo real sobre `https://renticar-frontend.onrender.com`. |
-| **`page_view` (Vistas de página)** | `4` (`40%` de eventos) | Vistas registradas bajo el título `RentiCar - Plataforma de Alquiler y Gestión Vehicular`. |
-| **`first_visit`** | `2` | Primeros ingresos detectados en sesiones iniciales de prueba en producción. |
-| **`scroll`** | `2` | Desplazamientos medidos automáticamente mediante Medición Mejorada de GA4. |
-| **`session_start`** | `2` | Inicios de sesión de navegación web registrados en el flujo `16317947655`. |
+| **Google Tag Manager & Google Analytics 4 (GA4)** | Frontend Web (Activo) | Registra visitas y eventos base (`page_view`, `first_visit`, `scroll`, `session_start`) en el flujo `RentiCar Web` (`G-7T0SJBF5L2`) mediante `GTM-5P5DVR9F`. |
+| **Spring Boot Actuator** | Backend Java (Dependencia base) | Incluido mediante `spring-boot-starter-actuator` en `Backend/pom.xml` para soporte de estado y métricas internas de la aplicación (aún sin exposición pública ni reglas conectadas). |
+| **Prometheus, Alertmanager y Grafana** | Alertas y Visualización (Planteado) | Stack contemplado para recolección de métricas, evaluación de umbrales y paneles operativos del backend (pendiente de configuración y despliegue). |
 
 **Prácticas Clave:**
 
-* Contrastar las métricas de tráfico y eventos base en Google Analytics 4 (`page_view`, `first_visit`, `scroll`, `session_start`) con el plan de experimentación del Capítulo VIII.
-* Verificar en `/targets` de Prometheus que el trabajo `renticar-backend` permanezca en estado `UP` después de cada despliegue en Render.
-* Supervisar en Grafana el estado del servicio (`up`), el volumen de solicitudes HTTP por código de estado, la memoria Heap JVM, el uso de CPU y las conexiones activas/inactivas de HikariCP.
+* Revisar el panel en tiempo real de Google Analytics 4 y los logs del servicio en Render después de desplegar cambios en `main`.
+* Observar cambios bruscos en visitas o eventos base (`page_view`, `first_visit`, `scroll`, `session_start`) tras una actualización publicada.
+* Contrastar el uso real registrado en GA4 con el plan de experimentación del Capítulo VIII para priorizar mejoras sobre evidencia observada.
+* Mantener `spring-boot-starter-actuator` como base en el backend para acoplar Prometheus, Alertmanager y Grafana en etapas posteriores.
 
 ### 7.4.2. Monitoring Pipeline Components
 
-El pipeline de monitoreo se articula en dos frentes complementarios: telemetría web de usuario final (**GTM / GA4**) y observabilidad técnica de infraestructura y API (**Actuator / Prometheus / Grafana**).
-
-#### 1. Monitoreo Web en Frontend (`GTM-5P5DVR9F` y `G-7T0SJBF5L2`)
+El monitoreo de uso web en RentiCar se implementa con Google Tag Manager (`GTM-5P5DVR9F`) conectado al flujo **RentiCar Web** en Google Analytics 4 (`G-7T0SJBF5L2`).
 
 Etiqueta de Google generada y verificada para su instalación en el sitio web (`GTM-5P5DVR9F`):
 ![Detección Exitosa de Etiqueta de Google](assets/chapter07/monitoring-ga4-tag-detected.png)
@@ -4850,28 +4819,12 @@ Configuración del flujo de datos web `RentiCar Web` (`https://renticar-frontend
 Panel de resumen en tiempo real de Google Analytics 4 registrando eventos base (`page_view`, `first_visit`, `scroll`, `session_start`):
 ![Panel en Tiempo Real de Google Analytics 4](assets/chapter07/monitoring-ga4-dashboard.png)
 
-#### 2. Monitoreo de Backend en Producción (`Prometheus` y `Grafana` en Render)
-
-Descubrimiento de servicios activo en Prometheus ([renticar-prometheus.onrender.com/service-discovery](https://renticar-prometheus.onrender.com/service-discovery)) mostrando los pools configurados `prometheus` (`1 / 1 active targets`) y `renticar-backend` (`1 / 1 active targets`) con sus etiquetas `__metrics_path__="/actuator/prometheus"`, `__scheme__="https"` y `__scrape_interval__="15s"`:
-![Service Discovery de Prometheus en Render](assets/chapter07/monitoring-prometheus-service-discovery.png)
-
-Endpoint de scraping activo en Prometheus ([renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com/targets)) validando `renticar-backend` en estado `UP` sobre `https://renticar-backend.onrender.com/actuator/prometheus`:
-![Targets activos de RentiCar Backend en Prometheus](assets/chapter07/monitoring-prometheus-targets.png)
-
-Gráfica temporal en Prometheus ([renticar-prometheus.onrender.com/graph](https://renticar-prometheus.onrender.com/graph)) contrastando el tráfico exitoso (`status="200"`) frente a errores HTTP controlados (`status="400"`, `status="401"` y `status="404"`):
-![Gráfica de peticiones exitosas y errores HTTP en Prometheus](assets/chapter07/monitoring-prometheus-graph-errors.png)
-
-Tablero operativo en Grafana ([renticar-grafana.onrender.com](https://renticar-grafana.onrender.com)) con series continuas de tráfico (`851` solicitudes totales y `185` errores `4xx` visibles en los paneles de tasa de errores y códigos de estado), latencia promedio HTTP, memoria Heap JVM, uso de CPU y conexiones HikariCP:
-![Dashboard de observabilidad RentiCar en Grafana](assets/chapter07/monitoring-grafana-dashboard.png)
-
 ### 7.4.3. Alerting Pipeline Components
 
-La detección de anomalías sobre el backend Spring Boot se define en `Backend/monitoring/prometheus/alert_rules.yml` a partir de las métricas recolectadas desde `/actuator/prometheus`:
+El componente de alertas define la detección de fallos de disponibilidad y rendimiento a partir de las métricas expuestas por el backend (`spring-boot-starter-actuator` en `Backend/pom.xml`), planteado sobre las siguientes herramientas (aún sin archivo de reglas o despliegue en infraestructura):
 
-- **Reglas de Alerta en Prometheus (`renticar_backend_alerts`):** Evalúa disponibilidad (`RentiCarBackendDown` cuando `up{job="renticar-backend"} == 0` por más de 1 minuto), tasa sostenida de errores (`ElevatedHttpErrorRate` sobre códigos `4xx`/`5xx` > 0.05 req/s, `HighHttpServerErrorRate` sobre `5xx`) y saturación de memoria Heap JVM (`HighJvmHeapUsage` > 85%).
-- **Validación en Vivo:** Ante ráfagas de errores HTTP (`400`, `401`, `404`), la regla `ElevatedHttpErrorRate` pasa a estado **`FIRING`** en Prometheus (`/alerts`), mientras los indicadores visuales en Grafana resaltan los errores en rojo/naranja (enrutamiento automático vía Alertmanager pendiente de integración con webhooks externos).
-
-![Estado de reglas y alerta ElevatedHttpErrorRate activa en Prometheus](assets/chapter07/monitoring-prometheus-alerts.png)
+- **Prometheus con Alertmanager:** Recopila métricas desde los endpoints de Actuator y evalúa umbrales de error o latencia para enrutar alertas según su gravedad hacia los canales del equipo.
+- **Grafana:** Consolida la visualización de series temporales y la definición de alertas visuales sobre paneles operativos del backend Spring Boot.
 
 ### 7.4.4. Notification Pipeline Components
 
@@ -4892,37 +4845,37 @@ El estado actual del mercado de alquiler de vehículos en el Perú se caracteriz
 
 ### 8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims
 
-**A. Ideas (Ideas & Solution Concepts):**
+A partir del Lean UX Process (sección 1.2.2), se identificaron los siguientes elementos como material base para la experimentación:
 
-- Verificación estricta de identidad (DNI/Licencia) y roles diferenciados (ROLE_OWNER / ROLE_RENTER).
+**1. Assumptions (Suposiciones):**
 
-- Monitoreo telemático IoT en tiempo real (GPS, odómetro, velocidad y combustible).
+ - Confianza: Los arrendatarios valoran más un sistema de reputación y perfiles verificados que un precio ligeramente inferior ofrecido en canales informales.
 
-- Sistema bidireccional de reseñas y calificaciones (1 a 5 estrellas) posterior al alquiler.
+ - Seguridad del Propietario: Los propietarios estarán dispuestos a listar sus vehículos si cuentan con herramientas de monitoreo (IoT) y un sistema de contratos digitales que les brinde respaldo legal.
 
-- Cálculo automático de tarifas por rango de fechas con retención digital de garantía.
+ - Adopción: La interfaz de la plataforma será lo suficientemente intuitiva como para que los usuarios migren desde sus métodos tradicionales (Facebook Marketplace, WhatsApp) a RentiCar.
 
-**B. Claims (Afirmaciones del Producto):**
+**2. Knowledge Gaps (Brechas de Conocimiento):**
 
-- "El registro con verificación de roles y contratos digitales incrementa la disposición de los propietarios a publicar sus unidades en un 40%."
+ - No se conoce el grado de influencia que tiene la presencia de telemetría IoT en la decisión final del propietario para alquilar su auto.
 
-- "La integración de telemetría IoT en tiempo real brinda tranquilidad patrimonial al 90% de los arrendadores durante el servicio."
+ - Se desconoce la tarifa mínima (comisión) que los propietarios están dispuestos a pagar por la seguridad y visibilidad que ofrece la plataforma.
 
-- "El filtro por marca y cálculo automático de tarifas reduce el tiempo promedio de reserva a menos de 5 minutos."
+ - No está claro qué tan dispuestos están los arrendatarios a pagar una tarifa premium por un seguro de cobertura total ofrecido dentro de la plataforma.
 
-**C. Assumptions (Premisas y Supuestos Subyacentes):**
+**3. Ideas:**
 
-- Seguridad Jurídica y Tecnológica: Los propietarios de Lima Metropolitana confiarán sus vehículos a terceros si cuentan con trazabilidad GPS y respaldo contractual digital.
+ - Implementar un sistema de calificaciones bidireccional (propietario a arrendatario y viceversa) para fomentar la responsabilidad.
 
-- Adopción Digital: Tanto arrendadores como arrendatarios (25–45 años) prefieren la confirmación inmediata en plataforma web/móvil frente a acuerdos informales por WhatsApp o Facebook Marketplace.
+ - Ofrecer un panel de control con telemetría en tiempo real (ubicación GPS, nivel de combustible) como diferenciador clave.
 
-**D. Knowledge Gaps (Vacíos de Conocimiento - Unknown Unknowns):**
+ - Integrar contratos digitales automáticos al confirmar una reserva.
 
-- Tasa de Abandono del Propietario: ¿Por qué y en qué etapa los propietarios pausan o dan de baja sus vehículos tras publicar por primera vez?
+**4. Claims (Declaraciones):**
 
-- Sensibilidad al Depósito / Comisión: ¿Qué esquema de garantía o comisión maximiza la conversión de reservas sin ahuyentar a los arrendatarios?
+ - RentiCar formalizará el mercado de alquiler de vehículos en Perú, reduciendo el fraude y aumentando la confianza.
 
-- Fricción por Validación: ¿En qué paso del onboarding (carga de documentos vs. datos del vehículo) ocurre la mayor caída de registros?
+ - La digitalización del proceso de reserva y contrato reducirá significativamente el tiempo de gestión para ambas partes. 
 
 ### 8.1.3. Experiment-Ready Questions
 
@@ -4958,121 +4911,86 @@ Tabla de Priorización del Backlog de Preguntas
 | Q2 | ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio? | 2 | 5 | 5 | 4 | 16 | 3 | Empate a 16. Mayor R = 5. |
 | Q3 | ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños? | 3 | 4 | 4 | 4 | 15 | 4 | Empate a 15. Mayor R = 4. |
 
-### 8.1.5. Tarjetas de Experimento (Experiment Cards)
+### 8.1.5. Experiment Cards
 
-Basados en las preguntas establecidas y ordenadas por prioridad (**Q1**, **Q4**, **Q2** y **Q3**) e integrando las hipótesis, métricas, condiciones, muestras y herramientas.
+Basados en las preguntas establecidas y ordenadas por orden de importancia, diseñamos los siguientes experimentos:
 
-#### Experiment Card 1 (Prioridad 1) — Q1: Reseñas Verificadas y Perfiles Detallados en Conversión de Reservas
+| Elemento | Experiment Card #1: Validación de Confianza del Arrendatario | 
+| -------- | ---------------------------------------------- |
+| **Hypothesis** | *(Basándonos en Q1)* |
+| **Experiment** | Creemos que los arrendatarios (Clientes) se sentirán más seguros y aumentarán su intención de reserva si la plataforma muestra perfiles de propietarios con reseñas verificadas, en lugar de solo información básica. <br><br> Para verificar esto, realizaremos una prueba A/B con un prototipo funcional del catálogo de vehículos. <br><br> Les mostraremos al Grupo A (control) una tarjeta con la información del vehículo y el precio. Les mostraremos al Grupo B (experimental) la misma tarjeta, pero con la adición de una insignia de "Propietario Verificado" y su calificación promedio en estrellas. |
+| **Metrics** | Mediremos la Tasa de Clics (CTR) en el botón "Reservar" y la Tasa de Conversión (solicitud de reserva completada) por cada variante. También se realizarán encuestas de salida para medir la confianza percibida (escala 1-5). |
+| **Success Criteria** | Sabremos que la hipótesis es válida si el Grupo B registra una tasa de conversión al menos un 20% superior a la del Grupo A y si la puntuación de confianza promedio reportada es de 4 o superior. | 
 
-**Anverso (Front Side)**
-* **Pregunta (Question):** ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados?
-* **Motivación (Why):** Los arrendatarios perciben riesgo al alquilar en canales informales o a desconocidos; mostrar insignias de "Propietario Verificado" (validación de identidad y documentos) y reseñas verificadas destacadas fortalece la confianza e impulsa la conversión de visita a reserva.
-* **Lo Más Simple Útil (What):** Variante experimental del catálogo/perfil del vehículo con insignia de "Propietario Verificado", calificación promedio en estrellas y reseñas destacadas frente a la tarjeta/perfil estándar con información técnica básica y precio.
-* **Hipótesis (Hypothesis):**
-  * **Hipótesis Alternativa ($H_1$):** Mostrar insignias de "Propietario Verificado" y reseñas destacadas incrementará la tasa de conversión (visita a perfil → solicitud de reserva) al menos en un **20%** sobre una tasa base estimada del **5%** frente al perfil estándar.
-  * **Hipótesis Nula ($H_0$):** La implementación de insignias y reseñas no aumentará la tasa de conversión en un **20%** o más.
+| Elemento | Experiment Card #2: Validación de la Usabilidad del Catálogo (Arrendatario) | 
+| -------- | ---------------------------------------------- |
+| **Hypothesis** | *(Basándonos en Q4)* |
+| **Experiment** | Creemos que los arrendatarios completarán el proceso de reserva más rápidamente si el catálogo incluye filtros por marca, precio y fechas, en lugar de una lista simple. <br><br> Para verificar esto, realizaremos una prueba de usabilidad con 10 participantes del segmento de arrendatarios, divididos en dos grupos. <br><br> Les pediremos que encuentren un vehículo de una marca específica para un rango de fechas determinado. El Grupo de Control usará una versión del catálogo con una barra de búsqueda simple; el Grupo Experimental usará la versión con filtros dinámicos. |
+| **Metrics** | Mediremos el Tiempo Promedio para completar la tarea (en segundos) y la Tasa de Éxito (porcentaje de usuarios que completan la reserva correctamente). Se recopilarán comentarios cualitativos sobre la facilidad de uso. |
+| **Success Criteria** | Sabremos que la hipótesis es válida si el tiempo promedio de la tarea se reduce en un 30% en comparación con el grupo de control y si la tasa de éxito es superior al 80%. | 
 
-**Reverso (Reverse Side)**
-* **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** Tasa de Conversión de Reservas (solicitudes de reserva completadas / visitas a perfil o catálogo) y clics en el botón "Reservar" por variante.
-  * **Métricas de Salud (Do No Harm):** Tasa de rebote en la ficha del vehículo, tiempo en página y confianza percibida en encuestas de salida (escala 1–5, objetivo $\ge 4$).
-* **Condiciones (Conditions):**
-  * **Inclusión:** Arrendatarios que visualizan el catálogo o ficha de vehículos (Variante B / 50%: diseño To-Be con insignia de "Propietario Verificado", calificación en estrellas y reseñas destacadas; Grupo Control A / 50%: diseño As-Is con información técnica básica y precio).
-  * **Exclusión:** Tráfico interno de pruebas del equipo, bots o sesiones incompletas.
-* **Escala y Método (Scale & Method):**
-  * **Muestra y Granularidad:** Mínimo de $3,800$ visitantes únicos por variante (**Total: $7,600$ visitantes**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **20%** relativo sobre una base del **5%**.
-  * **Ventana Temporal:** 21 días continuos.
-  * **Método:** Prueba A/B controlada ejecutada con **Optimizely** y **Google Analytics**, complementada con análisis cualitativo visual en **Hotjar** y encuestas de salida.
+| Elemento | Experiment Card #3: Validación del Valor del Monitoreo IoT (Propietario) | 
+| -------- | ---------------------------------------------- |
+| **Hypothesis** | *(Basándonos en Q2)* |
+| **Experiment** | 	Creemos que los propietarios de vehículos (Arrendadores) se sentirán más seguros y dispuestos a publicar sus autos si la plataforma les ofrece funcionalidades de monitoreo telemático IoT en tiempo real, en lugar de solo un contrato digital. <br><br> Para verificar esto, realizaremos una prueba de concepto con dos grupos de propietarios. <br><br> Les presentaremos al Grupo A (control) la plataforma con las funcionalidades básicas de publicación y contrato digital. Les presentaremos al Grupo B (experimental) la misma plataforma, pero con una demostración interactiva del panel de monitoreo IoT (visualización de GPS, odómetro y nivel de combustible en un mapa). Tras la demostración, les pediremos que completen el proceso de publicación de un vehículo ficticio. |
+| **Metrics** | Mediremos la Tasa de Publicación (porcentaje de usuarios que completan el formulario de publicación) en cada grupo. Adicionalmente, se realizará una encuesta para medir la "percepción de seguridad" (escala 1-5) y la "intención de listar un vehículo real" en los próximos 30 días. |
+| **Success Criteria** | Sabremos que la hipótesis es válida si el Grupo B presenta una Tasa de Publicación al menos un 25% superior a la del Grupo A, y si la percepción de seguridad promedio es de 4 o superior, demostrando que el IoT es un diferenciador clave para la captación de oferta. | 
 
----
-
-#### Experiment Card 2 (Prioridad 2) — Q4: Filtros de Búsqueda (Marca, Precio y Fechas) en Solicitudes de Reserva
-
-**Anverso (Front Side)**
-* **Pregunta (Question):** ¿Incrementará la implementación de filtros de búsqueda por marca, precio y fechas la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista?
-* **Motivación (Why):** Buscar manualmente en una lista simple dificulta encontrar un vehículo adecuado a tiempo y presupuesto; filtrar por marca, rango de precio y fechas de disponibilidad acelera la selección y reduce la fricción hacia la reserva.
-* **Lo Más Simple Útil (What):** Interfaz del catálogo con filtros dinámicos por marca, rango de precio y fechas de disponibilidad frente a la versión As-Is con lista simple y búsqueda de texto libre.
-* **Hipótesis (Hypothesis):**
-  * **Hipótesis Alternativa ($H_1$):** El uso de filtros avanzados por marca, precio y fechas reducirá el tiempo promedio para completar una reserva al menos en un **30%** respecto a una línea base estimada de **120 segundos** (e incrementará la tasa de solicitudes de reserva) frente a la búsqueda simple por lista.
-  * **Hipótesis Nula ($H_0$):** La implementación de filtros avanzados no reducirá el tiempo promedio para completar una reserva en un **30%** (o más).
-
-**Reverso (Reverse Side)**
-* **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** Tiempo Promedio para completar la tarea de reserva (en segundos) y tasa de solicitudes de reserva.
-  * **Métricas de Salud (Do No Harm):** Tasa de éxito de la tarea (objetivo $> 80\%$), número de clics en la interfaz de búsqueda y comentarios cualitativos en voz alta sobre facilidad de uso.
-* **Condiciones (Conditions):**
-  * **Inclusión:** Arrendatarios que buscan un vehículo por marca, rango de precio y fechas de disponibilidad (Variante B / 50%: catálogo To-Be con filtros dinámicos; Grupo Control A / 50%: catálogo As-Is con lista simple y barra de búsqueda de texto libre).
-  * **Exclusión:** Participantes fuera del segmento objetivo o tareas interrumpidas por fallos externos no asociados al catálogo.
-* **Escala y Método (Scale & Method):**
-  * **Muestra y Granularidad:** Mínimo de $30$ participantes por grupo (**Total: $60$ participantes**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **30%** de reducción sobre una base de **120 segundos**.
-  * **Ventana Temporal:** 2 semanas (14 días).
-  * **Método:** Pruebas de usabilidad y experimento controlado apoyado en **Optimizely**, **Google Analytics** y **Hotjar** (grabaciones/mapas de calor y comentarios en voz alta).
-
----
-
-#### Experiment Card 3 (Prioridad 3) — Q2: Valor del Monitoreo IoT Frente a Reducción de Comisión para Propietarios
-
-**Anverso (Front Side)**
-* **Pregunta (Question):** ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio?
-* **Motivación (Why):** Los propietarios sienten temor por el mal uso o robo de su vehículo al alquilarlo; evaluar el efecto de la demostración interactiva de telemetría IoT (GPS, odómetro y nivel de combustible en mapa) frente a incentivos económicos permite definir qué palanca impulsa más la publicación.
-* **Lo Más Simple Útil (What):** Demostración interactiva del panel de monitoreo IoT (visualización de GPS, odómetro y nivel de combustible) previa al formulario de publicación frente al flujo sin demostración interactiva (solo información textual y contrato/comisión base).
-* **Hipótesis (Hypothesis):**
-  * **Hipótesis Alternativa ($H_1$):** Los propietarios expuestos a la demostración interactiva de monitoreo IoT mostrarán una Tasa de Publicación de Vehículos al menos un **25%** superior sobre una tasa base estimada del **15%** y una percepción de seguridad $\ge 4$ (escala 1–5) frente al grupo sin la demostración.
-  * **Hipótesis Nula ($H_0$):** La exposición a la funcionalidad de monitoreo IoT no aumentará la tasa de publicación de vehículos en un **25%** (o más).
-
-**Reverso (Reverse Side)**
-* **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** Tasa de Publicación de Vehículos (formularios completados / propietarios registrados o participantes) y preferencia relativa entre monitoreo IoT y reducción de comisión.
-  * **Métricas de Salud (Do No Harm):** Percepción de seguridad (escala 1–5, objetivo $\ge 4$) e intención de listar un vehículo real en los próximos 30 días.
-* **Condiciones (Conditions):**
-  * **Inclusión:** Propietarios de vehículos (Variante B / 50%: expuestos a la demostración interactiva del panel IoT con GPS, odómetro y combustible antes de publicar; Grupo Control A / 50%: completan el flujo sin demostración interactiva, con información textual).
-  * **Exclusión:** Registros duplicados, pruebas internas o usuarios sin vehículo/perfil válido.
-* **Escala y Método (Scale & Method):**
-  * **Muestra y Granularidad:** Mínimo de $400$ propietarios por variante (**Total: $800$ propietarios**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **25%** relativo sobre una TPV base del **15%**.
-  * **Ventana Temporal:** 21 días continuos.
-  * **Método:** Experimento controlado / prueba de concepto instrumentada con **Optimizely** y **Google Analytics**, más encuesta de percepción de seguridad e intención de publicación a 30 días.
-
----
-
-#### Experiment Card 4 (Prioridad 4) — Q3: Seguro de Daños y Retención de Propietarios Tras el Primer Alquiler
-
-**Anverso (Front Side)**
-* **Pregunta (Question):** ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños?
-* **Motivación (Why):** Tras el primer alquiler, el temor a daños no cubiertos o disputas sin respaldo puede provocar el retiro de vehículos; ofrecer el paquete "Protección RentiCar" (seguro de cobertura de daños y soporte prioritario para disputas) busca reducir el *churn* y fidelizar la oferta.
-* **Lo Más Simple Útil (What):** Paquete "Protección RentiCar" (seguro de cobertura de daños + canal de soporte prioritario para disputas) tras completar un alquiler frente a la condición de control con el sistema de reseñas estándar sin el paquete de protección adicional.
-* **Hipótesis (Hypothesis):**
-  * **Hipótesis Alternativa ($H_1$):** Los propietarios que reciben el paquete "Protección RentiCar" presentarán una Tasa de Retención (reactivación/mantenimiento de publicación) superior, equivalente a una reducción relativa del **15%** en la tasa de *churn* base estimada en **20%** (o incremento de retención $\ge 15\%$) frente al grupo de control en los 3 meses posteriores al primer alquiler.
-  * **Hipótesis Nula ($H_0$):** La incorporación del paquete "Protección RentiCar" no incrementará la tasa de retención de los propietarios en un **15%** (o más) —ni reducirá el *churn* en la proporción objetivo— durante los 3 meses posteriores al primer alquiler.
-
-**Reverso (Reverse Side)**
-* **Medidas (Measures):**
-  * **Métrica Primaria Representativa:** Tasa de Retención de Propietarios (% de propietarios que reactivan o mantienen su publicación en los 3 meses siguientes al primer alquiler).
-  * **Métricas de Salud (Do No Harm):** Número/tasa de tickets de soporte por daños o disputas y Net Promoter Score (NPS) tras la experiencia de alquiler.
-* **Condiciones (Conditions):**
-  * **Inclusión:** Propietarios que han completado al menos un alquiler en la plataforma (Variante B / 50%: reciben el paquete "Protección RentiCar" con seguro de cobertura de daños y soporte prioritario para disputas; Grupo Control A / 50%: reciben únicamente el sistema de reseñas estándar).
-  * **Exclusión:** Bajas por motivos ajenos al servicio (como venta definitiva del vehículo) o cuentas inactivas sin alquiler completado.
-* **Escala y Método (Scale & Method):**
-  * **Muestra y Granularidad:** Mínimo de $500$ propietarios por variante (**Total: $1,000$ propietarios**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **15%** de reducción sobre un *churn* base del **20%**.
-  * **Ventana Temporal:** 21 días para la asignación/ejecución experimental y seguimiento de retención hasta 3 meses posteriores al primer alquiler.
-  * **Método:** Experimento por cohortes gestionado con **Optimizely** y **Google Analytics**, complementado con seguimiento de tickets de soporte, NPS y entrevistas de seguimiento.
-    
-### 8.1.6. Resumen de Parámetros de Diseño y Rigor Experimental
-
-| Criterio Metodológico | Estándar Aplicado en el Plan XDPD de RentiCar |
-| :--- | :--- |
-| **Probar vs. Validar** | Evaluaciones neutrales mediante hipótesis explícitas ($H_1$ y $H_0$) formuladas en las 4 preguntas *Belief-led* del backlog (**Q1**, **Q4**, **Q2** y **Q3**). |
-| **Preguntas Exploratorias** | Ausencia de preguntas exploratorias abiertas en este ciclo; las 4 preguntas priorizadas (**Q1–Q4**) se estructuraron como hipótesis verificables (*Belief-led*) para contrastar cambios concretos en conversión, usabilidad, captación y retención. |
-| **Métricas de Salud** | Inclusión de métricas de resguardo (*Do No Harm*) en las **4 Experiment Cards** (tasa de rebote, tiempo en página, confianza percibida, tasa de éxito de tarea, percepción de seguridad, NPS y tickets por daños/disputas) para proteger la integridad del marketplace P2P. |
-| **Certeza Estadística** | Nivel de significancia $\alpha = 0.05$ (nivel de confianza del 95%, 5% Error Tipo I) y poder estadístico $1 - \beta = 0.80$ (80%). |
-| **Tamaño de Muestra ($N$)** | Calculado previamente según $\alpha = 0.05$, $1 - \beta = 0.80$ y el Efecto Mínimo Detectable (MDE) específico de cada experimento: **7,600 visitantes** (Q1), **60 participantes** (Q4), **800 propietarios** (Q2) y **1,000 propietarios** (Q3). |
-| **Regla de No-Peeking** | Congelamiento estricto del análisis estadístico hasta alcanzar el tamaño muestral $N$ y la ventana temporal definida (**14 días** para Q4 y **21 días** para Q1, Q2 y Q3, más seguimiento de retención a 3 meses en Q3). |
-| **Lo Más Simple Útil** | Separación clara entre el objeto de indagación (intervención mínima observable: insignia y reseñas en tarjeta, filtros en catálogo, demo interactiva IoT y paquete de protección) y la implementación técnica completa. |
+| Elemento | Experiment Card #4: Validación de la Retención de Propietarios (Propietario) | 
+| -------- | ---------------------------------------------- |
+| **Hypothesis** | *(Basándonos en Q3)* |
+| **Experiment** | 	Creemos que los propietarios que han completado su primer alquiler en RentiCar mantendrán sus vehículos publicados si la plataforma les ofrece un seguro de daños integrado y una gestión de disputas simplificada, en lugar de solo el sistema de reseñas. <br><br> Para verificar esto, realizaremos una prueba de concepto con dos grupos de propietarios. <br><br> Les presentaremos al Grupo A (control) la plataforma con las funcionalidades básicas de publicación y contrato digital. Les presentaremos al Grupo B (experimental) la misma plataforma, pero con una demostración interactiva del panel de monitoreo IoT (visualización de GPS, odómetro y nivel de combustible en un mapa). Tras la demostración, se les pedirá que completen el proceso de publicación de un vehículo ficticio. |
+| **Metrics** | Mediremos la Tasa de Retención (porcentaje de propietarios que reactivan su publicación en los 3 meses siguientes) para cada grupo. También registraremos el NPS (Net Promoter Score) y el número de tickets de soporte relacionados con daños o disputas. |
+| **Success Criteria** | Sabremos que la hipótesis es válida si el Grupo B muestra una Tasa de Retención al menos un 15% superior a la del Grupo A y si el NPS del Grupo B es significativamente mayor, confirmando que un ecosistema de seguridad post-alquiler es un factor decisivo para la fidelización de los propietarios. | 
 
 ## 8.2. Experiment Design
 
 Esta fase consiste en detallar el diseño técnico de los experimentos que surgen de las Experiment-Ready Questions de la sección anterior. Se busca así construir un marco metodológico sólido que permita confirmar o descartar las hipótesis críticas del negocio con significancia estadística.
 
-### 8.2.1. Domain Business Metrics
+### 8.2.1. Hypotheses
+
+A continuación, se formalizan las hipótesis nulas (H0) y alternativas (H1) para las preguntas establecidas, definiendo así la base para la validación estadística.
+
+*   **Hipótesis 1 (Adopción del Cliente - Confianza):**
+    
+    *   **Creemos que** al implementar un sistema de insignias de "Propietario Verificado" (basado en la validación de identidad y documentos) y mostrar las reseñas de forma prominente en el perfil del arrendador, los arrendatarios (Persona: Sebastián Altamirano) experimentarán una mayor confianza en la plataforma.
+        
+    *   **Resultará en** un incremento en la tasa de conversión de visitas a solicitudes de reserva, reduciendo la percepción de riesgo asociada a los canales informales.
+        
+    *   **Sabremos que esto es cierto si** la Variante B (con insignias y reseñas destacadas) logra una tasa de conversión de "visita a perfil" a "solicitud de reserva" al menos un 20% mayor que la Variante A (perfil estándar), en un período de 14 días.
+
+*   **Hipótesis 2 (Eficiencia del Catálogo - Usabilidad):**
+    
+    *   **Creemos que** al implementar un catálogo con filtros avanzados por marca, rango de precio y fechas de disponibilidad, los arrendatarios (Persona: Gino Ábalos) podrán encontrar el vehículo deseado de manera más ágil y eficiente.
+        
+    *   **Resultará en** una reducción significativa del tiempo requerido para completar una reserva, mejorando la experiencia de usuario y disminuyendo la frustración asociada a la búsqueda manual.
+        
+    *   **Sabremos que esto es cierto si** los usuarios expuestos a la Variante B (catálogo con filtros) completan la tarea de reserva en un tiempo promedio al menos un 30% menor que el Grupo A (catálogo con búsqueda simple), durante las pruebas de usabilidad.
+
+*   **Hipótesis 3 (Captación del Propietario - Valor del IoT):**
+    
+    *   **Creemos que** al ofrecer a los propietarios de vehículos (Persona: Oriana Cáceres) una demostración interactiva del panel de monitoreo telemático IoT (visualización de GPS, odómetro y nivel de combustible), percibirán un mayor valor en la plataforma y se sentirán más seguros al momento de listar sus autos.
+        
+    *   **Resultará en** un incremento en la tasa de publicación de vehículos, ya que el IoT mitiga el miedo al mal uso o robo del patrimonio.
+        
+    *   **Sabremos que esto es cierto si** el Grupo B (expuesto a la funcionalidad IoT) presenta una Tasa de Publicación al menos un 25% superior a la del Grupo A (sin la funcionalidad), y si la percepción de seguridad reportada es de 4 o superior en una escala de 1 a 5.
+
+*   **Hipótesis 4 (Retención del Propietario - Ecosistema de Seguridad):**
+    
+    *   **Creemos que** al proporcionar a los propietarios un paquete de "Protección RentiCar" (que incluye un seguro de cobertura de daños y un canal de soporte prioritario para disputas), se reducirá la incertidumbre post-alquiler y se fomentará la fidelización.
+        
+    *   **Resultará en** una mayor disposición a mantener los vehículos publicados y a reactivar las publicaciones tras el primer alquiler, consolidando una oferta estable en la plataforma.
+        
+    *   **Sabremos que esto es cierto si** los propietarios expuestos al paquete de protección (Variante B) muestran una Tasa de Retención (reactivación de publicación) al menos un 15% superior a la del grupo de control (Variante A) en los 3 meses posteriores al primer alquiler.  
+
+| Hipótesis | Pregunta | Belief (Creencia) | Hypothesis (H1) | Null Hypothesis (H0) |
+| --- | --- | --- | --- | --- |
+| H1 (Adopción del Cliente - Confianza) | Q1 | La implementación de insignias de "Propietario Verificado" y reseñas destacadas aumentará la confianza de los arrendatarios. | La Tasa de Conversión (visita a reserva) será al menos un 20% mayor en los perfiles que muestran insignias y reseñas. | La implementación de insignias y reseñas no aumentará la Tasa de Conversión en un 20% o más. |
+| H2 (Eficiencia del Catálogo - Usabilidad) | Q4 | Un catálogo con filtros avanzados (marca, precio, fechas) es más eficiente y mejora la experiencia del usuario que una lista simple. | El Tiempo Promedio para completar una reserva se reducirá en al menos un 30% con el uso de filtros avanzados. | La implementación de filtros avanzados no reducirá el Tiempo Promedio para completar una reserva en un 30% (o más). |
+| H3 (Captación del Propietario - Valor del IoT) | Q2 | Los propietarios valoran las funcionalidades de monitoreo IoT como un factor clave para sentirse seguros al alquilar su vehículo. | Los propietarios expuestos a la funcionalidad de monitoreo IoT mostrarán una tasa de publicación de vehículos al menos un 25% superior que aquellos que no la conocen. | La exposición a la funcionalidad de monitoreo IoT no aumentará la tasa de publicación de vehículos en un 25% (o más). |
+| H4 (Retención del Propietario - Ecosistema de Seguridad) | Q3 | Un ecosistema de seguridad post-alquiler (seguro de daños y gestión de disputas) fidelizará a los propietarios, incentivando la republicación de sus vehículos. | Los propietarios que reciben el paquete "Protección RentiCar" presentarán una Tasa de Retención (reactivación de publicación) al menos un 15% superior a la del grupo de control en los 3 meses posteriores al primer alquiler. | La incorporación del paquete "Protección RentiCar" no incrementará la Tasa de Retención de los propietarios en un 15% (o más) durante los 3 meses posteriores al primer alquiler. |
+
+### 8.2.2. Domain Business Metrics
 
 Las métricas de negocio a nivel de dominio que se verán impactadas por los experimentos son:
 
@@ -5084,7 +5002,103 @@ Las métricas de negocio a nivel de dominio que se verán impactadas por los exp
 
 *   **Tasa de Retención de Propietarios:** Porcentaje de propietarios que, tras completar su primer alquiler, publican de nuevo en la plataforma en los siguientes 3 meses.
 
-### 8.2.2. Methods Selection
+### 8.2.3. Measures
+
+Estas son las métricas de datos crudos (cuantitativas y cualitativas) que recopilaremos directamente durante el experimento para evaluar las hipótesis.
+
+*   **Para Hipótesis 1 (Confianza en Reservas - Arrendatario):**
+
+  *   Clics en el botón "Reservar" (por variante A/B).
+
+  *   Número de impresiones (vistas) del perfil del propietario.
+
+  *   Tasa de rebote en la página de la ficha del vehículo.
+
+  *   Cualitativo: Respuestas a encuestas de salida ("¿Qué tan confiable le pareció este propietario y su vehículo?").
+
+*   **Para Hipótesis 2 (Eficiencia del Catálogo - Arrendatario):**
+
+  *   Tiempo promedio (en segundos) para completar la tarea de reserva.
+
+  *   Número de clics realizados en la interfaz de búsqueda (filtros vs. lista).
+
+  *   Tasa de éxito de la tarea (porcentaje de usuarios que completan la reserva correctamente).
+
+  *   Cualitativo: Comentarios en voz alta durante las pruebas de usabilidad sobre la facilidad de uso de los filtros.
+
+*   **Para Hipótesis 3 (Captación del Propietario - Valor del IoT):**
+
+  *   Tasa de Publicación (porcentaje de usuarios que completan el formulario de publicación de un vehículo ficticio).
+
+  *   Número de propietarios que activan la opción de monitoreo IoT tras la demostración.
+
+  *   Cualitativo: Resultados de la encuesta de percepción de seguridad (escala 1-5) y la intención de listar un vehículo real en los próximos 30 días.
+
+*   **Para Hipótesis 4 (Retención del Propietario - Ecosistema de Seguridad):**
+
+  *   Tasa de Retención (porcentaje de propietarios que reactivan su publicación en los 3 meses siguientes).
+
+  *   Número de tickets de soporte relacionados con daños o disputas (por grupo).
+
+  *   Cualitativo: Net Promoter Score (NPS) obtenido tras la experiencia de alquiler y las entrevistas de seguimiento sobre la percepción del paquete "Protección RentiCar".
+
+| Question | Measure |
+| --- | --- |
+| Q1: ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados? | Cuantitativo: Clics en el botón "Reservar" por variante. Tasa de Conversión (Visita a Perfil → Solicitud). Tasa de rebote en la página del vehículo. Cualitativo: Respuestas a encuestas de salida ("¿Qué tan confiable le pareció este propietario y su vehículo?"). |
+| Q4: ¿Incrementará la implementación de filtros de búsqueda (marca, precio, fechas) la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista? | Cuantitativo: Tiempo promedio para completar la reserva (en segundos). Número de clics en la interfaz de búsqueda. Tasa de éxito de la tarea. Cualitativo: Comentarios en voz alta durante las pruebas de usabilidad sobre la facilidad de uso de los filtros. |
+| Q2: ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio? | Cuantitativo: Tasa de Publicación (porcentaje de formularios completados). Número de activaciones de la opción de monitoreo IoT. Cualitativo: Resultados de la encuesta de percepción de seguridad (escala 1-5) y la intención de listar un vehículo real en los próximos 30 días. |
+| Q3: ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños? | Cuantitativo: Tasa de Retención (reactivación de publicación en 3 meses). Número de tickets de soporte por daños o disputas. Cualitativo: Net Promoter Score (NPS) y entrevistas de seguimiento sobre la percepción del paquete "Protección RentiCar". |
+
+### 8.2.4. Conditions
+
+Definimos las condiciones del experimento (grupos de control y variantes) para aislar el impacto de los cambios introducidos en cada hipótesis, asegurando la validez de los resultados.
+
+| Experimento | Condición Experimental (Variante B) | Condición de Control (Grupo A) |
+| --- | --- | --- |
+| Experimento 1 (Confianza en Reservas - H1) | 50% de los arrendatarios visualizan el diseño To-Be: la tarjeta del vehículo incluye una insignia de "Propietario Verificado" y la calificación promedio en estrellas, con acceso directo a las reseñas destacadas. | 50% de los arrendatarios visualizan el diseño As-Is: la tarjeta del vehículo muestra únicamente la información técnica básica y el precio, sin insignias de verificación ni reseñas visibles. |
+| Experimento 2 (Eficiencia del Catálogo - H2) | 50% de los arrendatarios utilizan la versión To-Be del catálogo: una interfaz con filtros dinámicos por marca, rango de precio y fechas de disponibilidad. | 50% de los arrendatarios utilizan la versión As-Is del catálogo: una lista simple de vehículos con una barra de búsqueda de texto libre. |
+| Experimento 3 (Captación del Propietario - H3) | 50% de los propietarios son expuestos a la demostración interactiva del panel de monitoreo IoT (GPS, odómetro, combustible) antes de completar el formulario de publicación. | 50% de los propietarios completan el formulario de publicación sin la demostración interactiva del panel de monitoreo IoT, recibiendo solo información textual sobre la funcionalidad. |
+| Experimento 4 (Retención del Propietario - H4) | 50% de los propietarios que han completado un alquiler reciben el paquete "Protección RentiCar", que incluye un seguro de cobertura de daños y un canal de soporte prioritario para disputas. | 50% de los propietarios que han completado un alquiler reciben únicamente el sistema de reseñas estándar, sin acceso al paquete de protección adicional. |
+
+### 8.2.5. Scale Calculations and Decisions
+
+Para asegurar la validez estadística de los resultados, se calcularon los parámetros necesarios para cada experimento.
+
+-   **Decisión de Nivel de Confianza:** 95% (p-value < 0.05).
+
+-   **Decisión de Poder Estadístico:** 80%.
+
+-   **Efecto Mínimo Detectable (MDE):**
+
+  -   Para H1: Se busca detectar un incremento relativo del 20% en la tasa de conversión base, estimada en un 5%.
+
+  -   Para H2: Se busca detectar una reducción relativa del 30% en el tiempo promedio de la tarea, estimado en 120 segundos.
+
+  -   Para H3: Se busca detectar un incremento relativo del 25% en la tasa de publicación base, estimada en un 15%.
+
+  -   Para H4: Se busca detectar una reducción relativa del 15% en la tasa de churn base de propietarios, estimada en un 20%.
+
+-   **Cálculo de Muestra:**
+
+  -   Para H1: Se requiere un mínimo de 3,800 visitantes únicos por variante (Total: 7,600).
+
+  -   Para H2: Se requiere un mínimo de 30 participantes por grupo en las pruebas de usabilidad (Total: 60).
+
+  -   Para H3: Se requiere un mínimo de 400 propietarios por variante (Total: 800).
+
+  -   Para H4: Se requiere un mínimo de 500 propietarios por variante (Total: 1,000).
+
+-   **Duración:** Los experimentos cuantitativos (H1, H3, H4) se ejecutarán durante 21 días para capturar ciclos de comportamiento completos y alcanzar el tamaño de muestra requerido.
+
+| Factor | Valor de Decisión | Justificación y Nivel |
+| --- | --- | --- |
+| Nivel de Confianza (1−α) | 95% | Ideal. Estándar de la industria para asegurar la fiabilidad de los resultados. |
+| Poder Estadístico (1−β) | 80% | Aceptable/Ideal. Mínimo requerido para reducir la posibilidad de un Falso Negativo. |
+| Efecto Mínimo Detectable (MDE) | H1: Lift relativo del 20% en TCR. H2: Reducción del 30% en tiempo. H3: Lift del 25% en TPV. H4: Reducción del 15% en Churn. | Ideal. Define el cambio mínimo que se considera valioso para el negocio. |
+| Tamaño Muestral Calculado | H1: 7,600 visitantes. H2: 60 participantes. H3: 800 propietarios. H4: 1,000 propietarios. | Ideal. Muestra calculada para validar el MDE con 95% de confianza. |
+| Duración | 21 días (H1, H3, H4); 2 semanas (H2). | Ideal. Periodo suficiente para alcanzar el tamaño de muestra y cubrir ciclos de comportamiento. |
+
+### 8.2.6. Methods Selection
 
 Para la ejecución de los experimentos, se evaluaron diversas herramientas de análisis y experimentación, seleccionando las que mejor se adaptan a los objetivos del proyecto RentiCar.
 
@@ -5097,7 +5111,7 @@ Para la ejecución de los experimentos, se evaluaron diversas herramientas de an
 
 Tras evaluar cada una de las opciones, se seleccionaron Google Analytics y Optimizely como las herramientas principales. Google Analytics permite obtener datos estadísticos relevantes y sencillos de forma gratuita, con una amplia documentación disponible. Optimizely, por su parte, facilitará la ejecución de los test A/B y la gestión de las variantes, garantizando la validez estadística de los resultados. Para la recolección de datos cualitativos, se utilizará Hotjar por su capacidad para visualizar el comportamiento del usuario y recoger feedback en el momento.
 
-### 8.2.3. Data Analytics: Goals, KPIs and Metrics Selection
+### 8.2.7. Data Analytics: Goals, KPIs and Metrics Selection
 
 El objetivo analítico es determinar si las variantes (B) producen un resultado estadísticamente superior al control (A), utilizando los KPIs definidos para cada hipótesis.
 
@@ -5108,7 +5122,7 @@ El objetivo analítico es determinar si las variantes (B) producen un resultado 
 | H3: Captación del Propietario | Determinar si la demostración del IoT influye en la decisión del propietario de publicar su vehículo. | Tasa de Publicación de Vehículos (formularios completados). | Percepción de seguridad (encuesta), Intención de listar un vehículo real. |
 | H4: Retención del Propietario | Determinar si el paquete de protección post-alquiler reduce la incertidumbre y fomenta la fidelización. | Tasa de Retención (reactivación de publicación). | Tasa de tickets de soporte por daños/disputas, NPS. |
 
-### 8.2.4. Web and Mobile Tracking Plan
+### 8.2.8. Web and Mobile Tracking Plan
 
 Para RentiCar, el objetivo es monitorear la plataforma web y móvil para validar si los cambios introducidos en la ficha de vehículos (H1) y el panel de gestión y telemetría para arrendadores (H2) generan la confianza y el valor percibido necesarios para sostener el modelo de negocio.
 
@@ -5129,15 +5143,13 @@ Después de la fase inicial de validación, se establecerá un proceso continuo 
 
 Este enfoque asegurará que RentiCar tome decisiones informadas y validadas por datos, centrándose en la viabilidad económica del proyecto.
 
-## 8.3. Experimentation
-
-En esta sección se documenta la ejecución técnica y de producto correspondiente al sprint de experimentación de **RentiCar (`Codexa-Team`)**, detallando las historias de usuario *To-Be*, el backlog priorizado, el desglose de tareas del sprint y la evidencia verificable de los incrementos desplegados en Landing Page, Frontend Web (incluyendo diseño adaptativo móvil), Backend/Observabilidad y colaboración en GitHub.
+## 8.3. Experimentation 
 
 Esta sección traduce el diseño del experimento en los artefactos de desarrollo (Historias de Usuario y Backlog) necesarios para construir, ejecutar y medir las variantes del experimento
 
 ### 8.3.1. To-Be User Stories
 
-Las siguientes historias de usuario describen los incrementos funcionales y de observabilidad implementados en este sprint para habilitar las variantes experimentales vinculadas a las hipótesis de conversión y confianza (`H1`) y de confiabilidad operativa y retención de arrendadores (`H2`).
+Estas historias de usuario describen las funcionalidades específicas requeridas para implementar las variantes de nuestros experimentos
 
 |ID|Titulo|Descripcion|Criterios de aceptacion|Relacionado con (Experimento)|
 |--|------|----------|--------------|---------|
@@ -5157,444 +5169,41 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
 |3|HU-EXP-03|Validación del valor del monitoreo IoT|8|
 |4|HU-EXP-04|Widget sobre uso y beneficios|3|
 
----
-
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
 #### 8.3.3.1. To-Be Sprint Backlogs
 
-Para materializar las historias `HU-EXP-US-001`, `HU-EXP-US-002`, `HU-EXP-US-003` y `HU-EXP-US-004` dentro del ciclo ágil del equipo, se desglosaron las siguientes tareas técnicas implementadas y verificadas durante el sprint:
-
-| User Story ID | Task ID | Title | Description | Estimation (Story Points) | Assigned To | Status |
-| :--- | :--- | :--- | :--- | :---: | :--- | :---: |
-| **HU-EXP-01** | T-EXP-01-01 | Diseño de UI para reputación del arrendador | Diseñar el componente visual en la pantalla de perfil para mostrar la calificación promedio y total de reseñas. | 1 | Sheila Angeles | To-Do |
-| **HU-EXP-01** | T-EXP-01-02 | API de cálculo de promedio de calificaciones | Implementar el endpoint backend que compute y devuelva el promedio ponderado de las reseñas de un propietario. | 2 | Bruce Via | To-Do |
-| **HU-EXP-01** | T-EXP-01-03 | Integración frontend del perfil con reseñas | Conectar el perfil del usuario con la API de reputación y manejar estados de carga sin reseñas previas. | 1 | Estefano Solis | To-Do |
-| **HU-EXP-01** | T-EXP-01-04 | Pruebas de aceptación de reputación (H1) | Validar los escenarios de prueba BDD para la visualización correcta del promedio calificativo. | 1 | Cesar Linares | To-Do |
-| **HU-EXP-02** | T-EXP-02-01 | Componentes de filtros de búsqueda en catálogo | Construir los controles UI para selección de rango de precios, marcas y selector de rango de fechas. | 2 | Sheila Angeles | To-Do |
-| **HU-EXP-02** | T-EXP-02-02 | Endpoint de filtrado dinámico de catálogo | Desarrollar la consulta backend optimizada para filtrar vehículos por disponibilidad, precio y marca. | 3 | Sergio Landa | To-Do |
-| **HU-EXP-02** | T-EXP-02-03 | Manejo de estado de catálogo vacío | Implementar en el frontend el componente responsivo con mensaje informativo cuando la búsqueda no arroja resultados. | 1 | Estefano Solis | To-Do |
-| **HU-EXP-02** | T-EXP-02-04 | Pruebas de usabilidad del catálogo (H2) | Ejecutar pruebas de integración y usabilidad del catálogo bajo diferentes combinaciones de filtros. | 2 | Cesar Linares | To-Do |
-| **HU-EXP-03** | T-EXP-03-01 | Dashboard de simulación/monitoreo IoT | Diseñar e implementar el widget visual de nivel de combustible y coordenadas GPS en tiempo real. | 2 | Sheila Angeles | To-Do |
-| **HU-EXP-03** | T-EXP-03-02 | Ingesta de telemetría IoT y eventos GPS | Desarrollar la lógica backend para la recepción, actualización y registro de parámetros de combustible y ubicación. | 3 | Bruce Via | To-Do |
-| **HU-EXP-03** | T-EXP-03-03 | Subscripción WebSockets para telemetría | Integrar el canal de comunicación en tiempo real para refrescar el cuadro de mandos IoT al detectar cambios. | 2 | Sergio Landa | To-Do |
-| **HU-EXP-03** | T-EXP-03-04 | Pruebas de integración IoT (H3) | Verificar la transmisión continua de datos simulados y el comportamiento ante actualizaciones de parámetros. | 1 | Cesar Linares | To-Do |
-| **HU-EXP-04** | T-EXP-04-01 | Maquetación de la sección "Cómo usar" | Diseñar e implementar la estructura HTML/CSS dentro de la Landing Page exponiendo el uso de la aplicación. | 1 | Estefano Solis | To-Do |
-| **HU-EXP-04** | T-EXP-04-02 | Contenido interactivo y beneficios | Incorporar gráficos interactivos explicativos sobre el flujo de alquiler y beneficios claves para el propietario. | 1 | Sheila Angeles | To-Do |
-| **HU-EXP-04** | T-EXP-04-03 | Validaciones de navegación de la Landing Page | Asegurar el correcto desplazamiento (smooth scroll) y compatibilidad responsiva de la sección. | 1 | Sergio Landa | To-Do |
-
----
-
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
-
-La implementación de la historia **`HU-EXP-US-004`** se publicó en GitHub Pages. A continuación, se muestran las evidencias visuales en versión desktop y en versión móvil adaptativa:
-
-**1. Sección *"How to use"* — Guía para Arrendatarios (`For Renters`, Vista Desktop)**
-
-![Sección How to use para Arrendatarios en Desktop](assets/chapter05/landing-page-how-to-use.png)
-
-En esta vista desktop desplegada se aprecia la sección `#how-to-use` con el selector activo **`For Renters`** (`aria-selected="true"`), presentando en cuatro tarjetas secuenciales (`Step 1` a `Step 4`) el recorrido completo del arrendatario: registro en plataforma (`Sign up as a Renter`), uso del nuevo filtro por tarifa diaria (`Filter by price`), selección de fechas con revisión de costo total (`Pick dates and book`) y seguimiento del viaje (`Track your trip`).
-
-**2. Sección *"How to use"* — Guía para Arrendadores (`For Owners`, Vista Desktop)**
-
-![Sección How to use para Arrendadores en Desktop](assets/chapter08/tobe-landing-how-to-use-owners-desktop.png)
-
-Al pulsar la pestaña **`For Owners`**, el script `Landing-Page/main.js` conmuta dinámicamente el atributo `hidden` de los paneles (`#guide-renter` y `#guide-owner`) sin recargar la página, exponiendo los cuatro pasos orientados al propietario: registro con rol de arrendador (`Sign up as an Owner`), publicación del vehículo con tarifa diaria y fotografía (`Publish your vehicle`), gestión de solicitudes (`Manage requests`) y monitoreo GPS de ubicación, velocidad y combustible (`Monitor GPS and status`).
-
-**3. Sección *"How to use"* — Diseño Responsivo (Vista Mobile `375×812`)**
-
-<div align="center">
-  <img src="assets/chapter08/tobe-landing-how-to-use-mobile.png" alt="Sección How to use en Vista Mobile 375x812" style="width: 50%; max-width: 300px; height: auto; display: block; margin: 0 auto;">
-</div>
-
-En la vista móvil (`375×812`) capturada directamente sobre producción, el diseño CSS adaptativo apila las tarjetas de pasos en una sola columna (`328 px` útiles dentro del viewport), mantiene el encabezado fijo superior con menú hamburguesa y conserva ambos botones de pestaña (`For Renters` / `For Owners`) alineados horizontalmente sin generar desplazamiento lateral ni recortes de texto.
-
----
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
-Para validar la historia **`HU-EXP-US-002`**, se extendió `VehicleListComponent` en `Front-End/src/app/features/listings/pages/vehicle-list/` junto con los diccionarios `public/i18n/en.json` y `public/i18n/es.json`, desplegándose en [renticar-frontend.onrender.com/vehicles](https://renticar-frontend.onrender.com/vehicles). A continuación, se presentan las capturas reales obtenidas en producción tanto en escritorio como en móvil:
-
-**1. Catálogo de Vehículos con Priorización Ascendente (`Price: Low to High` — Vista Desktop)**
-
-![Catálogo de vehículos ordenado de menor a mayor precio en Desktop](assets/chapter05/frontend-catalog-price-filter.png)
-
-La captura muestra el componente `app-vehicle-list` autenticado en producción con la barra `.catalog-filter-bar` activa indicando `3 vehicles available in catalog` y el selector `#priceSort` en **`Price: Low to High`**. Al ejecutarse `applyPriceSort()` en `vehicle-list.component.ts`, el catálogo ordena las tarjetas de menor a mayor tarifa diaria: `Nissan Sentra` (`S/ 160 / day`) seguido de `Toyota Corolla` (`S/ 180 / day`).
-
-**2. Catálogo de Vehículos con Priorización Descendente (`Price: High to Low` — Vista Desktop)**
-
-![Catálogo de vehículos ordenado de mayor a menor precio en Desktop](assets/chapter08/tobe-frontend-price-desc-desktop.png)
-
-Al cambiar el selector `#priceSort` a **`Price: High to Low`**, el método `onPriceSortChange()` actualiza la copia reactiva del arreglo ordenando los vehículos disponibles en sentido descendente por `pricePerDay`: `Hyundai Tucson` (`2023`, `S/ 240 / day`), `Toyota Corolla` (`2022`, `S/ 180 / day`) y `Nissan Sentra` (`2021`, `S/ 160 / day`), manteniendo operativos el selector de idioma `ES`/`EN` y las tarjetas en grilla uniforme.
-
-**3. Monitor de Rastreo IoT en Tiempo Real (`/tracking/:id`)**
-
-![Monitor de Rastreo IoT en Tiempo Real sobre mapa de Lima](assets/chapter08/tobe-frontend-iot-tracking.jpg)
-
-Para validar la historia **`HU-EXP-US-003`** la vista de telemetría IoT desplegada para el arrendador (`Prueba Arrendador`) sobre el mapa interactivo de Lima. El panel lateral **Monitor de Rastreo en Tiempo Real** muestra en vivo el estado del vehículo (`DETENIDO`), la velocidad actual (`0 km/h`), el nivel de gasolina (`100%`), el conductor asignado (`No disponible`) y el indicador de actualización en tiempo real para supervisar la unidad durante el alquiler.
-
-**4. Catálogo de Vehículos con Filtro por Precio — Diseño Responsivo (Vista Mobile `375×812`)**
-
-<div align="center">
-  <img src="assets/chapter08/tobe-frontend-price-filter-mobile.png" alt="Catálogo de vehículos con filtro por precio en Vista Mobile 375x812" style="width: 50%; max-width: 300px; height: auto; display: block; margin: 0 auto;">
-</div>
-
-En pantalla móvil (`375×812`) sobre `renticar-frontend.onrender.com/vehicles`, el menú lateral pasa a un botón superior junto al cambio de idioma (`ES`/`EN`) y cierre de sesión. El selector `Prioritize by price: Price: Low to High` y las tarjetas de vehículos se apilan a ancho completo sin recortes ni desplazamiento horizontal.
-
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
-
-En este sprint no hicimos cambios en las aplicaciones nativas de Android ni iOS.
-
----
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
-Para sostener las pruebas de catálogo, reservas y seguimiento telemático en producción, habilitamos en el servidor rutas dedicadas para reportar su estado de salud y consumo de recursos. También ajustamos las reglas de acceso para que la documentación de la API y las métricas operativas respondan de forma pública en Render y puedan conectarse con el tablero de monitoreo sin afectar las rutas protegidas de negocio.
-
-**1. Documentación OpenAPI / Swagger UI en Producción (`Render`)**
-
-![Swagger UI CodexaTeam Backend en Render](assets/chapter08/tobe-backend-swagger-render.png)
-
-Swagger UI publicado en [renticar-backend.onrender.com/swagger-ui/index.html](https://renticar-backend.onrender.com/swagger-ui/index.html) con la especificación OpenAPI `3.1` de `CodexaTeam Backend` (`1.0.0`). Desde esta vista el equipo valida los endpoints de autenticación, usuarios, vehículos, reservas, reseñas y telemetría contra el servidor en producción.
-
-**2. Endpoint de Métricas Spring Boot Actuator (`/actuator/prometheus`)**
-
-![Endpoint Actuator Prometheus en vivo](assets/chapter08/tobe-backend-actuator-prometheus.png)
-
-Salida directa en producción de [renticar-backend.onrender.com/actuator/prometheus](https://renticar-backend.onrender.com/actuator/prometheus). Expone el tiempo de arranque (`application_started_time_seconds`), los hilos activos (`executor_*`) y el estado del pool de conexiones a base de datos (`hikaricp_connections*`) para su lectura continua desde Prometheus.
-
----
-
 #### 8.3.3.6. Team Collaboration Insights
-
-Actividad de commits registrada en los tres repositorios de la aplicación desplegada:
-
-**Landing Page (`Codexa-Team/Landing-Page`):**
-
-![GitHub Insights Contributors de Landing-Page](assets/chapter08/tobe-insights-landing-page.png)
-
-En `Codexa-Team/Landing-Page` se registra `1` commit reciente en `main` durante la semana del `29 de noviembre de 2026` (`182 ++` líneas añadidas y `1 --` eliminada), correspondiente a la nueva sección *"How to use"*.
-
-**Frontend (`Codexa-Team/Front-End`):**
-
-![GitHub Insights Contributors de Front-End](assets/chapter08/tobe-insights-frontend.png)
-
-En `Codexa-Team/Front-End` se contabilizan `11` commits en `main` (`1,412 ++` líneas añadidas y `779 --` eliminadas), distribuidos entre la semana del `9 de noviembre` (`10` commits) y la del `30 de noviembre` (`1` commit), donde cerramos la integración de Google Tag Manager, el filtro por precio en `/vehicles` y las pruebas automatizadas con Selenium.
-
-**Backend (`Codexa-Team/Backend`):**
-
-![GitHub Insights Contributors de Backend](assets/chapter08/tobe-insights-backend.png)
-
-En `Codexa-Team/Backend` figuran `9` commits en `main` (`2,945 ++` líneas añadidas y `1,073 --` eliminadas), concentrados entre la semana del `9 de noviembre` (`6` commits) y la del `30 de noviembre` (`3` commits), reflejando la corrección estática en Checkstyle/SonarQube y la publicación de métricas para monitoreo.
-
----
 
 ### 8.3.4. To-Be Validation Interviews
 
-#### 8.3.4.1. Diseño de Entrevistas
-
-Para validar la efectividad de la User Story creadas, se diseñó un conjunto de preguntas para los dos segmentos clave
-
-### Entrevistas por Segmento
-
-#### Segmento 1: Dueño del Automovil
-
-1. Al aceptar a un arrendatario de automovil, ¿Te parecio util la calificacion de los usuarios para la seguridad?
-2. ¿Que tan imporante te parece a usted el tener un sistema de calificacion de usuarios?
-3. ¿Te resultó fácil encontrar y entender las reseñas de otros clientes?
-4. ¿Te resulto facil identificar el agregado del estado de gasolina y temperatura del automovil?
-5. ¿La informacion te parece pertinente para la funcion de seguimiento?
-6. ¿Hay alguna otra informacion que te gustaria que apareciera en esa seccion?
-7. En una escala del 1 al 5, ¿Que tanto mejoro tu experiencia con estos nuevos cambios?
-8. ¿Te llamo la atencion nuestro nuevo segmento en nuestra Landing Page?
-9. ¿Que probilidad hay de que uses la aplicacion para rentar tu automovil con estos cambios?
-
-
-#### Segmento 2: Usuario que busca alquilar un vehiculo
-
-1. Al buscar a un arrendador de automovil, ¿Te parecio util la calificacion de los usuarios para la seguridad?
-2. ¿Crees que las reseñas te resultan determinantes para elegir a un arrendador?
-3. ¿Consideras que la distrbucion del catalogo esta ordenada?
-4. ¿Te parecio util la opcion para ordenar el catalogo para una mejor busqueda?
-5. ¿Consideras invasivo la opcion de que el automovil sea observado por gps por el arrendador?
-6. Dentro de la Laning Page ¿Consideras que la nueva seccion es apropiada?
-7. En una escala del 1 al 5, ¿Que tanto mejoro tu experiencia con estos nuevos cambios?
-8. ¿Qué otra información o herramienta te gustaría tener para buscar aun mas vehiculos?
-9. ¿Crees que estos cambios mejoraran la aplicacion a largo plazo?
+#### 8.3.4.1. Diseño de Entrevistas.
 
 #### 8.3.4.2. Registro de Entrevistas.
-
-*Entrevistas a arrendadores de vehiculos*
----
-<br>
-
-<table align="center">
-  <tr>
-    <th colspan="2" style="text-align:center">Entrevista 1</th>
-  </tr>
-  <tr>
-    <td><strong>Entrevistado</strong></td>
-    <td>Victor Candia</td>
-  </tr>
-  <tr>
-    <td><strong>Edad</strong></td>
-    <td>28 años</td>
-  </tr>
-  <tr>
-    <td><strong>Distrito</strong></td>
-    <td>San Miguel</td>
-  </tr>
-  <tr>
-    <td><strong>Timing</strong></td>
-    <td>0:16-5:01</td>
-  </tr>
-  <tr>
-    <td><strong>URL</strong></td>
-    <td>
-      
-  <a href="https://www.youtube.com/watch?v=K5De52p0nZs" target="_blank">https://www.youtube.com/watch?v=K5De52p0nZs</a>
-
-  </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:justify">
-      Resumen: <br>
-      En la entrevista, Víctor Candia, un empresario de 28 años y propietario de varios vehículos en San Miguel, destaca positivamente las mejoras de seguridad y monitoreo de la plataforma de alquiler de autos. Valora como indispensables las calificaciones y reseñas visibles de los arrendatarios, así como los indicadores de combustible y temperatura del motor, aunque sugiere añadir kilometraje en tiempo real, alertas de conducción, estado de batería y confirmación de bloqueo de puertas. Finalmente, califica la mejora con un 5 de 5, resalta la claridad de la nueva sección de la landing page para generar ingresos con respaldo y confirma una probabilidad de 9 sobre 10 de utilizar la aplicación.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:center"><br>
-      <img src="assets/interviews/Seg1-VictorCandia.png" alt="Seg1-VictorCandia" width="1000"><br>
-    </td>
-  </tr>
-</table>
-
-<br>
-
-<table align="center">
-  <tr>
-    <th colspan="2" style="text-align:center">Entrevista 2</th>
-  </tr>
-  <tr>
-    <td><strong>Entrevistado</strong></td>
-    <td>Alvaro Nuñez</td>
-  </tr>
-  <tr>
-    <td><strong>Edad</strong></td>
-    <td>21 años</td>
-  </tr>
-  <tr>
-    <td><strong>Distrito</strong></td>
-    <td>San Miguel</td>
-  </tr>
-  <tr>
-    <td><strong>Timing</strong></td>
-    <td>0:10-3:001</td>
-  </tr>
-  <tr>
-    <td><strong>URL</strong></td>
-    <td>
-      
-  <a href="https://youtu.be/XnLEHaIMloE" target="_blank">https://youtu.be/XnLEHaIMloE</a>
-
-  </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:justify">
-      Resumen: <br>
-      Destaca la utilidad del sistema de calificaciones y reseñas para generar confianza al alquilar su auto y evitar que quede en desuso. Valora ver indicadores de gasolina y temperatura dentro del seguimiento con telemetría para detectar exigencias excesivas o faltantes a tiempo. Indica que la información es clara, el nuevo segmento de la landing page explica bien el valor del servicio y el seguimiento con telemetría convierte a la plataforma en una gran oportunidad.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:center"><br>
-      <img src="assets/interviews/Seg1-Shey.png" alt="Seg1-VictorCandia" width="1000"><br>
-    </td>
-  </tr>
-</table>
-
-
-*Entrevistas a arrendatarios de vehiculos*
----
-<table align="center">
-  <tr>
-    <th colspan="2" style="text-align:center">Entrevista 1</th>
-  </tr>
-  <tr>
-    <td><strong>Entrevistado</strong></td>
-    <td>Stephany Soto</td>
-  </tr>
-  <tr>
-    <td><strong>Edad</strong></td>
-    <td>20 años</td>
-  </tr>
-  <tr>
-    <td><strong>Distrito</strong></td>
-    <td>Lince</td>
-  </tr>
-  <tr>
-    <td><strong>Timing</strong></td>
-    <td>0:10-3:54</td>
-  </tr>
-  <tr>
-    <td><strong>URL</strong></td>
-    <td>
-      
-  <a href="https://youtu.be/XPkOWoaGzsM" target="_blank">https://youtu.be/XPkOWoaGzsM</a>
-
-  </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:justify">
-      Resumen: <br>
-      Stephany, una estudiante universitaria de 20 años residente en Lince que busca alquilar un auto para uso diario, evalúa positivamente las mejoras de RentiCar. Destaca la utilidad de las calificaciones y reseñas visibles, el orden del catálogo, los filtros disponibles, la claridad de la landing page y la transparencia del monitoreo por GPS. Finalmente, califica la mejora con un 5 de 5, proyecta un buen crecimiento a largo plazo para la aplicación y sugiere incorporar filtros más detallados, un mapa interactivo por ubicación y la cobertura del seguro en cada ficha.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:center"><br>
-      <img src="assets/interviews/Seg2-StephSoto.png" alt="Seg2-StephSoto" width="1000"><br>
-    </td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <th colspan="2" style="text-align:center">Entrevista 2</th>
-  </tr>
-  <tr>
-    <td><strong>Entrevistado</strong></td>
-    <td>Fabricio Arias Dextre</td>
-  </tr>
-  <tr>
-    <td><strong>Edad</strong></td>
-    <td>21 años</td>
-  </tr>
-  <tr>
-    <td><strong>Distrito</strong></td>
-    <td>Lince</td>
-  </tr>
-  <tr>
-    <td><strong>Timing</strong></td>
-    <td>0:18-3:50</td>
-  </tr>
-  <tr>
-    <td><strong>URL</strong></td>
-    <td>
-      
-  <a href="https://youtu.be/buCsIQXu95E" target="_blank">https://youtu.be/buCsIQXu95E</a>
-
-  </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:justify">
-      Resumen: <br>
-      Explica que alquilar un vehículo le ayudaría a desplazarse a tiempo entre las sedes de San Isidro, Villa y Monterrico, y que las calificaciones y reseñas son determinantes para elegir arrendadores confiables. Destaca el catálogo ordenado, la opción para ordenar según prioridad y el GPS aceptable si se comunica con claridad respetando la privacidad. Puntúa la mejora con 5 sobre 5 y pide filtros de transmisión, políticas de cancelación o depósito y fotos claras del interior y maletero.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:center"><br>
-      <img src="assets/interviews/Seg2-Shey.png" alt="Seg2-StephSoto" width="1000"><br>
-    </td>
-  </tr>
-</table>
-
----
 
 ## 8.4. Experiment Aftermath & Analysis
 
 ### 8.4.1. Analysis and Interpretation of Results
 
-En esta sección analizamos los datos reales recopilados en **Google Analytics 4 (`G-7T0SJBF5L2`)** para la propiedad **`Codexa-Team`** entre el **`3 de septiembre y el 1 de diciembre de 2026`**, correspondientes a la actividad web registrada en producción.
-
-**1. Resumen de interacción, adquisición y plataforma**
-
-![Resumen de interacción y retención de usuarios en GA4](assets/chapter08/analytics-retention-overview.png)
-
-La primera vista muestra **`51` usuarios activos** y **`51` usuarios nuevos**, todos con acceso **`Direct`** desde plataforma **`Web`** (`100,0%`), acumulando **`94` vistas** en la aplicación.
-
-**2. Tráfico por ruta de pantalla**
-
-![Reporte de Páginas y Pantallas en Google Analytics 4](assets/chapter08/analytics-pages-screens.jpg)
-
-La tabla de Google Analytics 4 refleja **`94` vistas totales** y **`355` eventos** repartidos entre **`51` usuarios activos**. Más de la mitad del tráfico pasó por `/login` (`52` vistas, `55,32%`), ya que la plataforma exige iniciar sesión para entrar a los módulos de gestión. Una vez autenticados, los recorridos más visitados fueron `/publish-vehicle`, `/tracking/1` y `/vehicles/1` (`9` vistas cada uno), mientras que `/my-vehicles` concentró el mayor tiempo medio de interacción (`5 s`). Dentro del embudo de alquiler (`H1`), de `9` vistas al detalle `/vehicles/1`, `3` continuaron hacia `/booking/1`.
-
-**3. Desglose de eventos capturados**
-
-![Desglose de eventos en Google Analytics 4](assets/chapter08/analytics-events-breakdown.png)
-
-En total se registraron **`355` eventos** (`6,96` por usuario activo): `page_view` (`94`), `scroll` (`78`), `form_start` (`57` eventos ejecutados por `48` usuarios, equivalente al `94,12%`), `first_visit` (`51`), `session_start` (`51`) y `user_engagement` (`24`).
-
-**4. Alcance geográfico e idioma de los usuarios**
-
-![Resumen de tráfico web por país e interacción en GA4](assets/chapter08/analytics-traffic-overview.png)
-
-![Detalles demográficos por idioma en GA4](assets/chapter08/analytics-demographics-language.png)
-
-De los `51` usuarios medidos, **`48` (`94,12%`)** ingresaron desde **Perú** con el navegador en **español** (`36` sesiones con interacción, `75%` de tasa de interacción y `340` eventos) y **`3` (`5,88%`)** en **inglés** (`15` eventos y `100%` de sesiones con interacción). En total hubo `39` sesiones con interacción (`76,47%`).
-
-**Conclusión:**
-
-En la muestra medida en Google Analytics 4, el mayor volumen de actividad se concentró entre el 11 y 12 de noviembre durante el acceso a `/login` (`52` de `94` vistas) y en el uso directo de las rutas `/publish-vehicle`, `/tracking/1` y `/vehicles/1` (`9` vistas cada una). Aunque `9` usuarios llegaron a revisar el detalle de un vehículo (`/vehicles/1`), solo `3` pasaron a la vista de reserva (`/booking/1`, un `33,3%`), lo que confirma que la principal fricción estuvo en comprender el flujo antes de registrarse y ubicar rápido un vehículo conveniente; por eso en este sprint incorporamos la guía *"How to use"* en la Landing Page y el filtro de ordenamiento por precio en `/vehicles`.
-
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
-
-Basado en los hallazgos de la experimentación (despliegue de mejoras en Landing Page, catálogo web con filtro por precio y telemetría IoT) y las entrevistas de validación realizadas a los segmentos de arrendadores y arrendatarios, el Question Backlog original de **RentiCar** se re-evalúa de la siguiente manera:
-
-| Prioridad Original | ID | Pregunta (Experiment-Ready Question) | Nueva Prioridad | Justificación del Cambio |
-| :--- | :--- | :--- | :--- | :--- |
-| **Alta** | Q1 | ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados? | **Alta (Validada)** | Las entrevistas de validación (Fabian Ortiz y Marcelo Candia) confirmaron fuertemente que la validación de identidad y las reseñas mutuas son el factor principal de confianza para arrendadores y arrendatarios. El siguiente paso es medir cuantitativamente el impacto en conversión mediante A/B testing con Optimizely y GA4. |
-| **Alta** | Q4 | ¿Incrementará la implementación de filtros de búsqueda (marca, precio, fechas) la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista? | **Alta (Validada)** | El despliegue del selector de priorización por tarifa (`#priceSort`) en web/móvil y las entrevistas validaron que la búsqueda estructurada agiliza la selección del vehículo y mejora la usabilidad. Se mantiene en prioridad alta para medir la reducción de tiempo de reserva y el aumento de solicitudes. |
-| **Media** | Q2 | ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio? | **Alta** | Las entrevistas y pruebas funcionales del monitor IoT en tiempo real demostraron que la geolocalización GPS, velocidad y nivel de combustible brindan tranquilidad directa sobre la integridad del vehículo, motivando más la publicación que los incentivos económicos. La prioridad sube para evaluar su impacto en la Tasa de Publicación (TPV). |
-| **Baja** | Q3 | ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños? | **Baja** | La prioridad se mantiene baja. El foco inmediato de la plataforma está en consolidar la adquisición de usuarios, la conversión de reservas y la adopción de la telemetría IoT antes de estructurar e implementar paquetes adicionales de seguros o retención post-alquiler a largo plazo. |
 
 ## 8.5. Continuous Learning
 
-El ciclo de desarrollo impulsado por la experimentación en RentiCar no concluye con el análisis aislado de métricas y entrevistas. La fase de Aprendizaje Continuo es la instancia donde Codexa-Team formaliza, contrasta y socializa el conocimiento obtenido tras validar nuestras hipótesis con arrendadores (ROLE_OWNER) y arrendatarios (ROLE_RENTER), convirtiéndolo en un activo estratégico para la evolución de la plataforma. El objetivo es transformar los hallazgos sobre confianza bidireccional, transparencia contractual y monitoreo telemático IoT en decisiones concretas de producto y arquitectura, refinando nuestro entendimiento de ambos segmentos para impulsar el siguiente ciclo de iteración.
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
-
-A continuación, se presentan los artefactos de aprendizaje generados por **Codexa-Team** a partir de las sesiones de análisis experimental (*Shareback Sessions*) del proyecto **RentiCar**. Estos documentos resumen los hallazgos obtenidos tras contrastar las métricas de comportamiento en **Google Analytics 4 (GA4)** y las rondas de entrevistas *To-Be* con arrendadores (`ROLE_OWNER`) y arrendatarios (`ROLE_RENTER`), junto con las decisiones técnicas y de producto adoptadas como resultado.
-
----
-
-### Learning Card: Experimento H1 - Confianza Bidireccional y Flujo de Reserva Transparente
-
-| Elemento | Descripción Detallada |
-| :--- | :--- |
-| **Experimento y Pregunta Clave** | **Experimento:** Implementación de perfiles diferenciados por rol (`ROLE_OWNER` / `ROLE_RENTER`), catálogo con cálculo automático de tarifas por fechas y sistema de reputación verificada (calificaciones de 1–5 estrellas y comentarios visibles) en la plataforma web (Angular 20) y aplicación móvil.<br>**Pregunta Clave:** ¿Incrementará la visualización de reseñas verificadas y el cálculo transparente de tarifas la disposición de arrendadores y arrendatarios para concretar solicitudes de alquiler dentro de RentiCar frente a acuerdos informales? |
-| **Hipótesis Validada** | **Sí, la hipótesis fue validada.** La transparencia en el desglose de costos por fechas y la exhibición de reseñas vinculadas a alquileres reales **reducen la desconfianza inicial entre desconocidos y mejoran la continuidad en el flujo de solicitud de reserva** (`PENDING` → `CONFIRMED`). |
-| **Hallazgos Cuantitativos (Lo que pasó)** | - **Continuidad en el Embudo de Reserva:** Los registros de eventos en **Google Analytics 4 (GA4)** evidenciaron una navegación fluida desde la exploración del catálogo (`/vehicles`) y el uso de filtros por marca y precio hacia el detalle del vehículo y el formulario de solicitud de reserva.<br>- **Adopción del Cotizador Automático:** Las analíticas de interacción confirmaron que los usuarios interactúan recurrentemente con el selector de fechas con cálculo automático (`dailyPrice × días`) y bloqueo preventivo de fechas ocupadas antes de confirmar su solicitud. |
-| **Hallazgos Cualitativos (Por qué pasó)** | - **Reducción del Temor a Estafas Informales:** Las entrevistas *To-Be* con arrendadores y arrendatarios confirmaron que la validación de identidad por rol y las reseñas visibles son el factor decisivo para abandonar canales informales como Facebook Marketplace o WhatsApp.<br>- **Valor de la Prueba Social Verificada:** Los arrendatarios destacaron que leer experiencias previas sobre el estado real del vehículo acelera su decisión de reserva, mientras que los propietarios valoraron conocer el historial de cumplimiento de quien solicita su unidad.<br>- **Eliminación de Fricción en la Negociación:** Contar con una tarifa calculada automáticamente y reglas claras evita el desgaste de negociar precios y disponibilidad por mensajes directos. |
-| **Decisiones y Acciones (Qué haremos)** | 1. **Consolidación al 100% del Flujo Verificado:** Mantener como estándar en producción la regla de negocio del *Bounded Context* `Reviews & Reputation` que exige mediante ACL (`BookingContextFacade`) que solo reservas en estado `COMPLETED` puedan emitir reseñas, evitando calificaciones falsas.<br>2. **Optimizar la Visibilidad en Catálogo y Móvil:** Destacar la calificación promedio y el estado de disponibilidad directamente en las tarjetas de vehículos tanto en Angular 20 como en las vistas *Vehículos* y *Reservas* de la aplicación móvil nativa.<br>3. **Comunicar el Valor de Seguridad:** Posicionar la trazabilidad contractual y la reputación verificada como pilares centrales en la propuesta de valor de RentiCar para captar nuevos propietarios. |
-| **Nuevas Preguntas (Qué sigue)** | - **Q1 (Monetización):** Tras validar que la confianza y el respaldo contractual son el principal diferenciador, ¿qué esquema de comisión por reserva o suscripción para propietarios de múltiples vehículos maximiza la retención sin frenar la oferta inicial?<br>- **Q2 (Optimización):** ¿Qué elementos adicionales en el perfil del vehículo (como historial de mantenimiento o verificación documental extendida) incrementan aún más la tasa de conversión en alquileres de varios días?<br>- **Q3 (Riesgo):** ¿Cómo agilizar el proceso de validación de documentos del vehículo y del conductor para mantener alta seguridad sin generar abandono durante el registro (`IAM`)? |
-| **Impacto en el Negocio** | Este aprendizaje confirma el núcleo del modelo de negocio de **RentiCar**: **la confianza verificada y la transparencia contractual son nuestro principal activo competitivo**. Demuestra que estructurar la arquitectura bajo *Domain-Driven Design* para garantizar reservas trazables y reseñas auténticas no es solo un requisito técnico, sino el motor directo que convierte usuarios desconfiados en transacciones recurrentes dentro del ecosistema P2P. |
-
----
-
-### Learning Card: Experimento H2 - Transparencia Telemática IoT y Gestión Mobile-First
-
-| Elemento | Descripción Detallada |
-| :--- | :--- |
-| **Experimento y Pregunta Clave** | **Experimento:** Integración de un módulo de monitoreo telemático IoT (`Telemetry` y `OpenRouteService`) con visualización GPS en mapa interactivo Leaflet, indicadores de combustible, velocidad y odómetro, complementado con paridad funcional en la aplicación móvil nativa.<br>**Pregunta Clave:** ¿Aumentará la visibilidad del estado telemático del vehículo y el acceso móvil en tiempo real la sensación de control y seguridad operativa de los propietarios durante un alquiler activo? |
-| **Hipótesis Validada** | **Sí, la hipótesis fue validada con ajustes de visualización.** Los propietarios consideran la telemetría IoT y la gestión desde smartphones como factores determinantes para ceder el uso de su vehículo, siempre que los indicadores se presenten de forma visual, simple y accionable. |
-| **Hallazgos Cuantitativos (Lo que pasó)** | - **Interacción con el Mapa Telemático:** Los eventos registrados en **Google Analytics 4 (GA4)** mostraron un alto interés en la vista de detalle y monitoreo del vehículo, concentrándose la interacción en el mapa interactivo Leaflet y en los indicadores de estado.<br>- **Validación de Paridad Móvil:** Las pruebas funcionales confirmaron una navegación rápida y estable entre las cuatro vistas principales de la aplicación móvil (*Resumen*, *Vehículos*, *Reservas*, *Perfil*) sincronizadas con los endpoints RESTful del backend en Spring Boot 3.x. |
-| **Hallazgos Cualitativos (Por qué pasó)** | - **Sensación de Control Operativo:** En las entrevistas de validación, los arrendadores señalaron que poder visualizar la ubicación en ruta y el nivel de combustible mitiga su principal temor: perder el rastro o recibir el vehículo en condiciones desfavorables.<br>- **Preferencia por Alertas Claras sobre Datos Crudos:** Los usuarios manifestaron que no necesitan tablas técnicas complejas, sino indicadores visuales directos (nivel de combustible, kilometraje recorrido y alertas ante excesos).<br>- **Inmediatez en Movimiento:** Tanto propietarios como conductores coincidieron en que gestionan aprobaciones de reserva, entregas y devoluciones fuera de casa, haciendo indispensable una experiencia *mobile-first* fluida. |
-| **Decisiones y Acciones (Qué haremos)** | 1. **Iterar el Panel Telemático:** Priorizar tarjetas resumen con indicadores visuales de ubicación GPS, combustible y alertas de umbral (`isSpeedAlert`, `isLowFuelAlert`) en la interfaz web y móvil.<br>2. **Completar Sincronización Mobile-First:** Asegurar la cobertura total de operaciones del segundo segmento en la aplicación móvil nativa y conservar el soporte multidioma (`LanguageSwitcher` ES/EN).<br>3. **Garantizar Estabilidad Técnica:** Mantener las validaciones automatizadas de calidad (Checkstyle, SonarQube y pruebas E2E con Selenium/Cucumber) antes de desplegar nuevas iteraciones sobre el *Bounded Context* `IoT Monitoring & Route Simulation`. |
-| **Nuevas Preguntas (Qué sigue)** | - **Q4 (Escalabilidad IoT):** ¿Cuál es la frecuencia óptima de actualización telemática que equilibra precisión en tiempo real para el propietario con bajo consumo de recursos en la nube?<br>- **Q5 (Experiencia de Usuario):** ¿Cómo integrar notificaciones push móviles ante alertas de combustible bajo o exceso de velocidad sin generar fatiga de alertas en el arrendador? |
-| **Impacto en el Negocio** | Este aprendizaje posiciona a **RentiCar** por encima de las plataformas tradicionales de anuncios clasificados al incorporar **telemetría IoT y movilidad nativa como diferenciadores tecnológicos reales**. Brindar control operativo en tiempo real reduce la barrera de entrada para nuevos propietarios con vehículos de alto valor, fortaleciendo la oferta disponible en la plataforma. |
 
 ## 8.6. To-Be Software Platform Pre-launch
 
 ### 8.6.1. About-the-Product Intro Video
 
-Para mostrar en funcionamiento el producto completo a potenciales arrendatarios y propietarios antes del lanzamiento, **Codexa-Team** publicó el video demostrativo oficial de **RentiCar**:
-
-*   **Enlace oficial del video:** [https://youtu.be/EqsTplCvyPg](https://youtu.be/EqsTplCvyPg)
-
-<p align="center">
-  <img src="assets/chapter05/video-about-the-product.png" alt="Presentación About-the-Product de RentiCar" width="70%"/><br>
-  <em>Figura 8.6.1: Video demostrativo About-the-Product de la plataforma RentiCar</em>
-</p>
-
-El video recorre los flujos reales de la plataforma: el registro con rol de arrendatario o propietario, la búsqueda en el catálogo de vehículos, la gestión de reservas y la vista de rastreo IoT sobre el mapa interactivo.
+### 8.6.2. Resumen usando Gees
 
 # Conclusiones
 
@@ -5616,232 +5225,9 @@ RentiCar evidencia un proceso progresivo de verificación, automatización y exp
 
 Además, la incorporación de prácticas DevOps fortaleció la integración, entrega, despliegue y monitoreo del producto. La automatización de pruebas, el análisis de calidad, el uso de pipelines y las herramientas de analítica establecieron una base para mantener la estabilidad del sistema y observar su comportamiento en entornos reales.
 
-TB2:
+### Video App Validation
 
-El desarrollo de RentiCar concluye exitosamente como una plataforma de alquiler vehicular P2P de nivel profesional, construida por Codexa-Team mediante Domain-Driven Design (DDD) y segmentada en cinco Bounded Contexts desacoplados con Anti-Corruption Layers (ACL). A lo largo de cuatro sprints iterativos respaldados por Lean UX e integración continua con Spring Boot 3.x, Angular 20, cliente móvil nativo y pruebas automatizadas (SonarQube, Selenium y Cucumber), el equipo resolvió los fricciones del mercado informal al integrar autenticación por roles, gestión de flota, monitoreo telemático IoT en mapa interactivo (Leaflet) y reputación tras reservas completadas. Esta arquitectura escalable y centrada en el usuario reduce los riesgos de estafa, valida las hipótesis de negocio mediante métricas reales (GA4) y deja la plataforma preparada para futuras expansiones operativas
-
-## Video App Validation
-
-### Entrevistas por Segmento
-
-#### Segmento 1: Dueño del Automovil
-
-1. Después de haber navegado y probado la aplicación para poner tu automovil para alquilar, ¿Cómo describirías tu experiencia general con ella?
-2. Luego de completar el proceso de registrar tu automovil, ¿Como describirias tu experiencia haciendolo?
-3. ¿Te sirvió el mapa IoT en vivo sobre la posicion de tu automovil?
-4. De todo lo que navegaste hoy, ¿cuál dirías que fue el paso menos intuitivo o el momento en el que tuviste que pensar más para saber dónde hacer clic?
-5. ¿Pudiste identificar sin problemas las diferentes secciones y sus funcionalidades dentro de la pagina?
-6. ¿Sentiste que el diseño de la pagina era confiable y profesional desde el primer momento?
-7. ¿La función de geolocalización y mapa te ayudó verificar mejor el estado de tu automovil?
-8. Basado en lo que viste hoy, ¿qué información sentiste que te hizo falta para tener tranquilidad total mientras alguien tiene tu automovil?
-9. Si pensaras en poner tu automovil en renta, ¿Optarias por nuestra aplicacion web u otras alternativas?
-
-#### Segmento 2: Usuario que busca alquilar un vehiculo
-
-1. Después de haber navegado y probado la aplicación, ¿cómo describirías tu experiencia general con la aplicacion?
-2. Luego de completar el proceso de alquilar un automovil ¿Cómo sentiste la cantidad de información que te pidió la aplicación y los pasos para el proceso? ¿Hubo algún dato que dudaste en llenar?
-3. ¿Te parecio ordenada la busqueda de automoviles?
-4. Respecto a la devolucion de automoviles, ¿Te parecio sencilla la funcion, o sentiste que deberia ser un poco mas tecnica?
-5. ¿Pudiste identificar sin problemas las diferentes secciones y sus funcionalidades dentro de la pagina?
-6. ¿Sentiste que es mas facil todo el proceso de alquilar automoviles por aqui que en la vida real?
-7. ¿Sentiste util la funcionalidad de calificacion de usuarios para tener confianza o no con los dueños de automoviles?
-8. ¿Usarias principalmente nuestra aplicacion como catalogo principal?
-9. Basado en lo que viste hoy, ¿Que funcionalidad sentiste que hacia falta en el proceso de alquilacion de automoviles?
-
-### Registro de Entrevistas
-
-*Entrevistas App Validation a arrendadores de vehiculos*
----
-<br>
-
-<table align="center">
-  <tr>
-    <th colspan="2" style="text-align:center">Entrevista 1</th>
-  </tr>
-  <tr>
-    <td><strong>Entrevistado</strong></td>
-    <td>Victor Candia</td>
-  </tr>
-  <tr>
-    <td><strong>Edad</strong></td>
-    <td>28 años</td>
-  </tr>
-  <tr>
-    <td><strong>Distrito</strong></td>
-    <td>San Miguel</td>
-  </tr>
-  <tr>
-    <td><strong>Timing</strong></td>
-    <td>0:00-5:14</td>
-  </tr>
-  <tr>
-    <td><strong>URL</strong></td>
-    <td>
-      
-  <a href="https://www.youtube.com/watch?v=K5De52p0nZs" target="_blank">https://www.youtube.com/watch?v=K5De52p0nZs</a>
-
-  </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:justify">
-      Resumen: <br>
-      En la entrevista, Víctor Candia, un empresario de 28 años residente en San Miguel y propietario de vehículos, califica su experiencia con la aplicación web como ágil, clara y profesional. Destaca la facilidad para publicar su auto, la utilidad del mapa IoT en tiempo real para mantener el control y la seguridad que ofrece frente a las redes sociales o arrendadoras tradicionales, aunque señala como poco intuitiva la transición desde la gestión del anuncio hacia el panel de monitoreo. Finalmente, sugiere incorporar alertas por exceso de velocidad o conducción brusca, un contador de kilometraje, geocercas y mayor visibilidad sobre la cobertura del seguro.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:center"><br>
-      <img src="assets/interviews/AppV1-VictorC.png" alt="Seg1-VictorCandia" width="1000"><br>
-    </td>
-  </tr>
-</table>
-
-<br>
-
-<table align="center">
-  <tr>
-    <th colspan="2" style="text-align:center">Entrevista 2</th>
-  </tr>
-  <tr>
-    <td><strong>Entrevistado</strong></td>
-    <td>Alvaro Nuñez</td>
-  </tr>
-  <tr>
-    <td><strong>Edad</strong></td>
-    <td>21 años</td>
-  </tr>
-  <tr>
-    <td><strong>Distrito</strong></td>
-    <td>San Miguel</td>
-  </tr>
-  <tr>
-    <td><strong>Timing</strong></td>
-    <td>0:12-4:20</td>
-  </tr>
-  <tr>
-    <td><strong>URL</strong></td>
-    <td>
-      
-  <a href="https://youtu.be/pra1C1ByuME" target="_blank">https://youtu.be/pra1C1ByuME</a>
-
-  </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:justify">
-      Resumen: <br>
-      Señala que la navegación general es intuitiva para moverse entre registros, panel, seguimiento y vista principal, con un registro de vehículo bien estructurado y sin saturar. Considera que el diseño es confiable y moderno, y que el mapa IoT en vivo y la geolocalización funcionan con fluidez. Menciona que le costó ubicar las opciones de configuración o disponibilidad, sugiere una marca de última posición al salir del auto y prefiere la versión web.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:center"><br>
-      <img src="assets/interviews/AppV1-Shey.png" alt="Seg1-VictorCandia" width="1000"><br>
-    </td>
-  </tr>
-</table>
-
-
-*Entrevistas a arrendatarios de vehiculos*
----
-<table align="center">
-  <tr>
-    <th colspan="2" style="text-align:center">Entrevista 1</th>
-  </tr>
-  <tr>
-    <td><strong>Entrevistado</strong></td>
-    <td>Stephany Soto</td>
-  </tr>
-  <tr>
-    <td><strong>Edad</strong></td>
-    <td>20 años</td>
-  </tr>
-  <tr>
-    <td><strong>Distrito</strong></td>
-    <td>Lince</td>
-  </tr>
-  <tr>
-    <td><strong>Timing</strong></td>
-    <td>0:12-5:09</td>
-  </tr>
-  <tr>
-    <td><strong>URL</strong></td>
-    <td>
-      
-  <a href="https://youtu.be/En3F4XFVwZc" target="_blank">https://youtu.be/En3F4XFVwZc</a>
-
-  </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:justify">
-      Resumen: <br>
-      Stephanie Soto, una estudiante universitaria de 20 años residente en Lince que busca alquilar un vehículo, describe su experiencia en la aplicación como fluida, limpia e intuitiva, asegurando que la usaría como primera opción frente a las arrendadoras tradicionales. Destaca el orden del catálogo, la claridad de las secciones y la utilidad de las calificaciones para confiar en los propietarios, aunque dudó brevemente al ingresar sus datos y licencia de conducir. Finalmente, sugiere añadir fotos y nivel de combustible al devolver el auto, un chat interno, un mapa de vehículos cercanos y detalles sobre el seguro.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:center"><br>
-      <img src="assets/interviews/AppV2-Steph.png" alt="AppV2-StephSoto" width="1000"><br>
-    </td>
-  </tr>
-</table>
-
-<table align="center">
-  <tr>
-    <th colspan="2" style="text-align:center">Entrevista 2</th>
-  </tr>
-  <tr>
-    <td><strong>Entrevistado</strong></td>
-    <td>Fabrizio Arias Dextre</td>
-  </tr>
-  <tr>
-    <td><strong>Edad</strong></td>
-    <td>21 años</td>
-  </tr>
-  <tr>
-    <td><strong>Distrito</strong></td>
-    <td>Lince</td>
-  </tr>
-  <tr>
-    <td><strong>Timing</strong></td>
-    <td>0:15-4:40</td>
-  </tr>
-  <tr>
-    <td><strong>URL</strong></td>
-    <td>
-      
-  <a href="https://youtu.be/fJwpxEVryro" target="_blank">https://youtu.be/fJwpxEVryro</a>
-
-  </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:justify">
-      Resumen: <br>
-      Describe una experiencia fluida, estructurada y más ágil que el alquiler presencial o informal, con un listado ordenado sin saturar y calificaciones del dueño que dan confianza al reservar. Señala que la cantidad de datos es razonable, aunque dudó en fechas, horas y requisitos del conductor y sugiere ayudas o ejemplos, además de resaltar más botones clave como reservar o continuar. Recomienda mantener el catálogo actualizado con precios transparentes, sumar un checklist guiado (fotos, combustible y estado) al devolver el auto, y añadir filtros de transmisión, pasajeros, precio total y políticas de cancelación junto con un resumen previo a confirmar.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="text-align:center"><br>
-      <img src="assets/interviews/AppV2-Shey.png" alt="AppV2-Shey" width="1000"><br>
-    </td>
-  </tr>
-</table>
-
----
-
-## Video About-The-Team
-
-En este apartado se documenta el video promocional y técnico elaborado por **Codexa-Team**, en el cual se demuestra el funcionamiento real e integrado de la plataforma **RentiCar**:
-
-<p align="center">
-  <img src="assets/photos/About-Team.png" alt="Carátula Video About the Product" width="70%"/><br>
-</p>
-
-### Ficha Técnica del Video About-the-Team
-
-| Campo | Detalle Informativo |
-| :--- | :--- |
-| **Título del Video:** | About The Team |
-| **Startup Responsable:** | Codexa-Team |
-| **Integrantes Participantes:** | Bruce Vía Luna, César Linares, Sergio Landa, Estefano Solís, Sheila Angeles |
-| **Duración Aproximada:** | 9:31 minutos |
-| **Enlace Oficial del Video:** | [Ver Video About-the-Team en YouTube (https://www.youtube.com/watch?v=FJjtAzBltH4)](https://www.youtube.com/watch?v=FJjtAzBltH4) |
+### Video About-The-Team
 
 # Bibliografía
 
@@ -5856,11 +5242,9 @@ En este apartado se documenta el video promocional y técnico elaborado por **Co
 
 - [Enlace a la organizacion](https://github.com/Codexa-Team)
 - [Enlace al repositorio del Frontend](https://github.com/Codexa-Team/Front-End)
-- [Enlace del Frontend Desplegado](https://renticar-frontend.onrender.com/)
+- [Enlace del Frontend Desplegado](https://front-end-open-source.onrender.com/)
 - [Enlace al repositorio del Backend](https://github.com/Codexa-Team/Backend)
-- [Enlace del Backend Desplegado](https://renticar-backend.onrender.com/)
-- [Enlace de Prometheus Desplegado](https://renticar-prometheus.onrender.com/)
-- [Enlace de Grafana Desplegado](https://renticar-grafana.onrender.com/)
+- [Enlace del Backend Desplegado](https://back-end-open-source.onrender.com/)
 - [Enlace al repositorio de la landing Page](https://github.com/Codexa-Team/Landing-Page)
 - [Enlace de la Landing Page Desplegada](https://codexa-team.github.io/Landing-Page/)
 - [Enlace de al repositorio del Reporte](https://github.com/Codexa-Team/Project-Report)
