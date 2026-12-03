@@ -5527,7 +5527,17 @@ De los `51` usuarios medidos, **`48` (`94,12%`)** ingresaron desde **Perú** con
 **Conclusión:**
 
 En la muestra medida en Google Analytics 4, el mayor volumen de actividad se concentró entre el 11 y 12 de noviembre durante el acceso a `/login` (`52` de `94` vistas) y en el uso directo de las rutas `/publish-vehicle`, `/tracking/1` y `/vehicles/1` (`9` vistas cada una). Aunque `9` usuarios llegaron a revisar el detalle de un vehículo (`/vehicles/1`), solo `3` pasaron a la vista de reserva (`/booking/1`, un `33,3%`), lo que confirma que la principal fricción estuvo en comprender el flujo antes de registrarse y ubicar rápido un vehículo conveniente; por eso en este sprint incorporamos la guía *"How to use"* en la Landing Page y el filtro de ordenamiento por precio en `/vehicles`.
+
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
+
+Basado en los hallazgos de la experimentación (despliegue de mejoras en Landing Page, catálogo web con filtro por precio y telemetría IoT) y las entrevistas de validación realizadas a los segmentos de arrendadores y arrendatarios, el Question Backlog original de **RentiCar** se re-evalúa de la siguiente manera:
+
+| Prioridad Original | ID | Pregunta (Experiment-Ready Question) | Nueva Prioridad | Justificación del Cambio |
+| :--- | :--- | :--- | :--- | :--- |
+| **Alta** | Q1 | ¿Aumentará la tasa de conversión de reservas la implementación de un sistema de reseñas verificadas y perfiles de usuario detallados? | **Alta (Validada)** | Las entrevistas de validación (Fabian Ortiz y Marcelo Candia) confirmaron fuertemente que la validación de identidad y las reseñas mutuas son el factor principal de confianza para arrendadores y arrendatarios. El siguiente paso es medir cuantitativamente el impacto en conversión mediante A/B testing con Optimizely y GA4. |
+| **Alta** | Q4 | ¿Incrementará la implementación de filtros de búsqueda (marca, precio, fechas) la tasa de solicitudes de reserva en comparación con una búsqueda simple por lista? | **Alta (Validada)** | El despliegue del selector de priorización por tarifa (`#priceSort`) en web/móvil y las entrevistas validaron que la búsqueda estructurada agiliza la selección del vehículo y mejora la usabilidad. Se mantiene en prioridad alta para medir la reducción de tiempo de reserva y el aumento de solicitudes. |
+| **Media** | Q2 | ¿Qué valor relativo otorgan los propietarios a las funcionalidades de monitoreo IoT frente a una reducción en la comisión por servicio? | **Alta** | Las entrevistas y pruebas funcionales del monitor IoT en tiempo real demostraron que la geolocalización GPS, velocidad y nivel de combustible brindan tranquilidad directa sobre la integridad del vehículo, motivando más la publicación que los incentivos económicos. La prioridad sube para evaluar su impacto en la Tasa de Publicación (TPV). |
+| **Baja** | Q3 | ¿Estarán los propietarios dispuestos a mantener sus vehículos publicados en la plataforma tras la primera experiencia de alquiler si se les ofrece un seguro de daños? | **Baja** | La prioridad se mantiene baja. El foco inmediato de la plataforma está en consolidar la adquisición de usuarios, la conversión de reservas y la adopción de la telemetría IoT antes de estructurar e implementar paquetes adicionales de seguros o retención post-alquiler a largo plazo. |
 
 ## 8.5. Continuous Learning
 
