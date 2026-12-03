@@ -295,6 +295,7 @@ software.</td>
             <br>
             AV2: Configuré Checkstyle en el backend y corregí el código Java hasta dejarlo sin violaciones ni fallos en las pruebas, además de corregir hallazgos previos en SonarQube y ordenar en inglés la suite E2E con Selenium y Cucumber. También integré Google Analytics 4 en el frontend y audité el informe para usar solo capturas reales, quitar métricas sin respaldo y aclarar lo pendiente.
             </br>
+            TB2: Integré la observabilidad de producción exponiendo métricas reales mediante Spring Boot Actuator (`/actuator/prometheus`), Prometheus y tableros en Grafana junto con el monitoreo web continuo vía GTM y Google Analytics 4 sobre las hipótesis de negocio H1 y H2. Además, actualicé el catálogo de vehículos con imágenes reales desde CarVector API, produje el video demostrativo oficial About-the-Product en español y consolidé el informe técnico manteniendo evidencias auténticas, integridad del historial de ramas y cero métricas inventadas.
             <br></br>
             Bruce Via:
             <br>
@@ -338,6 +339,8 @@ software.</td>
             TB1: En esta etapa, el equipo demostró un alto nivel de responsabilidad profesional y apego a los estándares de calidad de la industria mediante la adopción de metodologías de prueba formales (TDD con JUnit 5/Mockito y BDD con Karate/Gherkin). Se verificó exhaustivamente la estabilidad del backend y la correcta articulación de los bounded contexts, complementándolo con la automatización del pipeline de Integración Continua (CI con Jenkins) para asegurar compilaciones limpias y confiables. Asimismo, se garantizó la inclusión y accesibilidad en el diseño y desarrollo de la aplicación móvil nativa, manteniendo una documentación técnica transparente y rigurosa en el informe final.
             <br><br>
             AV2: Se fortaleció la calidad, seguridad y continuidad del proyecto mediante la configuración de Checkstyle, SonarQube y Docker, corrigiendo errores y mejorando la mantenibilidad del código. También se implementó Google Analytics 4, se organizaron y validaron las pruebas E2E con Selenium y Cucumber, y se analizaron los procesos relacionados con la integración y entrega continua. Asimismo, se planificaron experimentos mediante hipótesis, criterios de éxito, preguntas y Experiment Cards para validar las suposiciones del negocio. Se realizaron entrevistas para verificar los requerimientos de la solución y se desarrolló integralmente la aplicación móvil del segundo segmento, incluyendo su arquitectura, componentes nativos, interfaces funcionales y sincronización con el backend. Finalmente, se revisaron y consolidaron la documentación y los entregables, garantizando coherencia técnica, responsabilidad profesional y cumplimiento de los estándares de calidad.
+            <br><br>
+            TB2: En esta etapa final, el equipo consolidó la experimentación basada en evidencia y la observabilidad en producción, demostrando responsabilidad ética y profesional al validar las hipótesis de negocio mediante entrevistas, Experiment Cards, Google Tag Manager, Google Analytics 4, Prometheus y Grafana con datos y capturas reales. Se verificó la integración completa entre frontend, backend, aplicación móvil y telemetría IoT, documentando con transparencia los aprendizajes obtenidos y asegurando la trazabilidad integral del código fuente, las pruebas y el informe técnico final.
             </td>
         </tr>
         <tr>
@@ -355,6 +358,7 @@ ambientales y sociales.
             <br>
             AV2: Evalué el impacto de la verificación estática, las pruebas E2E y el monitoreo en esta entrega: en lo económico, automatizar el estilo y los flujos críticos reduce el trabajo y errores tardíos; en lo social, probar reservas, vehículos y telemetría entrega una aplicación más clara y confiable; en lo ambiental, usar analítica ligera sin desplegar servidores extra evita consumo innecesario; y en lo global, adoptar Google Java Style, Cucumber y GA4 facilita el mantenimiento del sistema.
             </br>
+            TB2: Evalué el impacto de la observabilidad en vivo, la experimentación y la consolidación final de RentiCar: en lo económico, monitorear latencias, tasas de error HTTP y embudos de conversión en tiempo real permite priorizar mejoras sobre evidencia sin desperdiciar recursos; en lo social, incorporar guías claras por rol, catálogo realista, filtro de precios y rastreo IoT fortalece la confianza entre arrendadores y arrendatarios; en lo ambiental, emplear contenedores y telemetría ligera sin infraestructura sobredimensionada evita consumo energético innecesario; y en lo global, estandarizar la operación sobre Prometheus, Grafana, OpenAPI 3.1 y GA4 respalda la sostenibilidad y escalabilidad del sistema.
             <br></br>
             Bruce Via:
             <br>
@@ -396,6 +400,8 @@ ambientales y sociales.
             TB1: El equipo analizó y sustentó el impacto multidimensional de las soluciones implementadas: en lo económico, la automatización del testing y la integración continua reducen costos operativos y fallos tempranos en producción, mientras que la solución móvil amplía la competitividad y alcance comercial del modelo P2P; en lo social, se entrega un producto accesible, confiable y seguro que fomenta la confianza ciudadana en la movilidad colaborativa; en lo ambiental, se optimizan los recursos computacionales del pipeline y se fomenta la digitalización de contratos para reducir el uso de papel; y en lo global, se adoptaron estándares y arquitecturas escalables que permiten la interoperabilidad y alineación con las mejores prácticas internacionales de ingeniería de software.
             <br><br>
             AV2:  Se evaluó el impacto económico, social, ambiental y global de las decisiones técnicas y metodológicas aplicadas al proyecto RentiCar. La automatización de estándares de código, las pruebas E2E, el monitoreo con Google Analytics 4, la contenerización con Docker y el análisis mediante SonarQube permitieron reducir errores, costos de mantenimiento y consumo innecesario de recursos, además de fortalecer la calidad, seguridad y escalabilidad de la solución. También se documentó la arquitectura técnica y se compartieron resultados de auditoría con otros equipos, promoviendo la mejora continua y la adopción de buenas prácticas. La planificación de experimentos y la validación de hipótesis facilitaron la priorización de funcionalidades de alto valor, mientras que las entrevistas con usuarios y el desarrollo de la aplicación móvil contribuyeron a crear una experiencia más accesible, confiable e intuitiva. Finalmente, la consolidación de la documentación técnica y la coordinación del equipo favorecieron el mantenimiento y crecimiento futuro del proyecto.
+            <br><br>
+            TB2: El equipo evaluó de forma integral el impacto económico, social, ambiental y global de RentiCar en su fase final. En lo económico, la validación experimental de hipótesis junto con el monitoreo en tiempo real mediante Prometheus, Grafana y Google Analytics 4 optimizan la priorización funcional y reducen el riesgo de retrabajos costosos; en lo social, las mejoras en usabilidad, claridad de precios, reputación y rastreo IoT consolidan la confianza y seguridad para propietarios y arrendatarios; en lo ambiental, la digitalización completa del alquiler y la delimitación controlada de los experimentos evitan procesamiento y consumo energético innecesarios; y en lo global, la adopción de estándares abiertos de observabilidad, calidad de código y despliegue continuo posiciona la plataforma para su mantenimiento y escalamiento futuro.
             </td>
         </tr>
     </tbody>
@@ -3959,8 +3965,8 @@ En este apartado se documenta el video promocional y técnico elaborado por **Co
 | **Startup Responsable:** | Codexa-Team |
 | **Producto Presentado:** | RentiCar (Aplicación Web Angular + Backend Spring Boot + TiDB) |
 | **Integrantes Participantes:** | Bruce Vía Luna, César Linares, Sergio Landa, Estefano Solís, Sheila Angeles |
-| **Duración Aproximada:** | 9:27 minutos |
-| **Enlace Oficial del Video:** | [Ver Video About-the-Product en YouTube (https://youtu.be/t_m6u7wnkCs)](https://youtu.be/t_m6u7wnkCs) |
+| **Duración Aproximada:** | 4:45 minutos |
+| **Enlace Oficial del Video:** | [Ver Video About-the-Product en YouTube (https://youtu.be/EqsTplCvyPg)](https://youtu.be/EqsTplCvyPg) |
 
 **Objetivos del Video Demostrativo:**
 1. Presentar la propuesta de valor de **RentiCar** y la problemática de movilidad informal resuelta en el Perú.
@@ -5580,7 +5586,7 @@ A continuación, se presentan los artefactos de aprendizaje generados por **Code
 
 Para mostrar en funcionamiento el producto completo a potenciales arrendatarios y propietarios antes del lanzamiento, **Codexa-Team** publicó el video demostrativo oficial de **RentiCar**:
 
-*   **Enlace oficial del video:** [https://youtu.be/t_m6u7wnkCs](https://youtu.be/t_m6u7wnkCs)
+*   **Enlace oficial del video:** [https://youtu.be/EqsTplCvyPg](https://youtu.be/EqsTplCvyPg)
 
 <p align="center">
   <img src="assets/chapter05/video-about-the-product.png" alt="Presentación About-the-Product de RentiCar" width="70%"/><br>
