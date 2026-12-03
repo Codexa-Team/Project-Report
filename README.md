@@ -4701,7 +4701,7 @@ Para materializar las historias `EXP-US-001`, `EXP-US-002`, `EXP-US-003` y `EXP-
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
-La implementación de la historia **`EXP-US-001`** se publicó en GitHub Pages ([codexa-team.github.io/Landing-Page/#how-to-use](https://codexa-team.github.io/Landing-Page/#how-to-use)) mediante `Landing-Page/index.html`, `main.js` y `styles.css`. A continuación, se muestran las evidencias visuales en versión desktop y en versión móvil adaptativa:
+La implementación de la historia **`EXP-US-001`** se publicó en GitHub Pages. A continuación, se muestran las evidencias visuales en versión desktop y en versión móvil adaptativa:
 
 **1. Sección *"How to use"* — Guía para Arrendatarios (`For Renters`, Vista Desktop)**
 
@@ -4741,25 +4741,20 @@ La captura muestra el componente `app-vehicle-list` autenticado en producción c
 
 Al cambiar el selector `#priceSort` a **`Price: High to Low`**, el método `onPriceSortChange()` actualiza la copia reactiva del arreglo ordenando los vehículos disponibles en sentido descendente por `pricePerDay`: `Hyundai Tucson` (`2023`, `S/ 240 / day`), `Toyota Corolla` (`2022`, `S/ 180 / day`) y `Nissan Sentra` (`2021`, `S/ 160 / day`), manteniendo operativos el selector de idioma `ES`/`EN` y las tarjetas en grilla uniforme.
 
-**3. Catálogo de Vehículos con Filtro por Precio — Diseño Responsivo (Vista Mobile `375×812`)**
 
-<div align="center">
-  <img src="assets/chapter08/tobe-frontend-price-filter-mobile.png" alt="Catálogo de vehículos con filtro por precio en Vista Mobile 375x812" style="width: 50%; max-width: 300px; height: auto; display: block; margin: 0 auto;">
-</div>
-
-En el viewport móvil (`375×812`) de `renticar-frontend.onrender.com/vehicles`, el layout colapsa la barra lateral en un botón hamburguesa superior centrado junto a los controles de sesión (`ES`/`EN` y `Logout`), apila el encabezado `Available Vehicles`, el bloque `.catalog-filter-bar` con el desplegable `Prioritize by price: Price: Low to High` (`width: 262 px`) y presenta cada tarjeta vehicular a ancho completo (`300 px`) comenzando por `Nissan Sentra` (`2021`), verificando legibilidad y cero desbordamiento horizontal.
-
----
+# AQUI AGREGA LO DE IOT
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
-Durante este sprint de experimentación no se introdujeron cambios funcionales en el cliente nativo Android (`Codexa-Team/App-Mobile-Kotlin1`, cuyo último incremento registrado corresponde al sprint anterior en el commit `5128c84` del 07/11/2026 y cuyas capturas base permanecen documentadas en la sección `5.2.5`). Los incrementos experimentales del ciclo actual se ejecutaron sobre la plataforma web responsiva (Landing Page y Frontend Angular) verificada en vista móvil (`375×812`) en las secciones `8.3.3.2` y `8.3.3.3`, y sobre la infraestructura Backend/Observabilidad detallada en `8.3.3.5`.
+Durante este sprint de experimentación no se introdujeron cambios funcionales en el cliente nativo Android e IOS.
 
 ---
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
 Para habilitar la historia **`EXP-US-003`** y sostener la operación experimental del catálogo y reservas (`EXP-US-002` y `EXP-US-004`), se realizaron modificaciones verificadas en `Backend`:
+
+# PONLO EN TEXTO HUMANO PS
 
 - **`Backend/pom.xml` y `src/main/resources/application.properties`:** Incorporación de `spring-boot-starter-actuator` y `micrometer-registry-prometheus`, habilitando `management.endpoints.web.exposure.include=health,info,metrics,prometheus`, `management.endpoint.health.show-details=always` y `management.prometheus.metrics.export.enabled=true`.
 - **`WebSecurityConfiguration.java` (`FilterChain`):** Permiso explícito de `/actuator/**` junto con `/api/v1/authentication/**`, `/api/v1/vehicles/**`, `/api/v1/reviews/vehicle/**`, `/v3/api-docs/**` y `/swagger-ui/**` para permitir el scraping HTTPS de Prometheus y la consulta pública de documentación OpenAPI.
@@ -4777,89 +4772,36 @@ La captura del entorno productivo [renticar-backend.onrender.com/swagger-ui/inde
 
 Respuesta directa en producción de [renticar-backend.onrender.com/actuator/prometheus](https://renticar-backend.onrender.com/actuator/prometheus), evidenciando la exposición en formato texto OpenMetrics/Prometheus de contadores y gauges reales de `com.codexateam.platform.CodexaTeamBackendApplication`, incluyendo tiempos de arranque (`application_started_time_seconds`), ejecutores de hilos (`executor_*`) y métricas del pool de base de datos (`hikaricp_connections`, `hikaricp_connections_acquire_seconds` y `hikaricp_connections_active`).
 
-**3. Descubrimiento de Servicios, Targets y Reglas de Alerta en Prometheus (`Render`)**
-
-![Service Discovery activo en Prometheus](assets/chapter07/monitoring-prometheus-service-discovery.png)
-
-![Targets activos en Prometheus](assets/chapter07/monitoring-prometheus-targets.png)
-
-![Reglas de alerta evaluadas en Prometheus](assets/chapter07/monitoring-prometheus-alerts.png)
-
-Las capturas evidencian, primero, el panel `/service-discovery` de Prometheus confirmando los dos pools activos (`prometheus` y `renticar-backend` con `1 / 1 active targets`, `__metrics_path__="/actuator/prometheus"`, `__scheme__="https"` y `__scrape_interval__="15s"`); segundo, la consola `/targets` de [renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com/targets) con `renticar-backend` en estado `UP` (`68.801 ms`); y tercero, la vista `/alerts` evaluando `alert_rules.yml` (`renticar_backend_alerts`), donde `ElevatedHttpErrorRate` pasa a estado **`FIRING`** cuando la tasa de respuestas `4xx`/`5xx` supera el umbral definido mientras `RentiCarBackendDown`, `HighHttpServerErrorRate` y `HighJvmHeapUsage` permanecen saludables.
-
-**4. Dashboard Operativo en Grafana (`11` Paneles de Monitoreo Continuo)**
-
-![Dashboard de monitoreo continuo RentiCar en Grafana](assets/chapter07/monitoring-grafana-dashboard.png)
-
-La captura de [renticar-grafana.onrender.com](https://renticar-grafana.onrender.com) muestra el tablero aprovisionado `RentiCar Backend - Continuous Monitoring Dashboard` con sus 11 paneles activos alimentados por Prometheus: estado general (`UP (ONLINE)`), conteo acumulado (`851` solicitudes HTTP totales y `185` errores `4xx`/`5xx`), hilos activos (`25`), *uptime* (`42.1 mins`), series temporales de códigos `200`/`400`/`401`/`404`, tasa de peticiones y errores (`req/s`), latencia promedio HTTP (`ms`), uso de Heap JVM frente al máximo, CPU de proceso/sistema y conexiones activas/inactivas de HikariCP.
 
 ---
 
 #### 8.3.3.6. Team Collaboration Insights
 
-A continuación, se documenta la actividad de colaboración e integración continua registrada en **GitHub Insights (`Pulse`, periodo `1 month`: `November 2, 2026 – December 2, 2026`)** a través de los repositorios oficiales de la organización `Codexa-Team`:
+# Cambia las imagenes por las otras donde salen los commits con graficos chicos y la cantidad de lineas
 
-**Landing Page (`Codexa-Team/Landing-Page`):**
+A continuación, se documenta la actividad de colaboración e integración continua registrada  a través de los repositorios oficiales de la organización:
+
+**Landing Page**
 
 ![GitHub Insights Pulse de Landing-Page](assets/chapter08/tobe-insights-landing-page.png)
 
 En el repositorio `Codexa-Team/Landing-Page`, el reporte mensual de GitHub Pulse registra `1` autor activo con `1` commit enviado directamente a `main` (`9e72e00`, correspondiente a la incorporación de la sección `#how-to-use`), modificando `3` archivos (`index.html`, `main.js` y `styles.css`) con `182` inserciones y `1` eliminación.
 
-**Frontend (`Codexa-Team/Front-End`):**
+**Frontend**
 
 ![GitHub Insights Pulse de Front-End](assets/chapter08/tobe-insights-frontend.png)
 
 En `Codexa-Team/Front-End`, GitHub Pulse contabiliza `11` commits integrados en `main` (`11` commits en todas las ramas) con `41` archivos modificados (`1,314` inserciones y `36` eliminaciones), consolidando la configuración de entornos Render/local, la integración de GTM `GTM-5P5DVR9F`, el filtro de priorización por precio en `VehicleListComponent` y la suite Selenium BDD en inglés (`testing-web`).
 
-**Backend (`Codexa-Team/Backend`):**
+**Backend**
 
 ![GitHub Insights Pulse de Backend](assets/chapter08/tobe-insights-backend.png)
 
 En `Codexa-Team/Backend`, GitHub Pulse muestra `9` commits en `main` (`9` commits en todas las ramas) que abarcaron `192` archivos modificados (`2,469` inserciones y `577` eliminaciones), reflejando la refactorización completa para alcanzar `0` violaciones Checkstyle, `0` code smells en SonarQube `9.9.8` y la implementación del stack de métricas Actuator, Prometheus y Grafana.
 
-**Project Report (`Codexa-Team/Project-Report`):**
-
-![GitHub Insights Pulse de Project-Report](assets/chapter08/tobe-insights-report.png)
-
-En `Codexa-Team/Project-Report`, el panel mensual de Pulse evidencia la participación colaborativa de `5` autores activos con `49` commits en `main` (`68` commits considerando todas las ramas) sobre `31` archivos modificados (`1,097` inserciones y `6` eliminaciones), consolidando la documentación técnica, las evidencias de verificación y los resultados experimentales del equipo.
-
 ---
 
-### 8.3.4. To-Be Validation Interviews
-
-#### 8.3.4.1. Diseño de Entrevistas
-
-Con el propósito de recoger retroalimentación cualitativa sobre las mejoras experimentales implementadas en este sprint (`EXP-US-001` *"How to use"* en Landing Page y `EXP-US-002` priorización por precios en `/vehicles`), se estructuraron dos guías de entrevista dirigidas a los dos segmentos objetivo de RentiCar:
-
-**Preguntas para el Segmento: Arrendatario (Renter)**
-
-1. Al ingresar por primera vez a la Landing Page de RentiCar, ¿la sección *"How to use"* (`For Renters`) te permitió entender en menos de un minuto cómo alquilar un vehículo?
-2. ¿Qué tan útil consideras que los pasos estén separados explícitamente entre Arrendatarios (`For Renters`) y Arrendadores (`For Owners`)?
-3. Al ingresar al catálogo `/vehicles`, ¿notaste de inmediato el selector de priorización por precio (`Prioritize by price`)?
-4. Cuando ordenas los vehículos de menor a mayor tarifa diaria (`Price: Low to High`), ¿qué tan fácil te resulta comparar opciones dentro de tu presupuesto?
-5. Si utilizaste la plataforma desde un teléfono móvil, ¿tuviste algún problema visual al alternar pestañas en *"How to use"* o al usar el filtro de precios en `/vehicles`?
-6. ¿La información mostrada en cada tarjeta del catálogo (modelo, año, propietario y precio por día en soles `S/`) es suficiente para animarte a ver el detalle del vehículo?
-7. En una escala del 1 al 5, ¿cuánto mejora tu confianza y claridad de navegación respecto a un catálogo sin guía de uso ni ordenamiento por precio?
-8. ¿Qué otro filtro adicional al precio por día te gustaría encontrar primero al buscar un auto (por ejemplo, distrito, tipo de transmisión o disponibilidad por fechas)?
-9. ¿Cómo compararías esta experiencia de exploración con la búsqueda informal de alquiler de autos en redes sociales o portales clasificados?
-10. Con estos cambios en la Landing Page y el catálogo web, ¿qué tan probable es que completes una solicitud de reserva en RentiCar?
-
-**Preguntas para el Segmento: Arrendador / Propietario (Owner)**
-
-1. Al revisar la pestaña **`For Owners`** en *"How to use"*, ¿te queda claro el flujo completo desde el registro hasta la publicación y seguimiento del vehículo?
-2. ¿Qué tan atractivo consideras que el catálogo permita ordenar vehículos por precio frente a listados cronológicos tradicionales?
-3. Si publicas tu vehículo con una tarifa competitiva, ¿sientes que el filtro `Price: Low to High` mejora tus posibilidades de ser descubierto por arrendatarios?
-4. Desde tu experiencia como propietario, ¿qué tan relevante es que la guía *"How to use"* destaque el monitoreo GPS y estado del vehículo en el paso 4?
-5. Al usar el menú adaptativo en celular, ¿pudiste alternar sin dificultad entre la guía de propietario y la vista web del catálogo?
-6. ¿Qué elemento adicional en la sección *"How to use"* te ayudaría a sentir mayor respaldo antes de publicar tu automóvil en RentiCar?
-7. En una escala del 1 al 5, ¿qué tanta claridad aporta la nueva guía diferenciada por rol para decidir registrarte como arrendador?
-8. ¿Consideras que el tiempo invertido para entender cómo fijar tarifa y gestionar solicitudes en la plataforma es adecuado?
-9. ¿Qué indicador o métrica sobre la demanda o precios promedio de otros autos en la zona te gustaría ver al momento de definir tu tarifa por día?
-10. ¿Qué probabilidad hay de que recomiendes publicar vehículos en RentiCar a otros propietarios basándote en esta experiencia web?
-
-#### 8.3.4.2. Registro de Entrevistas
-
-Las entrevistas cualitativas *To-Be* definidas en el protocolo `8.3.4.1` quedan programadas para su aplicación directa con usuarios reales de ambos segmentos (arrendatarios y propietarios) tras el despliegue completo en producción verificado en las secciones `8.3.3.2`–`8.3.3.5`, evitando el registro de entrevistas sintéticas. Como línea base *As-Is*, el proyecto cuenta con las siete entrevistas reales documentadas en el Capítulo II (`assets/chapter02/interview-*.png`).
+# Tienes que hacer la 8.4.1. Analysis and Interpretation of Results y 8.6.1. About-the-Product Intro Video para terminar con lo tuyo, luego lo merges a la rama develop-to_be_questions para que los otros terminen lo suyo y ya
 
 # Conclusiones
 
