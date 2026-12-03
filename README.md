@@ -303,8 +303,9 @@ software.</td>
             <br>
             AV2: Analice e identifique los procesos, herramientas y necesidades para los desarrollos continuo y la entrega continua del proyecto junto con sus funciones.
             </br>
+            TB2: Diseñe las entrevistas, reorganizacion de correcciones necesarias para el proyecto junto a la definicion el Sprint a desarrollar en la fase final del proyecto verificando la integracion de los sistemas y componentes de los integrantes para una correcta ejecucion
              <br></br>
-            Sheyla Rojas:
+            Sheila Rojas:
             <br>
             AV1: Durante el desarrollo del proyecto, participé en la realización de la entrevista y en el análisis de la información obtenida, considerando las necesidades y características de los usuarios. Por otro lado, apoyé  en el diseño de la versión móvil de la aplicación, procurando que la información presentada fuera clara, accesible y adecuada para los usuarios.
             </br>
@@ -312,6 +313,7 @@ software.</td>
             <br>
             AV2: Asegure la responsabilidad profesional y el compromiso con los estándares de calidad mediante la dockerización del entorno y la implementación de SonarQube para el análisis estático, la seguridad y la mantenibilidad del código fuente. Asimismo, se aportaron criterios técnicos y puntos clave en las fases de preview, demostrando las buenas prácticas de desarrollo y la responsabilidad necesaria para garantizar la correcta ejecución del proyecto.
             </br>
+            TB2: En RentiCar, identifiqué fricciones de confianza y usabilidad en dueños y arrendatarios, diseñé las Experiment Cards (hipótesis, métricas y criterios de éxito antes de probar para evitar sesgos) y ejecuté entrevistas en dos rondas (inicial y tras las mejoras del frontend) para validar los cambios y registrar aprendizajes y próximos pasos
             <br></br>
             Cesar Linares:
             <br>
@@ -320,6 +322,7 @@ software.</td>
             <br>
             AV2: Planifiqué y diseñé los experimentos (secciones 8.1 y 8.2.1), definiendo las hipótesis, los criterios de éxito y las condiciones de control para validar las suposiciones del negocio de manera ética y objetiva. Asimismo, estructuré el backlog de preguntas y las Experiment Cards, asegurando que cada experimento tuviera un propósito claro y un diseño metodológico riguroso para la toma de decisiones informadas.
             </br>
+            TB2: Consolidé la planificación y el diseño completo del marco de Experiment-Driven Development (secciones 8.1 y 8.2), estructurando desde el resumen As-Is, la matriz de materia prima (supuestos, brechas de conocimiento, ideas y afirmaciones) y el backlog de preguntas, hasta la formalización de las Experiment Cards, hipótesis, métricas de negocio del dominio, medidas, condiciones de control, cálculos de escala y selección de métodos. Con ello aseguré la validez estadística, la transparencia y la objetividad ética en cada experimento para respaldar decisiones técnicas fundamentadas en evidencia real
             <br></br>
             Sergio Landa:
             <br>
@@ -359,6 +362,7 @@ ambientales y sociales.
             TB1: Evalue las capacidades del backend para definir las diferentes pruebas basadas en sus funcionalidades, utilidad y aporte al proyecto dentro de su desarrollo como desarrollador DevOps<br>
             AV2: Identifique y documente la arquitectura tecnica de los diferentes procesos ademas de comunicar con otros grupos sobre la auditoria dada a nuestros proyectos de forma mutua
             </br>
+            TB2: Evalue y asigne adecuadamente las tareas de los miembros para la fase final del proyecto que incluye cambios en tanto en frontend como backend, asignacion y organizacion de la parte experimental (Experiment Cards) del proyecto para el mantenimiento y entrega correcta del reporte
             <br></br>
             Sheyla Rojas:
             <br>
@@ -367,6 +371,7 @@ ambientales y sociales.
             <br>
             AV2: Participe en el análisis y soporte de la interfaz de Renticar para que el usuario pueda tener una experiencia de alta calidad y le genere un impacto economicamente y socialmente positiva. La incorporación de prácticas de containerización con Docker y la validación continua de la calidad técnica mediante SonarQube, complementadas con revisiones y aportes en preview, evidenciaron la escalabilidad y la robustez de la solución frente a requerimientos de alto estándar.
             </br>
+            TB2: Diseñé y validé las pruebas considerando las necesidades de cada segmento junto con factores de seguridad, privacidad y confianza (reputación y reseñas, indicadores de combustible y temperatura, y transparencia) comprobando en las entrevistas posteriores que las mejoras del frontend resultaron claras y confiables para el usuario.
             <br></br>
             Cesar Linares:
             <br>
@@ -375,6 +380,7 @@ ambientales y sociales.
             <br>
             AV2: Evalué el impacto de las decisiones de experimentación en el contexto del negocio: en lo económico, la validación de hipótesis permite priorizar inversiones en funcionalidades de alto impacto (como el IoT y la verificación de perfiles), reduciendo el riesgo de desarrollar características de bajo valor; en lo social, los experimentos orientados a la confianza y la usabilidad buscan mejorar la experiencia de los usuarios y fomentar la adopción de la plataforma; en lo ambiental, la selección de herramientas de analítica ligera y la optimización de los experimentos evitan el consumo innecesario de recursos; y en lo global, la adopción de metodologías de experimentación (A/B testing) alinea el proyecto con estándares internacionales de desarrollo de productos digitales.
             </br>
+            TB2: Evalué el impacto integral del diseño experimental completo (secciones 8.1 y 8.2) en la toma de decisiones del proyecto: en lo económico, los cálculos de escala y la definición de métricas de negocio del dominio permiten acotar el tamaño de muestra y evitar inversiones en funcionalidades no validadas; en lo social, el diseño de condiciones y medidas centradas en la confianza, reputación y seguridad del usuario promueve interacciones transparentes y equitativas entre arrendadores y arrendatarios; en lo ambiental, delimitar rigorosamente la escala y duración de los experimentos reduce el procesamiento innecesario de datos y el consumo energético en la nube; y en lo global, la selección de métodos estandarizados de experimentación alinea el ciclo de vida de RentiCar con prácticas internacionales de ingeniería de software basada en evidencia
             <br></br>
             Sergio Landa:
             <br>
@@ -5266,61 +5272,23 @@ Esta sección traduce el diseño del experimento en los artefactos de desarrollo
 
 Las siguientes historias de usuario describen los incrementos funcionales y de observabilidad implementados en este sprint para habilitar las variantes experimentales vinculadas a las hipótesis de conversión y confianza (`H1`) y de confiabilidad operativa y retención de arrendadores (`H2`).
 
-*   **ID: `EXP-US-001` (Relacionada a `H1` — Claridad de Onboarding y Confianza Inicial)**
-    *   **Como** visitante de RentiCar (arrendatario potencial o propietario de vehículo),
-    *   **Quiero** consultar una sección interactiva *"How to use"* en la Landing Page con pestañas diferenciadas para **Arrendatarios (`For Renters`)** y **Arrendadores (`For Owners`)**,
-    *   **Para** comprender en cuatro pasos concretos cómo funciona el alquiler, la priorización por tarifa y el seguimiento del vehículo antes de registrarme en la plataforma.
-    *   **Criterios de Aceptación:**
-        *   **Dado** que el usuario accede a la Landing Page en desktop o dispositivo móvil (`#how-to-use`).
-        *   **Cuando** selecciona la pestaña `For Renters` o `For Owners` en el selector de rol (`[data-role-tab]`).
-        *   **Entonces** el sistema debe mostrar únicamente los cuatro pasos correspondientes al rol elegido actualizando `aria-selected` y la visibilidad del panel (`#guide-renter` / `#guide-owner`) sin desbordamiento horizontal en móvil.
-
-*   **ID: `EXP-US-002` (Relacionada a `H1` — Transparencia y Comparación de Tarifas en Catálogo Web)**
-    *   **Como** arrendatario autenticado en la aplicación web de RentiCar,
-    *   **Quiero** ordenar el catálogo de vehículos disponibles mediante un selector de prioridad por precio (`Default order`, `Price: Low to High`, `Price: High to Low`),
-    *   **Para** identificar rápidamente los vehículos acordes a mi presupuesto diario (`S/ / day`) tanto desde escritorio como desde navegador móvil.
-    *   **Criterios de Aceptación:**
-        *   **Dado** que existen vehículos publicados en la vista `/vehicles` (`VehicleListComponent`).
-        *   **Cuando** el usuario selecciona `Price: Low to High` (`asc`) o `Price: High to Low` (`desc`) en el selector `#priceSort`.
-        *   **Entonces** la grilla debe reordenar de inmediato las tarjetas según `pricePerDay` (en orden ascendente o descendente) preservando el soporte bilingüe (`EN`/`ES`) y la visualización correcta en pantallas móviles (`375×812`).
-
-*   **ID: `EXP-US-003` (Relacionada a `H1` / `H2` — Observabilidad Continua y Alerta Temprana en Backend)**
-    *   **Como** equipo de ingeniería de `Codexa-Team`,
-    *   **Quiero** exponer métricas operativas de Spring Boot Actuator y Micrometer (`/actuator/prometheus`, `/actuator/health`, `/actuator/metrics`) hacia Prometheus y Grafana desplegados en Render,
-    *   **Para** monitorear en tiempo real disponibilidad (`up`), tasa de solicitudes y errores HTTP (`2xx` vs `4xx`/`5xx`), latencia media, memoria Heap JVM y pool HikariCP durante las sesiones experimentales.
-    *   **Criterios de Aceptación:**
-        *   **Dado** que el servicio `renticar-backend` está desplegado en Render con `WebSecurityConfiguration` permitiendo acceso a `/actuator/**`.
-        *   **Cuando** `renticar-prometheus` ejecuta scraping HTTPS cada `15s` sobre `/actuator/prometheus`.
-        *   **Entonces** el target debe mantenerse en estado `UP`, el dashboard `RentiCar Backend - Continuous Monitoring Dashboard` de Grafana debe renderizar sus 11 paneles sin errores de consulta y la regla `ElevatedHttpErrorRate` debe evaluarse en `/alerts`.
-
-*   **ID: `EXP-US-004` (Infraestructura de Calidad Estática y Verificación BDD Continua)**
-    *   **Como** equipo de ingeniería de `Codexa-Team`,
-    *   **Quiero** validar cada incremento experimental del Backend y Frontend mediante Checkstyle (`0` violaciones), SonarQube LTS `9.9.8` (`Quality Gate Passed` con `0` bugs y `0` code smells) y pruebas E2E Selenium + Cucumber en inglés,
-    *   **Para** garantizar que los cambios introducidos para la experimentación no degraden la seguridad, mantenibilidad ni estabilidad funcional de la plataforma.
-    *   **Criterios de Aceptación:**
-        *   **Dado** que se integran los cambios de catálogo y observabilidad en `Backend` y `Front-End`.
-        *   **Cuando** se ejecutan `./mvnw.cmd checkstyle:check test`, el análisis en SonarQube `9.9.8` y la suite Selenium BDD (`testing-web`).
-        *   **Entonces** los tres controles deben completar con resultado satisfactorio y cero regresiones bloqueantes.
-
-| ID | Título | Descripción | Criterios de Aceptación | Relacionado con (Experimento) |
-| :--- | :--- | :--- | :--- | :--- |
-| **`EXP-US-001`** | Guía interactiva *"How to use"* por rol en Landing Page | Como visitante de RentiCar, quiero consultar una guía interactiva de cuatro pasos diferenciada para Arrendatarios (`For Renters`) y Arrendadores (`For Owners`) para comprender el flujo de la plataforma antes de registrarme. | **Escenario 1: Cambio de guía por rol**<br>• Given el usuario se encuentra en `#how-to-use` (desktop o mobile).<br>• When hace clic en `For Renters` o `For Owners`.<br>• Then se actualizan `aria-selected` y el panel de 4 pasos correspondiente (`#guide-renter` / `#guide-owner`) con apilado responsive sin desbordamiento. | H1 (Claridad de Onboarding y Confianza) |
-| **`EXP-US-002`** | Selector de priorización por precio en el Catálogo Web | Como arrendatario, quiero ordenar el catálogo de vehículos (`/vehicles`) por tarifa diaria (`Default order`, `Price: Low to High`, `Price: High to Low`) para comparar opciones rápidamente según presupuesto. | **Escenario 1: Ordenamiento ascendente y descendente**<br>• Given el usuario visualiza vehículos en `/vehicles`.<br>• When selecciona `asc` o `desc` en `#priceSort`.<br>• Then las tarjetas se reordenan por `pricePerDay` con traducción `EN`/`ES` y layout adaptativo en `375×812`. | H1 (Usabilidad del Catálogo y Comparación de Precios) |
-| **`EXP-US-003`** | Pipeline de observabilidad Backend con Actuator, Prometheus y Grafana | Como equipo de Codexa-Team, queremos exponer `/actuator/prometheus` y conectarlo a Prometheus + Grafana en Render para monitorear disponibilidad, latencia, heap JVM y errores HTTP `4xx`/`5xx`. | **Escenario 1: Scraping activo y alerta de errores**<br>• Given el backend expone `/actuator/prometheus`.<br>• When Prometheus realiza scraping en Render y evalúa `alert_rules.yml`.<br>• Then el target figura `UP`, Grafana muestra 11 paneles con datos reales y `ElevatedHttpErrorRate` pasa a `FIRING` ante ráfagas `4xx`/`5xx`. | Infraestructura (Soporte H1 y H2) |
-| **`EXP-US-004`** | Verificación continua con Checkstyle, SonarQube `9.9.8` y Selenium BDD | Como equipo de Codexa-Team, queremos validar el código experimental bajo Checkstyle (`0` violaciones), SonarQube LTS `9.9.8` (`0` smells) y pruebas E2E en inglés para asegurar calidad continua. | **Escenario 1: Gate de calidad integral**<br>• Given la rama con los incrementos del sprint.<br>• When se ejecutan `checkstyle:check`, `sonar:sonar` y `testing-web`.<br>• Then todos los controles reportan `BUILD SUCCESS` y `Quality Gate OK`. | Infraestructura (Calidad y Estabilidad del Experimento) |
-
----
+|ID|Titulo|Descripcion|Criterios de aceptacion|Relacionado con (Experimento)|
+|--|------|----------|--------------|---------|
+|HU-EXP-01|Validación de confianza del propietario del vehiculo|Como propietario del vehiculo, quiero visualizar un promedio calificativo, para saber mi calificacion general como arrendador|Escenario 1: Visualización de información de confianza <br> <br> Given el arrendador accede a su perfil <br> When el arrendador tenga reseñas previas de sus vehiculos alquilados <br> Then el sistema mostrara un promedio de sus calificaciones |H1 (Confianza en Reservas)|
+|HU-EXP-02|Validación de usabilidad del catálogo|Como arrendatario, quiero filtrar los vehículos por marca, precio y fechas disponibles, para encontrar y reservar rápidamente un vehículo adecuado|Escenario 1: Aplicación de filtros <br><br> Given que el arrendatario se encuentra en el catálogo <br> When selecciona rango de precio <br>And aplica los filtros <br> Then el sistema debe mostrar únicamente los vehículos disponibles que cumplan las condiciones <br> <br> Escenario 2: Búsqueda sin resultados <br> <br> Given que no existen vehículos disponibles <br> When el arrendatario ejecuta la búsqueda <br> Then el sistema debe mostrar un mensaje informativo|H2 (Eficiencia del Catálogo)|
+|HU-EXP-03|Validación del valor del monitoreo IoT|Como propietario de un vehículo, quiero visualizar una demostración del monitoreo IoT con GPS y nivel de combustible, para sentir mayor seguridad|Escenario 1: Visualización de la demostración IoT <br> <br> Given el automovil esta en uso <br> When el sistema detecte algun cambio en sus parametros internos (Gasolina) <br> Then el sistema registrara el cambio y lo mostrara|H3 (Captación del Propietario)|
+|HU-EXP-04|Widget sobre uso y beneficios| Como usuario de Renticar, quiero una seccion que me explique el uso de la aplciacion para encontrar formas de usar la aplicacion|Escenario 1: Seccion de "Como usar" en Landing Page <br> <br> Given el usuario accede a la Landing Page <br> When el usuario acceda a la seccion "Como usar" <br> Then se mostrara como se usa la aplicacion a detalle|H4 (Retención del Propietario)|
 
 ### 8.3.2. To-Be Product Backlog
 
-A continuación, se presenta el *Product Backlog* priorizado con las historias de usuario *To-Be* necesarias para desplegar y validar los incrementos de este sprint:
+Este es el backlog de las historias de usuario (priorizado) requerido para implementar los experimentos diseñados
 
-| Orden | User Story ID | Título | Story Points (`1 / 2 / 3 / 5 / 8`) |
-| :--- | :--- | :--- | :--- |
-| 1 | `EXP-US-001` | Guía interactiva *"How to use"* por rol en Landing Page | 3 |
-| 2 | `EXP-US-002` | Selector de priorización por precio en el Catálogo Web | 5 |
-| 3 | `EXP-US-003` | Pipeline de observabilidad Backend con Actuator, Prometheus y Grafana | 8 |
-| 4 | `EXP-US-004` | Verificación continua con Checkstyle, SonarQube `9.9.8` y Selenium BDD | 5 |
+|Orden|User Story ID|Titulo|Story Points 1/2/3/5/8|
+|-----|-------------|------|----------------------|
+|1|HU-EXP-01|Validación de confianza del propietario del vehiculo|5|
+|2|HU-EXP-02|Validación de usabilidad del catálogo|8|
+|3|HU-EXP-03|Validación del valor del monitoreo IoT|8|
+|4|HU-EXP-04|Widget sobre uso y beneficios|3|
 
 ---
 
@@ -5328,26 +5296,31 @@ A continuación, se presenta el *Product Backlog* priorizado con las historias d
 
 #### 8.3.3.1. To-Be Sprint Backlogs
 
-Para materializar las historias `EXP-US-001`, `EXP-US-002`, `EXP-US-003` y `EXP-US-004` dentro del ciclo ágil del equipo, se desglosaron las siguientes tareas técnicas implementadas y verificadas durante el sprint:
+Para materializar las historias `HU-EXP-US-001`, `HU-EXP-US-002`, `HU-EXP-US-003` y `HU-EXP-US-004` dentro del ciclo ágil del equipo, se desglosaron las siguientes tareas técnicas implementadas y verificadas durante el sprint:
 
-| User Story Id | Task Id | Title | Description | Estimation (Story Points) | Assigned To | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`EXP-US-001`** | `TK-L01` | Maquetar sección `#how-to-use` y navegación | Incorporar la sección `#how-to-use` en `Landing-Page/index.html` con encabezados y enlaces desde la barra de navegación y el pie de página. | 1 | Sheila Angeles | Done |
-| | `TK-L02` | Implementar pestañas interactivas y CSS responsive | Añadir el conmutador por rol `[data-role-tab]` en `Landing-Page/main.js` y la grilla responsive desktop/mobile en `Landing-Page/styles.css`. | 2 | Sergio Landa | Done |
-| **`EXP-US-002`** | `TK-F01` | Agregar selector `#priceSort` en catálogo web | Incorporar la barra `.catalog-filter-bar` con el control `#priceSort` (`default`, `asc`, `desc`) en `vehicle-list.component.html` y lógica reactiva `applyPriceSort()` en `vehicle-list.component.ts`. | 2 | Sergio Landa | Done |
-| | `TK-F02` | Adaptar estilos responsive y traducciones i18n | Diseñar las reglas flex/responsive en `vehicle-list.component.css` y añadir claves `VEHICLE_LIST.RESULTS_COUNT`, `SORT_LABEL`, `SORT_DEFAULT`, `SORT_PRICE_ASC` y `SORT_PRICE_DESC` en `public/i18n/en.json` y `es.json`. | 2 | Sheila Angeles | Done |
-| | `TK-F03` | Desplegar Frontend y validar vistas desktop y móvil | Publicar la actualización en Render (`renticar-frontend.onrender.com`) y comprobar ordenamiento y ausencia de desbordamiento en viewport `375×812`. | 1 | Estefano Solis | Done |
-| **`EXP-US-003`** | `TK-B01` | Habilitar Spring Boot Actuator y Micrometer | Añadir `spring-boot-starter-actuator` y `micrometer-registry-prometheus` en `Backend/pom.xml`, exponer `/actuator/**` en `WebSecurityConfiguration.java` y configurar `application.properties`. | 2 | Bruce Via | Done |
-| | `TK-B02` | Configurar Prometheus y reglas de alerta | Crear `monitoring/prometheus/Dockerfile`, `prometheus.render.yml`, `prometheus.local.yml` y `alert_rules.yml` (incluyendo `RentiCarBackendDown`, `ElevatedHttpErrorRate`, `HighHttpServerErrorRate` y `HighJvmHeapUsage`). | 3 | Estefano Solis | Done |
-| | `TK-B03` | Aprovisionar tablero Grafana con 11 paneles | Configurar `monitoring/grafana/Dockerfile`, datasource Prometheus y `renticar-dashboard.json` en `renticar-grafana.onrender.com` con paneles de disponibilidad, errores `4xx`/`5xx`, latencia, JVM Heap, CPU e HikariCP. | 3 | Estefano Solis | Done |
-| **`EXP-US-004`** | `TK-Q01` | Estandarizar Checkstyle y SonarQube `9.9.8` | Resolver la totalidad de reglas de `config/checkstyle/google_checks.xml` (`0` violaciones) y alcanzar `Quality Gate OK` en SonarQube LTS `9.9.8` (`0` bugs, `0` code smells). | 3 | Bruce Via | Done |
-| | `TK-Q02` | Estandarizar suite E2E Selenium BDD local-by-default | Configurar `testing-web` en inglés con ejecución por defecto sobre Docker local (`localhost:8085` y `localhost:8082`) y validar 5/5 escenarios Cucumber aprobados. | 2 | Cesar Linares | Done |
+| User Story ID | Task ID | Title | Description | Estimation (Story Points) | Assigned To | Status |
+| :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| **HU-EXP-01** | T-EXP-01-01 | Diseño de UI para reputación del arrendador | Diseñar el componente visual en la pantalla de perfil para mostrar la calificación promedio y total de reseñas. | 1 | Sheila Angeles | To-Do |
+| **HU-EXP-01** | T-EXP-01-02 | API de cálculo de promedio de calificaciones | Implementar el endpoint backend que compute y devuelva el promedio ponderado de las reseñas de un propietario. | 2 | Bruce Via | To-Do |
+| **HU-EXP-01** | T-EXP-01-03 | Integración frontend del perfil con reseñas | Conectar el perfil del usuario con la API de reputación y manejar estados de carga sin reseñas previas. | 1 | Estefano Solis | To-Do |
+| **HU-EXP-01** | T-EXP-01-04 | Pruebas de aceptación de reputación (H1) | Validar los escenarios de prueba BDD para la visualización correcta del promedio calificativo. | 1 | Cesar Linares | To-Do |
+| **HU-EXP-02** | T-EXP-02-01 | Componentes de filtros de búsqueda en catálogo | Construir los controles UI para selección de rango de precios, marcas y selector de rango de fechas. | 2 | Sheila Angeles | To-Do |
+| **HU-EXP-02** | T-EXP-02-02 | Endpoint de filtrado dinámico de catálogo | Desarrollar la consulta backend optimizada para filtrar vehículos por disponibilidad, precio y marca. | 3 | Sergio Landa | To-Do |
+| **HU-EXP-02** | T-EXP-02-03 | Manejo de estado de catálogo vacío | Implementar en el frontend el componente responsivo con mensaje informativo cuando la búsqueda no arroja resultados. | 1 | Estefano Solis | To-Do |
+| **HU-EXP-02** | T-EXP-02-04 | Pruebas de usabilidad del catálogo (H2) | Ejecutar pruebas de integración y usabilidad del catálogo bajo diferentes combinaciones de filtros. | 2 | Cesar Linares | To-Do |
+| **HU-EXP-03** | T-EXP-03-01 | Dashboard de simulación/monitoreo IoT | Diseñar e implementar el widget visual de nivel de combustible y coordenadas GPS en tiempo real. | 2 | Sheila Angeles | To-Do |
+| **HU-EXP-03** | T-EXP-03-02 | Ingesta de telemetría IoT y eventos GPS | Desarrollar la lógica backend para la recepción, actualización y registro de parámetros de combustible y ubicación. | 3 | Bruce Via | To-Do |
+| **HU-EXP-03** | T-EXP-03-03 | Subscripción WebSockets para telemetría | Integrar el canal de comunicación en tiempo real para refrescar el cuadro de mandos IoT al detectar cambios. | 2 | Sergio Landa | To-Do |
+| **HU-EXP-03** | T-EXP-03-04 | Pruebas de integración IoT (H3) | Verificar la transmisión continua de datos simulados y el comportamiento ante actualizaciones de parámetros. | 1 | Cesar Linares | To-Do |
+| **HU-EXP-04** | T-EXP-04-01 | Maquetación de la sección "Cómo usar" | Diseñar e implementar la estructura HTML/CSS dentro de la Landing Page exponiendo el uso de la aplicación. | 1 | Estefano Solis | To-Do |
+| **HU-EXP-04** | T-EXP-04-02 | Contenido interactivo y beneficios | Incorporar gráficos interactivos explicativos sobre el flujo de alquiler y beneficios claves para el propietario. | 1 | Sheila Angeles | To-Do |
+| **HU-EXP-04** | T-EXP-04-03 | Validaciones de navegación de la Landing Page | Asegurar el correcto desplazamiento (smooth scroll) y compatibilidad responsiva de la sección. | 1 | Sergio Landa | To-Do |
 
 ---
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
-La implementación de la historia **`EXP-US-001`** se publicó en GitHub Pages. A continuación, se muestran las evidencias visuales en versión desktop y en versión móvil adaptativa:
+La implementación de la historia **`HU-EXP-US-004`** se publicó en GitHub Pages. A continuación, se muestran las evidencias visuales en versión desktop y en versión móvil adaptativa:
 
 **1. Sección *"How to use"* — Guía para Arrendatarios (`For Renters`, Vista Desktop)**
 
@@ -5373,7 +5346,7 @@ En la vista móvil (`375×812`) capturada directamente sobre producción, el dis
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
-Para validar la historia **`EXP-US-002`**, se extendió `VehicleListComponent` en `Front-End/src/app/features/listings/pages/vehicle-list/` junto con los diccionarios `public/i18n/en.json` y `public/i18n/es.json`, desplegándose en [renticar-frontend.onrender.com/vehicles](https://renticar-frontend.onrender.com/vehicles). A continuación, se presentan las capturas reales obtenidas en producción tanto en escritorio como en móvil:
+Para validar la historia **`HU-EXP-US-002`**, se extendió `VehicleListComponent` en `Front-End/src/app/features/listings/pages/vehicle-list/` junto con los diccionarios `public/i18n/en.json` y `public/i18n/es.json`, desplegándose en [renticar-frontend.onrender.com/vehicles](https://renticar-frontend.onrender.com/vehicles). A continuación, se presentan las capturas reales obtenidas en producción tanto en escritorio como en móvil:
 
 **1. Catálogo de Vehículos con Priorización Ascendente (`Price: Low to High` — Vista Desktop)**
 
@@ -5391,7 +5364,7 @@ Al cambiar el selector `#priceSort` a **`Price: High to Low`**, el método `onPr
 
 ![Monitor de Rastreo IoT en Tiempo Real sobre mapa de Lima](assets/chapter08/tobe-frontend-iot-tracking.jpg)
 
-Vista de telemetría IoT desplegada para el arrendador (`Prueba Arrendador`) sobre el mapa interactivo de Lima. El panel lateral **Monitor de Rastreo en Tiempo Real** muestra en vivo el estado del vehículo (`DETENIDO`), la velocidad actual (`0 km/h`), el nivel de gasolina (`100%`), el conductor asignado (`No disponible`) y el indicador de actualización en tiempo real para supervisar la unidad durante el alquiler.
+Para validar la historia **`HU-EXP-US-003`** la vista de telemetría IoT desplegada para el arrendador (`Prueba Arrendador`) sobre el mapa interactivo de Lima. El panel lateral **Monitor de Rastreo en Tiempo Real** muestra en vivo el estado del vehículo (`DETENIDO`), la velocidad actual (`0 km/h`), el nivel de gasolina (`100%`), el conductor asignado (`No disponible`) y el indicador de actualización en tiempo real para supervisar la unidad durante el alquiler.
 
 **4. Catálogo de Vehículos con Filtro por Precio — Diseño Responsivo (Vista Mobile `375×812`)**
 
@@ -5427,7 +5400,7 @@ Salida directa en producción de [renticar-backend.onrender.com/actuator/prometh
 
 #### 8.3.3.6. Team Collaboration Insights
 
-Actividad de commits registrada en **GitHub Insights (`Contributors` — `Commits over time`)** para los tres repositorios de la aplicación desplegada:
+Actividad de commits registrada en los tres repositorios de la aplicación desplegada:
 
 **Landing Page (`Codexa-Team/Landing-Page`):**
 
