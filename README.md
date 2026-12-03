@@ -228,7 +228,7 @@ U202313403 - Via Luna, Bruce
         - [8.1.1. As-Is Summary](#811-as-is-summary)
         - [8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims](#812-raw-material-assumptions-knowledge-gaps-ideas-claims)
         - [8.1.3. Experiment-Ready Questions](#813-experiment-ready-questions)
-        - [8.1.4. Question Prioritization Matrix (Matriz de Priorización XDPD)](#814-question-prioritization-matrix-matriz-de-priorización-xdpd)
+        - [8.1.4. Question Prioritization Matrix](#814-question-prioritization-matrix)
         - [8.1.5. Tarjetas de Experimento (Experiment Cards)](#815-tarjetas-de-experimento-experiment-cards)
         - [8.1.6. Resumen de Parámetros de Diseño y Rigor Experimental](#816-resumen-de-parámetros-de-diseño-y-rigor-experimental)
     - [8.2. Experiment Design](#82-experiment-design)
@@ -256,7 +256,6 @@ U202313403 - Via Luna, Bruce
         - [8.5.1. Shareback Session Artifacts: Learning Workflow](#851-shareback-session-artifacts-learning-workflow)
     - [8.6. To-Be Software Platform Pre-launch](#86-to-be-software-platform-pre-launch)
         - [8.6.1. About-the-Product Intro Video](#861-about-the-product-intro-video)
-        - [8.6.2. Resumen usando Gees](#862-resumen-usando-gees)
 - [Conclusiones](#conclusiones)
   - [Video App Validation](#video-app-validation)
   - [Video About-The-Team](#video-about-the-team)
@@ -4936,7 +4935,7 @@ Se dividen rigurosamente entre Belief-led —requieren $H_1$ y $H_0$— y Explor
 
 - Q10 (WHAT) - Belief-led: ¿Qué impacto tiene el selector de idioma (ES/EN) en la Landing Page sobre la tasa de registro de visitantes internacionales o turistas?
 
-### 8.1.4. Question Prioritization Matrix (Matriz de Priorización XDPD)
+### 8.1.4. Question Prioritization Matrix 
 
 Fórmula aplicada: $S_{total} = C + R + I + IN$ (escala discreta de 1 a 5).
 
@@ -5715,7 +5714,6 @@ Para mostrar en funcionamiento el producto completo a potenciales arrendatarios 
 </p>
 
 El video recorre los flujos reales de la plataforma: el registro con rol de arrendatario o propietario, la búsqueda en el catálogo de vehículos, la gestión de reservas y la vista de rastreo IoT sobre el mapa interactivo.
-### 8.6.2. Resumen usando Gees
 
 # Conclusiones
 
@@ -5941,6 +5939,22 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
 </table>
 
 ## Video About-The-Team
+
+En este apartado se documenta el video promocional y técnico elaborado por **Codexa-Team**, en el cual se demuestra el funcionamiento real e integrado de la plataforma **RentiCar**:
+
+<p align="center">
+  <img src="assets/photos/About-Team.png" alt="Carátula Video About the Product" width="70%"/><br>
+</p>
+
+### Ficha Técnica del Video About-the-Team
+
+| Campo | Detalle Informativo |
+| :--- | :--- |
+| **Título del Video:** | About The Team |
+| **Startup Responsable:** | Codexa-Team |
+| **Integrantes Participantes:** | Bruce Vía Luna, César Linares, Sergio Landa, Estefano Solís, Sheila Angeles |
+| **Duración Aproximada:** | 9:31 minutos |
+| **Enlace Oficial del Video:** | [Ver Video About-the-Team en YouTube (https://www.youtube.com/watch?v=FJjtAzBltH4)](https://www.youtube.com/watch?v=FJjtAzBltH4) |
 
 # Bibliografía
 
