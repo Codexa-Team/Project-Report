@@ -4947,7 +4947,7 @@ Tabla de Priorización del Backlog de Preguntas
 
 ### 8.1.5. Tarjetas de Experimento (Experiment Cards)
 
-Basados en las preguntas establecidas y ordenadas por prioridad (**Q1**, **Q4**, **Q2** y **Q3**) e integrando las hipótesis, métricas, condiciones, muestras y herramientas definidas en **8.2**, se presentan las tarjetas experimentales con el formato de **Anverso (Front Side)** y **Reverso (Reverse Side)**:
+Basados en las preguntas establecidas y ordenadas por prioridad (**Q1**, **Q4**, **Q2** y **Q3**) e integrando las hipótesis, métricas, condiciones, muestras y herramientas.
 
 #### Experiment Card 1 (Prioridad 1) — Q1: Reseñas Verificadas y Perfiles Detallados en Conversión de Reservas
 
@@ -4963,10 +4963,10 @@ Basados en las preguntas establecidas y ordenadas por prioridad (**Q1**, **Q4**,
 * **Medidas (Measures):**
   * **Métrica Primaria Representativa:** Tasa de Conversión de Reservas (solicitudes de reserva completadas / visitas a perfil o catálogo) y clics en el botón "Reservar" por variante.
   * **Métricas de Salud (Do No Harm):** Tasa de rebote en la ficha del vehículo, tiempo en página y confianza percibida en encuestas de salida (escala 1–5, objetivo $\ge 4$).
-* **Condiciones (Conditions - Delimitación Poblacional):**
+* **Condiciones (Conditions):**
   * **Inclusión:** Arrendatarios que visualizan el catálogo o ficha de vehículos (Variante B / 50%: diseño To-Be con insignia de "Propietario Verificado", calificación en estrellas y reseñas destacadas; Grupo Control A / 50%: diseño As-Is con información técnica básica y precio).
   * **Exclusión:** Tráfico interno de pruebas del equipo, bots o sesiones incompletas.
-* **Escala y Método (Scale & Rigor):**
+* **Escala y Método (Scale & Method):**
   * **Muestra y Granularidad:** Mínimo de $3,800$ visitantes únicos por variante (**Total: $7,600$ visitantes**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **20%** relativo sobre una base del **5%**.
   * **Ventana Temporal:** 21 días continuos.
   * **Método:** Prueba A/B controlada ejecutada con **Optimizely** y **Google Analytics**, complementada con análisis cualitativo visual en **Hotjar** y encuestas de salida.
@@ -4987,10 +4987,10 @@ Basados en las preguntas establecidas y ordenadas por prioridad (**Q1**, **Q4**,
 * **Medidas (Measures):**
   * **Métrica Primaria Representativa:** Tiempo Promedio para completar la tarea de reserva (en segundos) y tasa de solicitudes de reserva.
   * **Métricas de Salud (Do No Harm):** Tasa de éxito de la tarea (objetivo $> 80\%$), número de clics en la interfaz de búsqueda y comentarios cualitativos en voz alta sobre facilidad de uso.
-* **Condiciones (Conditions - Delimitación Poblacional):**
+* **Condiciones (Conditions):**
   * **Inclusión:** Arrendatarios que buscan un vehículo por marca, rango de precio y fechas de disponibilidad (Variante B / 50%: catálogo To-Be con filtros dinámicos; Grupo Control A / 50%: catálogo As-Is con lista simple y barra de búsqueda de texto libre).
   * **Exclusión:** Participantes fuera del segmento objetivo o tareas interrumpidas por fallos externos no asociados al catálogo.
-* **Escala y Método (Scale & Rigor):**
+* **Escala y Método (Scale & Method):**
   * **Muestra y Granularidad:** Mínimo de $30$ participantes por grupo (**Total: $60$ participantes**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **30%** de reducción sobre una base de **120 segundos**.
   * **Ventana Temporal:** 2 semanas (14 días).
   * **Método:** Pruebas de usabilidad y experimento controlado apoyado en **Optimizely**, **Google Analytics** y **Hotjar** (grabaciones/mapas de calor y comentarios en voz alta).
@@ -5011,10 +5011,10 @@ Basados en las preguntas establecidas y ordenadas por prioridad (**Q1**, **Q4**,
 * **Medidas (Measures):**
   * **Métrica Primaria Representativa:** Tasa de Publicación de Vehículos (formularios completados / propietarios registrados o participantes) y preferencia relativa entre monitoreo IoT y reducción de comisión.
   * **Métricas de Salud (Do No Harm):** Percepción de seguridad (escala 1–5, objetivo $\ge 4$) e intención de listar un vehículo real en los próximos 30 días.
-* **Condiciones (Conditions - Delimitación Poblacional):**
+* **Condiciones (Conditions):**
   * **Inclusión:** Propietarios de vehículos (Variante B / 50%: expuestos a la demostración interactiva del panel IoT con GPS, odómetro y combustible antes de publicar; Grupo Control A / 50%: completan el flujo sin demostración interactiva, con información textual).
   * **Exclusión:** Registros duplicados, pruebas internas o usuarios sin vehículo/perfil válido.
-* **Escala y Método (Scale & Rigor):**
+* **Escala y Método (Scale & Method):**
   * **Muestra y Granularidad:** Mínimo de $400$ propietarios por variante (**Total: $800$ propietarios**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **25%** relativo sobre una TPV base del **15%**.
   * **Ventana Temporal:** 21 días continuos.
   * **Método:** Experimento controlado / prueba de concepto instrumentada con **Optimizely** y **Google Analytics**, más encuesta de percepción de seguridad e intención de publicación a 30 días.
@@ -5035,10 +5035,10 @@ Basados en las preguntas establecidas y ordenadas por prioridad (**Q1**, **Q4**,
 * **Medidas (Measures):**
   * **Métrica Primaria Representativa:** Tasa de Retención de Propietarios (% de propietarios que reactivan o mantienen su publicación en los 3 meses siguientes al primer alquiler).
   * **Métricas de Salud (Do No Harm):** Número/tasa de tickets de soporte por daños o disputas y Net Promoter Score (NPS) tras la experiencia de alquiler.
-* **Condiciones (Conditions - Delimitación Poblacional):**
+* **Condiciones (Conditions):**
   * **Inclusión:** Propietarios que han completado al menos un alquiler en la plataforma (Variante B / 50%: reciben el paquete "Protección RentiCar" con seguro de cobertura de daños y soporte prioritario para disputas; Grupo Control A / 50%: reciben únicamente el sistema de reseñas estándar).
   * **Exclusión:** Bajas por motivos ajenos al servicio (como venta definitiva del vehículo) o cuentas inactivas sin alquiler completado.
-* **Escala y Método (Scale & Rigor):**
+* **Escala y Método (Scale & Method):**
   * **Muestra y Granularidad:** Mínimo de $500$ propietarios por variante (**Total: $1,000$ propietarios**), con nivel de confianza del **95%** ($p < 0.05$), poder estadístico del **80%** y MDE del **15%** de reducción sobre un *churn* base del **20%**.
   * **Ventana Temporal:** 21 días para la asignación/ejecución experimental y seguimiento de retención hasta 3 meses posteriores al primer alquiler.
   * **Método:** Experimento por cohortes gestionado con **Optimizely** y **Google Analytics**, complementado con seguimiento de tickets de soporte, NPS y entrevistas de seguimiento.
