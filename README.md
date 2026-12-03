@@ -4814,53 +4814,37 @@ En `Codexa-Team/Backend` figuran `9` commits en `main` (`2,945 ++` líneas añad
 
 ### 8.4.1. Analysis and Interpretation of Results
 
-Revisamos las métricas recopiladas en **Google Analytics 4 (`G-7T0SJBF5L2`)** para la propiedad **`Codexa-Team`** dentro de la ventana del **`3 de septiembre al 1 de diciembre de 2026`**, donde quedó registrada la actividad web de nuestras pruebas de uso sobre la aplicación.
+En esta sección analizamos los datos reales recopilados en **Google Analytics 4 (`G-7T0SJBF5L2`)** para la propiedad **`Codexa-Team`** entre el **`3 de septiembre y el 1 de diciembre de 2026`**, correspondientes a la actividad web registrada en producción.
 
 **1. Resumen de interacción, adquisición y plataforma**
 
 ![Resumen de interacción y retención de usuarios en GA4](assets/chapter08/analytics-retention-overview.png)
 
-En el periodo medido ingresaron **`51` usuarios activos** (todos usuarios nuevos), el **`100%`** accedió por tráfico directo desde entorno **`Web`** y el título de la plataforma acumuló **`94` vistas de página**.
+La primera vista muestra **`51` usuarios activos** y **`51` usuarios nuevos**, todos con acceso **`Direct`** desde plataforma **`Web`** (`100,0%`), acumulando **`94` vistas** en la aplicación.
 
 **2. Tráfico por ruta de pantalla**
 
 ![Reporte de Páginas y Pantallas en Google Analytics 4](assets/chapter08/analytics-pages-screens.jpg)
 
-| Ruta de página | Vistas | % del total de vistas | Usuarios activos | % de usuarios activos | Vistas por usuario | Tiempo medio de interacción | Número de eventos |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`Total general`** | **`94`** | **`100%`** | **`51`** | **`100%`** | **`1,84`** | **`1 s`** | **`355`** |
-| `/login` | `52` | `55,32%` | `51` | `100%` | `1,02` | `0 s` | `241` (`67,89%`) |
-| `/publish-vehicle` | `9` | `9,57%` | `9` | `17,65%` | `1,00` | `0 s` | `27` (`7,61%`) |
-| `/tracking/1` | `9` | `9,57%` | `9` | `17,65%` | `1,00` | `0 s` | `21` (`5,92%`) |
-| `/vehicles/1` | `9` | `9,57%` | `9` | `17,65%` | `1,00` | `0 s` | `18` (`5,07%`) |
-| `/my-vehicles` | `5` | `5,32%` | `11` | `21,57%` | `0,45` | `5 s` | `16` (`4,51%`) |
-| `/` | `3` | `3,19%` | `3` | `5,88%` | `1,00` | `0 s` | `9` (`2,54%`) |
-| `/booking/1` | `3` | `3,19%` | `3` | `5,88%` | `1,00` | `1 s` | `3` (`0,85%`) |
-| `/register` | `3` | `3,19%` | `9` | `17,65%` | `0,33` | `0 s` | `12` (`3,38%`) |
-| `/my-bookings` | `1` | `1,06%` | `5` | `9,80%` | `0,20` | `1 s` | `5` (`1,41%`) |
-| `/dashboard` | `0` | `0,00%` | `3` | `5,88%` | `0,00` | `1 s` | `3` (`0,85%`) |
-
-Más de la mitad de las vistas cayó en `/login` (`52` vistas, `55,32%`), porque cualquier visitante debe autenticarse antes de abrir los módulos privados. Una vez dentro de la aplicación, las pantallas más recorridas fueron `/publish-vehicle`, `/tracking/1` y `/vehicles/1` (`9` vistas cada una), mientras que `/my-vehicles` tuvo la interacción promedio más larga (`5 s`). En el flujo de alquiler (`H1`), de `9` vistas al detalle `/vehicles/1`, `3` pasaron a iniciar reserva en `/booking/1`.
+La tabla de Google Analytics 4 refleja **`94` vistas totales** y **`355` eventos** repartidos entre **`51` usuarios activos**. Más de la mitad del tráfico pasó por `/login` (`52` vistas, `55,32%`), ya que la plataforma exige iniciar sesión para entrar a los módulos de gestión. Una vez autenticados, los recorridos más visitados fueron `/publish-vehicle`, `/tracking/1` y `/vehicles/1` (`9` vistas cada uno), mientras que `/my-vehicles` concentró el mayor tiempo medio de interacción (`5 s`). Dentro del embudo de alquiler (`H1`), de `9` vistas al detalle `/vehicles/1`, `3` continuaron hacia `/booking/1`.
 
 **3. Desglose de eventos capturados**
 
 ![Desglose de eventos en Google Analytics 4](assets/chapter08/analytics-events-breakdown.png)
 
-El flujo acumuló **`355` eventos** (`6,96` por usuario activo): **`page_view`** (`94` eventos, `26,48%`), **`scroll`** (`78` eventos, `21,97%`), **`form_start`** (`57` eventos, `16,06%` en `48` usuarios), **`first_visit`** (`51`, `14,37%`), **`session_start`** (`51`, `14,37%`) y **`user_engagement`** (`24`, `6,76%`). Que `48` de `51` usuarios (`94,12%`) disparen `form_start` muestra que casi toda sesión llega a interactuar con los formularios de acceso o publicación, mientras que `scroll` confirma desplazamiento efectivo dentro de las vistas.
+En total se registraron **`355` eventos** (`6,96` por usuario activo): `page_view` (`94`), `scroll` (`78`), `form_start` (`57` eventos ejecutados por `48` usuarios, equivalente al `94,12%`), `first_visit` (`51`), `session_start` (`51`) y `user_engagement` (`24`).
 
-**4. Alcance geográfico, fidelización e idioma**
+**4. Alcance geográfico e idioma de los usuarios**
 
 ![Resumen de tráfico web por país e interacción en GA4](assets/chapter08/analytics-traffic-overview.png)
 
 ![Detalles demográficos por idioma en GA4](assets/chapter08/analytics-demographics-language.png)
 
-De los `51` usuarios registrados, **`48` (`94,12%`)** navegaron desde **Perú** con configuración en **español** (`36` sesiones con interacción de `48` usuarios, `75%` de tasa de interacción y `340` eventos), y **`3` (`5,88%`)** lo hicieron en **inglés** (`100%` de sesiones con interacción, `15` eventos). En conjunto se midieron `39` sesiones con interacción (`76,47%`, promedio `0,76` por usuario).
+De los `51` usuarios medidos, **`48` (`94,12%`)** ingresaron desde **Perú** con el navegador en **español** (`36` sesiones con interacción, `75%` de tasa de interacción y `340` eventos) y **`3` (`5,88%`)** en **inglés** (`15` eventos y `100%` de sesiones con interacción). En total hubo `39` sesiones con interacción (`76,47%`).
 
-**Qué nos indican estos datos para RentiCar:**
+**Conclusión:**
 
-- El acceso web estuvo concentrado en Perú y mayoritariamente en español (`94,12%`), validando la necesidad de mantener la interfaz bilingüe (`ES`/`EN`) con español como flujo prioritario para usuarios locales.
-- El cuello de botella visible está antes del catálogo: `52` vistas ocurren en `/login` y solo `3` llegan a `/booking/1`. Eso respalda haber añadido la guía *"How to use"* en la Landing Page (para explicar el proceso antes de pedir registro) y el selector de orden por precio en `/vehicles` (para comparar rápido una vez autenticado).
-- Dentro del módulo de propietarios (`H2`), las `9` vistas en `/publish-vehicle`, `9` en `/tracking/1` y los `5 s` de permanencia en `/my-vehicles` confirman uso activo tanto al publicar flota como al revisar la telemetría del vehículo.
+En la muestra medida en Google Analytics 4, el mayor volumen de actividad se concentró entre el 11 y 12 de noviembre durante el acceso a `/login` (`52` de `94` vistas) y en el uso directo de las rutas `/publish-vehicle`, `/tracking/1` y `/vehicles/1` (`9` vistas cada una). Aunque `9` usuarios llegaron a revisar el detalle de un vehículo (`/vehicles/1`), solo `3` pasaron a la vista de reserva (`/booking/1`, un `33,3%`), lo que confirma que la principal fricción estuvo en comprender el flujo antes de registrarse y ubicar rápido un vehículo conveniente; por eso en este sprint incorporamos la guía *"How to use"* en la Landing Page y el filtro de ordenamiento por precio en `/vehicles`.
 
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
