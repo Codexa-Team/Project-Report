@@ -3731,6 +3731,11 @@ La Landing Page de **RentiCar** fue diseñada para brindar una primera impresió
   <em>Figura 5.2.2.2: Landing Page implementada y desplegada en producción</em>
 </p>
 
+<p align="center">
+  <img src="assets/chapter05/landing-page-how-to-use.png" alt="Sección How to use en Landing Page" width="75%"/><br>
+  <em>Figura 5.2.2.3: Sección interactiva "How to use" con guía paso a paso para Arrendatarios y Arrendadores</em>
+</p>
+
 **Características Principales Implementadas en la Landing Page:**
 - **Encabezado y Navegación Adaptable:** Barra de navegación fija con logotipo corporativo, enlaces a las secciones ("Inicio", "Por qué elegirnos", "Autos populares", "Opiniones") y selector dinámico de idioma (i18n).
 - **Hero Section con Llamado a la Acción:** Propuesta de valor clara orientada a la movilidad compartida en el Perú con botones directos hacia el registro y la exploración del catálogo.
@@ -3756,6 +3761,11 @@ La aplicación web de **RentiCar** fue construida en **Angular**, utilizando Ang
 <p align="center">
   <img src="assets/chapter05/frontend-catalog-web-evidence.png" alt="Pantalla de Exploración de la Web App" width="75%"/><br>
   <em>Figura 5.2.3.2: Navegación por el catálogo interactivo de vehículos y panel de reservas</em>
+</p>
+
+<p align="center">
+  <img src="assets/chapter05/frontend-catalog-price-filter.png" alt="Filtro de priorización por precio en catálogo de vehículos" width="75%"/><br>
+  <em>Figura 5.2.3.3: Catálogo de vehículos con selector de priorización por precio (menor a mayor)</em>
 </p>
 
 **Módulos Clave del Frontend Verificados:**
@@ -4788,24 +4798,36 @@ El monitoreo continuo en RentiCar supervisa la actividad del sitio web publicado
 
 ### 7.4.1. Tools and Practices
 
-La estrategia actual combina analítica web activa en el frontend con herramientas de telemetría backend contempladas para futuras iteraciones:
+La estrategia de monitoreo continuo combina analítica de comportamiento web en el frontend mediante **Google Analytics 4 (GA4)** con observabilidad operativa del backend Java mediante **Spring Boot Actuator**, **Prometheus** y **Grafana**, ejecutándose tanto en el entorno local (`docker-compose.yml`) como en producción sobre **Render**:
 
 | Herramienta | Capa y Estado | Propósito en el Proyecto |
 | :--- | :--- | :--- |
-| **Google Tag Manager & Google Analytics 4 (GA4)** | Frontend Web (Activo) | Registra visitas y eventos base (`page_view`, `first_visit`, `scroll`, `session_start`) en el flujo `RentiCar Web` (`G-7T0SJBF5L2`) mediante `GTM-5P5DVR9F`. |
-| **Spring Boot Actuator** | Backend Java (Dependencia base) | Incluido mediante `spring-boot-starter-actuator` en `Backend/pom.xml` para soporte de estado y métricas internas de la aplicación (aún sin exposición pública ni reglas conectadas). |
-| **Prometheus, Alertmanager y Grafana** | Alertas y Visualización (Planteado) | Stack contemplado para recolección de métricas, evaluación de umbrales y paneles operativos del backend (pendiente de configuración y despliegue). |
+| **Google Tag Manager & Google Analytics 4 (GA4)** | Frontend Web (Activo) | Registra visitas y eventos de uso en el flujo `RentiCar Web` (`G-7T0SJBF5L2`, ID de flujo `16317947655`) mediante `GTM-5P5DVR9F`. |
+| **Spring Boot Actuator + Micrometer** | Backend Java (Activo) | Expone métricas JVM, HTTP y pool HikariCP en `/actuator/prometheus`, `/actuator/health` y `/actuator/metrics` (`micrometer-registry-prometheus` en `Backend/pom.xml`). |
+| **Prometheus (`prom/prometheus:v2.54.1`)** | Recolección y Alertas (Activo) | Desplegado en [renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com) y en Docker local (`:9090`); realiza scraping HTTPS cada 15 s sobre `renticar-backend.onrender.com/actuator/prometheus`. |
+| **Grafana (`grafana/grafana:11.2.2`)** | Visualización Operativa (Activo) | Desplegado en [renticar-grafana.onrender.com](https://renticar-grafana.onrender.com) y en Docker local (`:3000`); renderiza el tablero aprovisionado `RentiCar Backend - Continuous Monitoring Dashboard`. |
+
+**Información Extraída de Google Analytics 4 (`RentiCar Web`):**
+
+| Indicador / Evento Observado en GA4 | Valor Registrado | Descripción Operativa |
+| :--- | :--- | :--- |
+| **Usuarios activos (últimos 30 min / 5 min)** | `2` (`100%` All Users) | Usuarios concurrentes capturados en el panel en tiempo real sobre `https://renticar-frontend.onrender.com`. |
+| **`page_view` (Vistas de página)** | `4` (`40%` de eventos) | Vistas registradas bajo el título `RentiCar - Plataforma de Alquiler y Gestión Vehicular`. |
+| **`first_visit`** | `2` | Primeros ingresos detectados en sesiones iniciales de prueba en producción. |
+| **`scroll`** | `2` | Desplazamientos medidos automáticamente mediante Medición Mejorada de GA4. |
+| **`session_start`** | `2` | Inicios de sesión de navegación web registrados en el flujo `16317947655`. |
 
 **Prácticas Clave:**
 
-* Revisar el panel en tiempo real de Google Analytics 4 y los logs del servicio en Render después de desplegar cambios en `main`.
-* Observar cambios bruscos en visitas o eventos base (`page_view`, `first_visit`, `scroll`, `session_start`) tras una actualización publicada.
-* Contrastar el uso real registrado en GA4 con el plan de experimentación del Capítulo VIII para priorizar mejoras sobre evidencia observada.
-* Mantener `spring-boot-starter-actuator` como base en el backend para acoplar Prometheus, Alertmanager y Grafana en etapas posteriores.
+* Contrastar las métricas de tráfico y eventos base en Google Analytics 4 (`page_view`, `first_visit`, `scroll`, `session_start`) con el plan de experimentación del Capítulo VIII.
+* Verificar en `/targets` de Prometheus que el trabajo `renticar-backend` permanezca en estado `UP` después de cada despliegue en Render.
+* Supervisar en Grafana el estado del servicio (`up`), el volumen de solicitudes HTTP por código de estado, la memoria Heap JVM, el uso de CPU y las conexiones activas/inactivas de HikariCP.
 
 ### 7.4.2. Monitoring Pipeline Components
 
-El monitoreo de uso web en RentiCar se implementa con Google Tag Manager (`GTM-5P5DVR9F`) conectado al flujo **RentiCar Web** en Google Analytics 4 (`G-7T0SJBF5L2`).
+El pipeline de monitoreo se articula en dos frentes complementarios: telemetría web de usuario final (**GTM / GA4**) y observabilidad técnica de infraestructura y API (**Actuator / Prometheus / Grafana**).
+
+#### 1. Monitoreo Web en Frontend (`GTM-5P5DVR9F` y `G-7T0SJBF5L2`)
 
 Etiqueta de Google generada y verificada para su instalación en el sitio web (`GTM-5P5DVR9F`):
 ![Detección Exitosa de Etiqueta de Google](assets/chapter07/monitoring-ga4-tag-detected.png)
@@ -4819,12 +4841,28 @@ Configuración del flujo de datos web `RentiCar Web` (`https://renticar-frontend
 Panel de resumen en tiempo real de Google Analytics 4 registrando eventos base (`page_view`, `first_visit`, `scroll`, `session_start`):
 ![Panel en Tiempo Real de Google Analytics 4](assets/chapter07/monitoring-ga4-dashboard.png)
 
+#### 2. Monitoreo de Backend en Producción (`Prometheus` y `Grafana` en Render)
+
+Descubrimiento de servicios activo en Prometheus ([renticar-prometheus.onrender.com/service-discovery](https://renticar-prometheus.onrender.com/service-discovery)) mostrando los pools configurados `prometheus` (`1 / 1 active targets`) y `renticar-backend` (`1 / 1 active targets`) con sus etiquetas `__metrics_path__="/actuator/prometheus"`, `__scheme__="https"` y `__scrape_interval__="15s"`:
+![Service Discovery de Prometheus en Render](assets/chapter07/monitoring-prometheus-service-discovery.png)
+
+Endpoint de scraping activo en Prometheus ([renticar-prometheus.onrender.com](https://renticar-prometheus.onrender.com/targets)) validando `renticar-backend` en estado `UP` sobre `https://renticar-backend.onrender.com/actuator/prometheus`:
+![Targets activos de RentiCar Backend en Prometheus](assets/chapter07/monitoring-prometheus-targets.png)
+
+Gráfica temporal en Prometheus ([renticar-prometheus.onrender.com/graph](https://renticar-prometheus.onrender.com/graph)) contrastando el tráfico exitoso (`status="200"`) frente a errores HTTP controlados (`status="400"`, `status="401"` y `status="404"`):
+![Gráfica de peticiones exitosas y errores HTTP en Prometheus](assets/chapter07/monitoring-prometheus-graph-errors.png)
+
+Tablero operativo en Grafana ([renticar-grafana.onrender.com](https://renticar-grafana.onrender.com)) con series continuas de tráfico (`851` solicitudes totales y `185` errores `4xx` visibles en los paneles de tasa de errores y códigos de estado), latencia promedio HTTP, memoria Heap JVM, uso de CPU y conexiones HikariCP:
+![Dashboard de observabilidad RentiCar en Grafana](assets/chapter07/monitoring-grafana-dashboard.png)
+
 ### 7.4.3. Alerting Pipeline Components
 
-El componente de alertas define la detección de fallos de disponibilidad y rendimiento a partir de las métricas expuestas por el backend (`spring-boot-starter-actuator` en `Backend/pom.xml`), planteado sobre las siguientes herramientas (aún sin archivo de reglas o despliegue en infraestructura):
+La detección de anomalías sobre el backend Spring Boot se define en `Backend/monitoring/prometheus/alert_rules.yml` a partir de las métricas recolectadas desde `/actuator/prometheus`:
 
-- **Prometheus con Alertmanager:** Recopila métricas desde los endpoints de Actuator y evalúa umbrales de error o latencia para enrutar alertas según su gravedad hacia los canales del equipo.
-- **Grafana:** Consolida la visualización de series temporales y la definición de alertas visuales sobre paneles operativos del backend Spring Boot.
+- **Reglas de Alerta en Prometheus (`renticar_backend_alerts`):** Evalúa disponibilidad (`RentiCarBackendDown` cuando `up{job="renticar-backend"} == 0` por más de 1 minuto), tasa sostenida de errores (`ElevatedHttpErrorRate` sobre códigos `4xx`/`5xx` > 0.05 req/s, `HighHttpServerErrorRate` sobre `5xx`) y saturación de memoria Heap JVM (`HighJvmHeapUsage` > 85%).
+- **Validación en Vivo:** Ante ráfagas de errores HTTP (`400`, `401`, `404`), la regla `ElevatedHttpErrorRate` pasa a estado **`FIRING`** en Prometheus (`/alerts`), mientras los indicadores visuales en Grafana resaltan los errores en rojo/naranja (enrutamiento automático vía Alertmanager pendiente de integración con webhooks externos).
+
+![Estado de reglas y alerta ElevatedHttpErrorRate activa en Prometheus](assets/chapter07/monitoring-prometheus-alerts.png)
 
 ### 7.4.4. Notification Pipeline Components
 
@@ -5143,49 +5181,202 @@ Después de la fase inicial de validación, se establecerá un proceso continuo 
 
 Este enfoque asegurará que RentiCar tome decisiones informadas y validadas por datos, centrándose en la viabilidad económica del proyecto.
 
-## 8.3. Experimentation 
+## 8.3. Experimentation
+
+En esta sección se documenta la ejecución técnica y de producto correspondiente al sprint de experimentación de **RentiCar (`Codexa-Team`)**, detallando las historias de usuario *To-Be*, el backlog priorizado, el desglose de tareas del sprint y la evidencia verificable de los incrementos desplegados en Landing Page, Frontend Web (incluyendo diseño adaptativo móvil), Backend/Observabilidad y colaboración en GitHub.
 
 Esta sección traduce el diseño del experimento en los artefactos de desarrollo (Historias de Usuario y Backlog) necesarios para construir, ejecutar y medir las variantes del experimento
 
 ### 8.3.1. To-Be User Stories
 
-Estas historias de usuario describen las funcionalidades específicas requeridas para implementar las variantes de nuestros experimentos
+Las siguientes historias de usuario describen los incrementos funcionales y de observabilidad implementados en este sprint para habilitar las variantes experimentales vinculadas a las hipótesis de conversión y confianza (`H1`) y de confiabilidad operativa y retención de arrendadores (`H2`).
 
-|ID|Titulo|Descripcion|Criterios de aceptacion|Relacionado con (Experimento)|
-|--|------|----------|--------------|---------|
-|HU-EXP-01|Validación de confianza del propietario del vehiculo|Como propietario del vehiculo, quiero visualizar un promedio calificativo, para saber mi calificacion general como arrendador|Escenario 1: Visualización de información de confianza <br> <br> Given el arrendador accede a su perfil <br> When el arrendador tenga reseñas previas de sus vehiculos alquilados <br> Then el sistema mostrara un promedio de sus calificaciones |H1 (Confianza en Reservas)|
-|HU-EXP-02|Validación de usabilidad del catálogo|Como arrendatario, quiero filtrar los vehículos por marca, precio y fechas disponibles, para encontrar y reservar rápidamente un vehículo adecuado|Escenario 1: Aplicación de filtros <br><br> Given que el arrendatario se encuentra en el catálogo <br> When selecciona rango de precio <br>And aplica los filtros <br> Then el sistema debe mostrar únicamente los vehículos disponibles que cumplan las condiciones <br> <br> Escenario 2: Búsqueda sin resultados <br> <br> Given que no existen vehículos disponibles <br> When el arrendatario ejecuta la búsqueda <br> Then el sistema debe mostrar un mensaje informativo|H2 (Eficiencia del Catálogo)|
-|HU-EXP-03|Validación del valor del monitoreo IoT|Como propietario de un vehículo, quiero visualizar una demostración del monitoreo IoT con GPS y nivel de combustible, para sentir mayor seguridad|Escenario 1: Visualización de la demostración IoT <br> <br> Given el automovil esta en uso <br> When el sistema detecte algun cambio en sus parametros internos (Gasolina) <br> Then el sistema registrara el cambio y lo mostrara|H3 (Captación del Propietario)|
-|HU-EXP-04|Widget sobre uso y beneficios| Como usuario de Renticar, quiero una seccion que me explique el uso de la aplciacion para encontrar formas de usar la aplicacion|Escenario 1: Seccion de "Como usar" en Landing Page <br> <br> Given el usuario accede a la Landing Page <br> When el usuario acceda a la seccion "Como usar" <br> Then se mostrara como se usa la aplicacion a detalle|H4 (Retención del Propietario)|
+*   **ID: `EXP-US-001` (Relacionada a `H1` — Claridad de Onboarding y Confianza Inicial)**
+    *   **Como** visitante de RentiCar (arrendatario potencial o propietario de vehículo),
+    *   **Quiero** consultar una sección interactiva *"How to use"* en la Landing Page con pestañas diferenciadas para **Arrendatarios (`For Renters`)** y **Arrendadores (`For Owners`)**,
+    *   **Para** comprender en cuatro pasos concretos cómo funciona el alquiler, la priorización por tarifa y el seguimiento del vehículo antes de registrarme en la plataforma.
+    *   **Criterios de Aceptación:**
+        *   **Dado** que el usuario accede a la Landing Page en desktop o dispositivo móvil (`#how-to-use`).
+        *   **Cuando** selecciona la pestaña `For Renters` o `For Owners` en el selector de rol (`[data-role-tab]`).
+        *   **Entonces** el sistema debe mostrar únicamente los cuatro pasos correspondientes al rol elegido actualizando `aria-selected` y la visibilidad del panel (`#guide-renter` / `#guide-owner`) sin desbordamiento horizontal en móvil.
+
+*   **ID: `EXP-US-002` (Relacionada a `H1` — Transparencia y Comparación de Tarifas en Catálogo Web)**
+    *   **Como** arrendatario autenticado en la aplicación web de RentiCar,
+    *   **Quiero** ordenar el catálogo de vehículos disponibles mediante un selector de prioridad por precio (`Default order`, `Price: Low to High`, `Price: High to Low`),
+    *   **Para** identificar rápidamente los vehículos acordes a mi presupuesto diario (`S/ / day`) tanto desde escritorio como desde navegador móvil.
+    *   **Criterios de Aceptación:**
+        *   **Dado** que existen vehículos publicados en la vista `/vehicles` (`VehicleListComponent`).
+        *   **Cuando** el usuario selecciona `Price: Low to High` (`asc`) o `Price: High to Low` (`desc`) en el selector `#priceSort`.
+        *   **Entonces** la grilla debe reordenar de inmediato las tarjetas según `pricePerDay` (en orden ascendente o descendente) preservando el soporte bilingüe (`EN`/`ES`) y la visualización correcta en pantallas móviles (`375×812`).
+
+*   **ID: `EXP-US-003` (Relacionada a `H1` / `H2` — Observabilidad Continua y Alerta Temprana en Backend)**
+    *   **Como** equipo de ingeniería de `Codexa-Team`,
+    *   **Quiero** exponer métricas operativas de Spring Boot Actuator y Micrometer (`/actuator/prometheus`, `/actuator/health`, `/actuator/metrics`) hacia Prometheus y Grafana desplegados en Render,
+    *   **Para** monitorear en tiempo real disponibilidad (`up`), tasa de solicitudes y errores HTTP (`2xx` vs `4xx`/`5xx`), latencia media, memoria Heap JVM y pool HikariCP durante las sesiones experimentales.
+    *   **Criterios de Aceptación:**
+        *   **Dado** que el servicio `renticar-backend` está desplegado en Render con `WebSecurityConfiguration` permitiendo acceso a `/actuator/**`.
+        *   **Cuando** `renticar-prometheus` ejecuta scraping HTTPS cada `15s` sobre `/actuator/prometheus`.
+        *   **Entonces** el target debe mantenerse en estado `UP`, el dashboard `RentiCar Backend - Continuous Monitoring Dashboard` de Grafana debe renderizar sus 11 paneles sin errores de consulta y la regla `ElevatedHttpErrorRate` debe evaluarse en `/alerts`.
+
+*   **ID: `EXP-US-004` (Infraestructura de Calidad Estática y Verificación BDD Continua)**
+    *   **Como** equipo de ingeniería de `Codexa-Team`,
+    *   **Quiero** validar cada incremento experimental del Backend y Frontend mediante Checkstyle (`0` violaciones), SonarQube LTS `9.9.8` (`Quality Gate Passed` con `0` bugs y `0` code smells) y pruebas E2E Selenium + Cucumber en inglés,
+    *   **Para** garantizar que los cambios introducidos para la experimentación no degraden la seguridad, mantenibilidad ni estabilidad funcional de la plataforma.
+    *   **Criterios de Aceptación:**
+        *   **Dado** que se integran los cambios de catálogo y observabilidad en `Backend` y `Front-End`.
+        *   **Cuando** se ejecutan `./mvnw.cmd checkstyle:check test`, el análisis en SonarQube `9.9.8` y la suite Selenium BDD (`testing-web`).
+        *   **Entonces** los tres controles deben completar con resultado satisfactorio y cero regresiones bloqueantes.
+
+| ID | Título | Descripción | Criterios de Aceptación | Relacionado con (Experimento) |
+| :--- | :--- | :--- | :--- | :--- |
+| **`EXP-US-001`** | Guía interactiva *"How to use"* por rol en Landing Page | Como visitante de RentiCar, quiero consultar una guía interactiva de cuatro pasos diferenciada para Arrendatarios (`For Renters`) y Arrendadores (`For Owners`) para comprender el flujo de la plataforma antes de registrarme. | **Escenario 1: Cambio de guía por rol**<br>• Given el usuario se encuentra en `#how-to-use` (desktop o mobile).<br>• When hace clic en `For Renters` o `For Owners`.<br>• Then se actualizan `aria-selected` y el panel de 4 pasos correspondiente (`#guide-renter` / `#guide-owner`) con apilado responsive sin desbordamiento. | H1 (Claridad de Onboarding y Confianza) |
+| **`EXP-US-002`** | Selector de priorización por precio en el Catálogo Web | Como arrendatario, quiero ordenar el catálogo de vehículos (`/vehicles`) por tarifa diaria (`Default order`, `Price: Low to High`, `Price: High to Low`) para comparar opciones rápidamente según presupuesto. | **Escenario 1: Ordenamiento ascendente y descendente**<br>• Given el usuario visualiza vehículos en `/vehicles`.<br>• When selecciona `asc` o `desc` en `#priceSort`.<br>• Then las tarjetas se reordenan por `pricePerDay` con traducción `EN`/`ES` y layout adaptativo en `375×812`. | H1 (Usabilidad del Catálogo y Comparación de Precios) |
+| **`EXP-US-003`** | Pipeline de observabilidad Backend con Actuator, Prometheus y Grafana | Como equipo de Codexa-Team, queremos exponer `/actuator/prometheus` y conectarlo a Prometheus + Grafana en Render para monitorear disponibilidad, latencia, heap JVM y errores HTTP `4xx`/`5xx`. | **Escenario 1: Scraping activo y alerta de errores**<br>• Given el backend expone `/actuator/prometheus`.<br>• When Prometheus realiza scraping en Render y evalúa `alert_rules.yml`.<br>• Then el target figura `UP`, Grafana muestra 11 paneles con datos reales y `ElevatedHttpErrorRate` pasa a `FIRING` ante ráfagas `4xx`/`5xx`. | Infraestructura (Soporte H1 y H2) |
+| **`EXP-US-004`** | Verificación continua con Checkstyle, SonarQube `9.9.8` y Selenium BDD | Como equipo de Codexa-Team, queremos validar el código experimental bajo Checkstyle (`0` violaciones), SonarQube LTS `9.9.8` (`0` smells) y pruebas E2E en inglés para asegurar calidad continua. | **Escenario 1: Gate de calidad integral**<br>• Given la rama con los incrementos del sprint.<br>• When se ejecutan `checkstyle:check`, `sonar:sonar` y `testing-web`.<br>• Then todos los controles reportan `BUILD SUCCESS` y `Quality Gate OK`. | Infraestructura (Calidad y Estabilidad del Experimento) |
+
+---
 
 ### 8.3.2. To-Be Product Backlog
 
-Este es el backlog de las historias de usuario (priorizado) requerido para implementar los experimentos diseñados
+A continuación, se presenta el *Product Backlog* priorizado con las historias de usuario *To-Be* necesarias para desplegar y validar los incrementos de este sprint:
 
-|Orden|User Story ID|Titulo|Story Points 1/2/3/5/8|
-|-----|-------------|------|----------------------|
-|1|HU-EXP-01|Validación de confianza del propietario del vehiculo|5|
-|2|HU-EXP-02|Validación de usabilidad del catálogo|8|
-|3|HU-EXP-03|Validación del valor del monitoreo IoT|8|
-|4|HU-EXP-04|Widget sobre uso y beneficios|3|
+| Orden | User Story ID | Título | Story Points (`1 / 2 / 3 / 5 / 8`) |
+| :--- | :--- | :--- | :--- |
+| 1 | `EXP-US-001` | Guía interactiva *"How to use"* por rol en Landing Page | 3 |
+| 2 | `EXP-US-002` | Selector de priorización por precio en el Catálogo Web | 5 |
+| 3 | `EXP-US-003` | Pipeline de observabilidad Backend con Actuator, Prometheus y Grafana | 8 |
+| 4 | `EXP-US-004` | Verificación continua con Checkstyle, SonarQube `9.9.8` y Selenium BDD | 5 |
+
+---
 
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
 #### 8.3.3.1. To-Be Sprint Backlogs
 
+Para materializar las historias `EXP-US-001`, `EXP-US-002`, `EXP-US-003` y `EXP-US-004` dentro del ciclo ágil del equipo, se desglosaron las siguientes tareas técnicas implementadas y verificadas durante el sprint:
+
+| User Story Id | Task Id | Title | Description | Estimation (Story Points) | Assigned To | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`EXP-US-001`** | `TK-L01` | Maquetar sección `#how-to-use` y navegación | Incorporar la sección `#how-to-use` en `Landing-Page/index.html` con encabezados y enlaces desde la barra de navegación y el pie de página. | 1 | Sheila Angeles | Done |
+| | `TK-L02` | Implementar pestañas interactivas y CSS responsive | Añadir el conmutador por rol `[data-role-tab]` en `Landing-Page/main.js` y la grilla responsive desktop/mobile en `Landing-Page/styles.css`. | 2 | Sergio Landa | Done |
+| **`EXP-US-002`** | `TK-F01` | Agregar selector `#priceSort` en catálogo web | Incorporar la barra `.catalog-filter-bar` con el control `#priceSort` (`default`, `asc`, `desc`) en `vehicle-list.component.html` y lógica reactiva `applyPriceSort()` en `vehicle-list.component.ts`. | 2 | Sergio Landa | Done |
+| | `TK-F02` | Adaptar estilos responsive y traducciones i18n | Diseñar las reglas flex/responsive en `vehicle-list.component.css` y añadir claves `VEHICLE_LIST.RESULTS_COUNT`, `SORT_LABEL`, `SORT_DEFAULT`, `SORT_PRICE_ASC` y `SORT_PRICE_DESC` en `public/i18n/en.json` y `es.json`. | 2 | Sheila Angeles | Done |
+| | `TK-F03` | Desplegar Frontend y validar vistas desktop y móvil | Publicar la actualización en Render (`renticar-frontend.onrender.com`) y comprobar ordenamiento y ausencia de desbordamiento en viewport `375×812`. | 1 | Estefano Solis | Done |
+| **`EXP-US-003`** | `TK-B01` | Habilitar Spring Boot Actuator y Micrometer | Añadir `spring-boot-starter-actuator` y `micrometer-registry-prometheus` en `Backend/pom.xml`, exponer `/actuator/**` en `WebSecurityConfiguration.java` y configurar `application.properties`. | 2 | Bruce Via | Done |
+| | `TK-B02` | Configurar Prometheus y reglas de alerta | Crear `monitoring/prometheus/Dockerfile`, `prometheus.render.yml`, `prometheus.local.yml` y `alert_rules.yml` (incluyendo `RentiCarBackendDown`, `ElevatedHttpErrorRate`, `HighHttpServerErrorRate` y `HighJvmHeapUsage`). | 3 | Estefano Solis | Done |
+| | `TK-B03` | Aprovisionar tablero Grafana con 11 paneles | Configurar `monitoring/grafana/Dockerfile`, datasource Prometheus y `renticar-dashboard.json` en `renticar-grafana.onrender.com` con paneles de disponibilidad, errores `4xx`/`5xx`, latencia, JVM Heap, CPU e HikariCP. | 3 | Estefano Solis | Done |
+| **`EXP-US-004`** | `TK-Q01` | Estandarizar Checkstyle y SonarQube `9.9.8` | Resolver la totalidad de reglas de `config/checkstyle/google_checks.xml` (`0` violaciones) y alcanzar `Quality Gate OK` en SonarQube LTS `9.9.8` (`0` bugs, `0` code smells). | 3 | Bruce Via | Done |
+| | `TK-Q02` | Estandarizar suite E2E Selenium BDD local-by-default | Configurar `testing-web` en inglés con ejecución por defecto sobre Docker local (`localhost:8085` y `localhost:8082`) y validar 5/5 escenarios Cucumber aprobados. | 2 | Cesar Linares | Done |
+
+---
+
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
+
+La implementación de la historia **`EXP-US-001`** se publicó en GitHub Pages. A continuación, se muestran las evidencias visuales en versión desktop y en versión móvil adaptativa:
+
+**1. Sección *"How to use"* — Guía para Arrendatarios (`For Renters`, Vista Desktop)**
+
+![Sección How to use para Arrendatarios en Desktop](assets/chapter05/landing-page-how-to-use.png)
+
+En esta vista desktop desplegada se aprecia la sección `#how-to-use` con el selector activo **`For Renters`** (`aria-selected="true"`), presentando en cuatro tarjetas secuenciales (`Step 1` a `Step 4`) el recorrido completo del arrendatario: registro en plataforma (`Sign up as a Renter`), uso del nuevo filtro por tarifa diaria (`Filter by price`), selección de fechas con revisión de costo total (`Pick dates and book`) y seguimiento del viaje (`Track your trip`).
+
+**2. Sección *"How to use"* — Guía para Arrendadores (`For Owners`, Vista Desktop)**
+
+![Sección How to use para Arrendadores en Desktop](assets/chapter08/tobe-landing-how-to-use-owners-desktop.png)
+
+Al pulsar la pestaña **`For Owners`**, el script `Landing-Page/main.js` conmuta dinámicamente el atributo `hidden` de los paneles (`#guide-renter` y `#guide-owner`) sin recargar la página, exponiendo los cuatro pasos orientados al propietario: registro con rol de arrendador (`Sign up as an Owner`), publicación del vehículo con tarifa diaria y fotografía (`Publish your vehicle`), gestión de solicitudes (`Manage requests`) y monitoreo GPS de ubicación, velocidad y combustible (`Monitor GPS and status`).
+
+**3. Sección *"How to use"* — Diseño Responsivo (Vista Mobile `375×812`)**
+
+<div align="center">
+  <img src="assets/chapter08/tobe-landing-how-to-use-mobile.png" alt="Sección How to use en Vista Mobile 375x812" style="width: 50%; max-width: 300px; height: auto; display: block; margin: 0 auto;">
+</div>
+
+En la vista móvil (`375×812`) capturada directamente sobre producción, el diseño CSS adaptativo apila las tarjetas de pasos en una sola columna (`328 px` útiles dentro del viewport), mantiene el encabezado fijo superior con menú hamburguesa y conserva ambos botones de pestaña (`For Renters` / `For Owners`) alineados horizontalmente sin generar desplazamiento lateral ni recortes de texto.
+
+---
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
+Para validar la historia **`EXP-US-002`**, se extendió `VehicleListComponent` en `Front-End/src/app/features/listings/pages/vehicle-list/` junto con los diccionarios `public/i18n/en.json` y `public/i18n/es.json`, desplegándose en [renticar-frontend.onrender.com/vehicles](https://renticar-frontend.onrender.com/vehicles). A continuación, se presentan las capturas reales obtenidas en producción tanto en escritorio como en móvil:
+
+**1. Catálogo de Vehículos con Priorización Ascendente (`Price: Low to High` — Vista Desktop)**
+
+![Catálogo de vehículos ordenado de menor a mayor precio en Desktop](assets/chapter05/frontend-catalog-price-filter.png)
+
+La captura muestra el componente `app-vehicle-list` autenticado en producción con la barra `.catalog-filter-bar` activa indicando `3 vehicles available in catalog` y el selector `#priceSort` en **`Price: Low to High`**. Al ejecutarse `applyPriceSort()` en `vehicle-list.component.ts`, el catálogo ordena las tarjetas de menor a mayor tarifa diaria: `Nissan Sentra` (`S/ 160 / day`) seguido de `Toyota Corolla` (`S/ 180 / day`).
+
+**2. Catálogo de Vehículos con Priorización Descendente (`Price: High to Low` — Vista Desktop)**
+
+![Catálogo de vehículos ordenado de mayor a menor precio en Desktop](assets/chapter08/tobe-frontend-price-desc-desktop.png)
+
+Al cambiar el selector `#priceSort` a **`Price: High to Low`**, el método `onPriceSortChange()` actualiza la copia reactiva del arreglo ordenando los vehículos disponibles en sentido descendente por `pricePerDay`: `Hyundai Tucson` (`2023`, `S/ 240 / day`), `Toyota Corolla` (`2022`, `S/ 180 / day`) y `Nissan Sentra` (`2021`, `S/ 160 / day`), manteniendo operativos el selector de idioma `ES`/`EN` y las tarjetas en grilla uniforme.
+
+**3. Monitor de Rastreo IoT en Tiempo Real (`/tracking/:id`)**
+
+![Monitor de Rastreo IoT en Tiempo Real sobre mapa de Lima](assets/chapter08/tobe-frontend-iot-tracking.jpg)
+
+Vista de telemetría IoT desplegada para el arrendador (`Prueba Arrendador`) sobre el mapa interactivo de Lima. El panel lateral **Monitor de Rastreo en Tiempo Real** muestra en vivo el estado del vehículo (`DETENIDO`), la velocidad actual (`0 km/h`), el nivel de gasolina (`100%`), el conductor asignado (`No disponible`) y el indicador de actualización en tiempo real para supervisar la unidad durante el alquiler.
+
+**4. Catálogo de Vehículos con Filtro por Precio — Diseño Responsivo (Vista Mobile `375×812`)**
+
+<div align="center">
+  <img src="assets/chapter08/tobe-frontend-price-filter-mobile.png" alt="Catálogo de vehículos con filtro por precio en Vista Mobile 375x812" style="width: 50%; max-width: 300px; height: auto; display: block; margin: 0 auto;">
+</div>
+
+En pantalla móvil (`375×812`) sobre `renticar-frontend.onrender.com/vehicles`, el menú lateral pasa a un botón superior junto al cambio de idioma (`ES`/`EN`) y cierre de sesión. El selector `Prioritize by price: Price: Low to High` y las tarjetas de vehículos se apilan a ancho completo sin recortes ni desplazamiento horizontal.
+
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
+
+En este sprint no hicimos cambios en las aplicaciones nativas de Android ni iOS.
+
+---
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
+Para sostener las pruebas de catálogo, reservas y seguimiento telemático en producción, habilitamos en el servidor rutas dedicadas para reportar su estado de salud y consumo de recursos. También ajustamos las reglas de acceso para que la documentación de la API y las métricas operativas respondan de forma pública en Render y puedan conectarse con el tablero de monitoreo sin afectar las rutas protegidas de negocio.
+
+**1. Documentación OpenAPI / Swagger UI en Producción (`Render`)**
+
+![Swagger UI CodexaTeam Backend en Render](assets/chapter08/tobe-backend-swagger-render.png)
+
+Swagger UI publicado en [renticar-backend.onrender.com/swagger-ui/index.html](https://renticar-backend.onrender.com/swagger-ui/index.html) con la especificación OpenAPI `3.1` de `CodexaTeam Backend` (`1.0.0`). Desde esta vista el equipo valida los endpoints de autenticación, usuarios, vehículos, reservas, reseñas y telemetría contra el servidor en producción.
+
+**2. Endpoint de Métricas Spring Boot Actuator (`/actuator/prometheus`)**
+
+![Endpoint Actuator Prometheus en vivo](assets/chapter08/tobe-backend-actuator-prometheus.png)
+
+Salida directa en producción de [renticar-backend.onrender.com/actuator/prometheus](https://renticar-backend.onrender.com/actuator/prometheus). Expone el tiempo de arranque (`application_started_time_seconds`), los hilos activos (`executor_*`) y el estado del pool de conexiones a base de datos (`hikaricp_connections*`) para su lectura continua desde Prometheus.
+
+---
+
 #### 8.3.3.6. Team Collaboration Insights
+
+Actividad de commits registrada en **GitHub Insights (`Contributors` — `Commits over time`)** para los tres repositorios de la aplicación desplegada:
+
+**Landing Page (`Codexa-Team/Landing-Page`):**
+
+![GitHub Insights Contributors de Landing-Page](assets/chapter08/tobe-insights-landing-page.png)
+
+En `Codexa-Team/Landing-Page` se registra `1` commit reciente en `main` durante la semana del `29 de noviembre de 2026` (`182 ++` líneas añadidas y `1 --` eliminada), correspondiente a la nueva sección *"How to use"*.
+
+**Frontend (`Codexa-Team/Front-End`):**
+
+![GitHub Insights Contributors de Front-End](assets/chapter08/tobe-insights-frontend.png)
+
+En `Codexa-Team/Front-End` se contabilizan `11` commits en `main` (`1,412 ++` líneas añadidas y `779 --` eliminadas), distribuidos entre la semana del `9 de noviembre` (`10` commits) y la del `30 de noviembre` (`1` commit), donde cerramos la integración de Google Tag Manager, el filtro por precio en `/vehicles` y las pruebas automatizadas con Selenium.
+
+**Backend (`Codexa-Team/Backend`):**
+
+![GitHub Insights Contributors de Backend](assets/chapter08/tobe-insights-backend.png)
+
+En `Codexa-Team/Backend` figuran `9` commits en `main` (`2,945 ++` líneas añadidas y `1,073 --` eliminadas), concentrados entre la semana del `9 de noviembre` (`6` commits) y la del `30 de noviembre` (`3` commits), reflejando la corrección estática en Checkstyle/SonarQube y la publicación de métricas para monitoreo.
+
+---
 
 ### 8.3.4. To-Be Validation Interviews
 
-#### 8.3.4.1. Diseño de Entrevistas.
+#### 8.3.4.1. Diseño de Entrevistas
 
 Para validar la efectividad de la User Story creadas, se diseñó un conjunto de preguntas para los dos segmentos clave
 
@@ -5391,10 +5582,43 @@ Para validar la efectividad de la User Story creadas, se diseñó un conjunto de
   </tr>
 </table>
 
+---
+
 ## 8.4. Experiment Aftermath & Analysis
 
 ### 8.4.1. Analysis and Interpretation of Results
 
+En esta sección analizamos los datos reales recopilados en **Google Analytics 4 (`G-7T0SJBF5L2`)** para la propiedad **`Codexa-Team`** entre el **`3 de septiembre y el 1 de diciembre de 2026`**, correspondientes a la actividad web registrada en producción.
+
+**1. Resumen de interacción, adquisición y plataforma**
+
+![Resumen de interacción y retención de usuarios en GA4](assets/chapter08/analytics-retention-overview.png)
+
+La primera vista muestra **`51` usuarios activos** y **`51` usuarios nuevos**, todos con acceso **`Direct`** desde plataforma **`Web`** (`100,0%`), acumulando **`94` vistas** en la aplicación.
+
+**2. Tráfico por ruta de pantalla**
+
+![Reporte de Páginas y Pantallas en Google Analytics 4](assets/chapter08/analytics-pages-screens.jpg)
+
+La tabla de Google Analytics 4 refleja **`94` vistas totales** y **`355` eventos** repartidos entre **`51` usuarios activos**. Más de la mitad del tráfico pasó por `/login` (`52` vistas, `55,32%`), ya que la plataforma exige iniciar sesión para entrar a los módulos de gestión. Una vez autenticados, los recorridos más visitados fueron `/publish-vehicle`, `/tracking/1` y `/vehicles/1` (`9` vistas cada uno), mientras que `/my-vehicles` concentró el mayor tiempo medio de interacción (`5 s`). Dentro del embudo de alquiler (`H1`), de `9` vistas al detalle `/vehicles/1`, `3` continuaron hacia `/booking/1`.
+
+**3. Desglose de eventos capturados**
+
+![Desglose de eventos en Google Analytics 4](assets/chapter08/analytics-events-breakdown.png)
+
+En total se registraron **`355` eventos** (`6,96` por usuario activo): `page_view` (`94`), `scroll` (`78`), `form_start` (`57` eventos ejecutados por `48` usuarios, equivalente al `94,12%`), `first_visit` (`51`), `session_start` (`51`) y `user_engagement` (`24`).
+
+**4. Alcance geográfico e idioma de los usuarios**
+
+![Resumen de tráfico web por país e interacción en GA4](assets/chapter08/analytics-traffic-overview.png)
+
+![Detalles demográficos por idioma en GA4](assets/chapter08/analytics-demographics-language.png)
+
+De los `51` usuarios medidos, **`48` (`94,12%`)** ingresaron desde **Perú** con el navegador en **español** (`36` sesiones con interacción, `75%` de tasa de interacción y `340` eventos) y **`3` (`5,88%`)** en **inglés** (`15` eventos y `100%` de sesiones con interacción). En total hubo `39` sesiones con interacción (`76,47%`).
+
+**Conclusión:**
+
+En la muestra medida en Google Analytics 4, el mayor volumen de actividad se concentró entre el 11 y 12 de noviembre durante el acceso a `/login` (`52` de `94` vistas) y en el uso directo de las rutas `/publish-vehicle`, `/tracking/1` y `/vehicles/1` (`9` vistas cada una). Aunque `9` usuarios llegaron a revisar el detalle de un vehículo (`/vehicles/1`), solo `3` pasaron a la vista de reserva (`/booking/1`, un `33,3%`), lo que confirma que la principal fricción estuvo en comprender el flujo antes de registrarse y ubicar rápido un vehículo conveniente; por eso en este sprint incorporamos la guía *"How to use"* en la Landing Page y el filtro de ordenamiento por precio en `/vehicles`.
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
 ## 8.5. Continuous Learning
@@ -5405,6 +5629,16 @@ Para validar la efectividad de la User Story creadas, se diseñó un conjunto de
 
 ### 8.6.1. About-the-Product Intro Video
 
+Para mostrar en funcionamiento el producto completo a potenciales arrendatarios y propietarios antes del lanzamiento, **Codexa-Team** publicó el video demostrativo oficial de **RentiCar**:
+
+*   **Enlace oficial del video:** [https://youtu.be/t_m6u7wnkCs](https://youtu.be/t_m6u7wnkCs)
+
+<p align="center">
+  <img src="assets/chapter05/video-about-the-product.png" alt="Presentación About-the-Product de RentiCar" width="70%"/><br>
+  <em>Figura 8.6.1: Video demostrativo About-the-Product de la plataforma RentiCar</em>
+</p>
+
+El video recorre los flujos reales de la plataforma: el registro con rol de arrendatario o propietario, la búsqueda en el catálogo de vehículos, la gestión de reservas y la vista de rastreo IoT sobre el mapa interactivo.
 ### 8.6.2. Resumen usando Gees
 
 # Conclusiones
@@ -5645,9 +5879,11 @@ Además, la incorporación de prácticas DevOps fortaleció la integración, ent
 
 - [Enlace a la organizacion](https://github.com/Codexa-Team)
 - [Enlace al repositorio del Frontend](https://github.com/Codexa-Team/Front-End)
-- [Enlace del Frontend Desplegado](https://front-end-open-source.onrender.com/)
+- [Enlace del Frontend Desplegado](https://renticar-frontend.onrender.com/)
 - [Enlace al repositorio del Backend](https://github.com/Codexa-Team/Backend)
-- [Enlace del Backend Desplegado](https://back-end-open-source.onrender.com/)
+- [Enlace del Backend Desplegado](https://renticar-backend.onrender.com/)
+- [Enlace de Prometheus Desplegado](https://renticar-prometheus.onrender.com/)
+- [Enlace de Grafana Desplegado](https://renticar-grafana.onrender.com/)
 - [Enlace al repositorio de la landing Page](https://github.com/Codexa-Team/Landing-Page)
 - [Enlace de la Landing Page Desplegada](https://codexa-team.github.io/Landing-Page/)
 - [Enlace de al repositorio del Reporte](https://github.com/Codexa-Team/Project-Report)
