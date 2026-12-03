@@ -5047,13 +5047,13 @@ Basados en las preguntas establecidas y ordenadas por prioridad (**Q1**, **Q4**,
 
 | Criterio Metodológico | Estándar Aplicado en el Plan XDPD de RentiCar |
 | :--- | :--- |
-| **Probar vs. Validar** | Evaluaciones neutrales mediante hipótesis explícitas ($H_1$ y $H_0$) en todas las preguntas *Belief-led* (Q2, Q3, Q4, Q5, Q7, Q8, Q10). |
-| **Preguntas Exploratorias** | Ausencia obligatoria de $H_1/H_0$ en Q1, Q6 y Q9 para evitar sesgos de confirmación (*lurking beliefs*) y bucles método-pregunta. |
-| **Métricas de Salud** | Inclusión de métricas de resguardo (*Do No Harm*) en las 10 Experiment Cards para proteger la integridad del marketplace P2P. |
-| **Certeza Estadística** | Nivel de significancia $\alpha = 0.05$ (5% Error Tipo I) y poder estadístico $1 - \beta$ entre $0.80$ y $0.85$ (80%–85%). |
-| **Tamaño de Muestra ($N$)** | Calculado previamente según $\alpha$, $1 - \beta$ y el Efecto Mínimo Detectable (MDE) específico de cada experimento. |
-| **Regla de No-Peeking** | Congelamiento estricto del análisis estadístico hasta alcanzar el tamaño muestral $N$ y la ventana temporal definida (30 a 45 días). |
-| **Lo Más Simple Útil** | Separación clara entre el objeto de indagación (intervención mínima observable) y la implementación técnica completa. |
+| **Probar vs. Validar** | Evaluaciones neutrales mediante hipótesis explícitas ($H_1$ y $H_0$) formuladas en las 4 preguntas *Belief-led* del backlog (**Q1**, **Q4**, **Q2** y **Q3**). |
+| **Preguntas Exploratorias** | Ausencia de preguntas exploratorias abiertas en este ciclo; las 4 preguntas priorizadas (**Q1–Q4**) se estructuraron como hipótesis verificables (*Belief-led*) para contrastar cambios concretos en conversión, usabilidad, captación y retención. |
+| **Métricas de Salud** | Inclusión de métricas de resguardo (*Do No Harm*) en las **4 Experiment Cards** (tasa de rebote, tiempo en página, confianza percibida, tasa de éxito de tarea, percepción de seguridad, NPS y tickets por daños/disputas) para proteger la integridad del marketplace P2P. |
+| **Certeza Estadística** | Nivel de significancia $\alpha = 0.05$ (nivel de confianza del 95%, 5% Error Tipo I) y poder estadístico $1 - \beta = 0.80$ (80%). |
+| **Tamaño de Muestra ($N$)** | Calculado previamente según $\alpha = 0.05$, $1 - \beta = 0.80$ y el Efecto Mínimo Detectable (MDE) específico de cada experimento: **7,600 visitantes** (Q1), **60 participantes** (Q4), **800 propietarios** (Q2) y **1,000 propietarios** (Q3). |
+| **Regla de No-Peeking** | Congelamiento estricto del análisis estadístico hasta alcanzar el tamaño muestral $N$ y la ventana temporal definida (**14 días** para Q4 y **21 días** para Q1, Q2 y Q3, más seguimiento de retención a 3 meses en Q3). |
+| **Lo Más Simple Útil** | Separación clara entre el objeto de indagación (intervención mínima observable: insignia y reseñas en tarjeta, filtros en catálogo, demo interactiva IoT y paquete de protección) y la implementación técnica completa. |
 
 ## 8.2. Experiment Design
 
