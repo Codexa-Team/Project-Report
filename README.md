@@ -5204,7 +5204,7 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
 <p>
-  Tras analizar los datos obtenidos en Google Analytics 4 (<code>G-7T0SJBF5L2</code>) entre el 3 de septiembre y el 1 de diciembre de 2026 (<strong>51 usuarios activos</strong>, <strong>94 vistas</strong> y <strong>355 eventos</strong>) junto con las mejoras desplegadas en el sprint (sección <code>#how-to-use</code> en la Landing Page, ordenamiento <code>#priceSort</code> en <code>/vehicles</code> y telemetría IoT en <code>/tracking/:id</code>), se reevaluó el orden de prioridad del backlog de preguntas de investigación:
+  A partir de los resultados de Google Analytics 4 (<code>G-7T0SJBF5L2</code>, del 3 de septiembre al 1 de diciembre de 2026: <strong>51 usuarios activos</strong>, <strong>94 vistas</strong> y <strong>355 eventos</strong>) y de los incrementos desplegados en el sprint (guía interactiva <code>#how-to-use</code> en Landing Page, selector <code>#priceSort</code> en <code>/vehicles</code>, rastreo IoT en <code>/tracking/:id</code>, monitoreo con Actuator/Prometheus/Grafana y validación con Checkstyle, SonarQube 9.9.8 y Selenium BDD), se reordenó la prioridad de las preguntas de investigación:
 </p>
 
 <table>
@@ -5221,67 +5221,67 @@ Este es el backlog de las historias de usuario (priorizado) requerido para imple
       <td><strong>#1</strong></td>
       <td>¿Cómo afecta el reemplazo del depósito en efectivo tradicional por un respaldo contractual digital verificado a la tasa de conversión de reserva del arrendatario?</td>
       <td><strong>Sube</strong></td>
-      <td>De 9 vistas en <code>/vehicles/1</code>, solo 3 avanzaron hacia <code>/booking/1</code> (<strong>33.3%</strong>), evidenciando que la principal caída ocurre antes de confirmar la solicitud de reserva.</td>
+      <td>En GA4, de 9 vistas en <code>/vehicles/1</code> solo 3 avanzaron a <code>/booking/1</code> (<strong>33.3%</strong>), mostrando la mayor caída antes de confirmar la reserva.</td>
     </tr>
     <tr>
       <td><strong>#2</strong></td>
       <td>¿Por qué los propietarios registrados abandonan el flujo de publicación o desactivan sus vehículos antes de completar su primer alquiler exitoso?</td>
       <td><strong>Se mantiene alta</strong></td>
-      <td><code>/login</code> concentra 52 de 94 vistas (<strong>55.32%</strong>) y <code>/publish-vehicle</code> suma 9 vistas; se complementa con la nueva guía <em>For Owners</em> en <code>#how-to-use</code>.</td>
+      <td><code>/login</code> concentra 52 de 94 vistas (<strong>55.32%</strong>) y <code>/publish-vehicle</code> suma 9 vistas; se apoya en la guía <em>For Owners</em> incorporada en <code>#how-to-use</code> (<code>EXP-US-001</code>).</td>
     </tr>
     <tr>
       <td><strong>#3</strong></td>
       <td>¿Qué efecto produce mostrar las reseñas verificadas (1 a 5 estrellas) y el ordenamiento por precio en la tarjeta principal del catálogo sobre la tasa de clics (CTR) hacia reserva?</td>
       <td><strong>Sube</strong></td>
-      <td>Permite comparar y filtrar opciones de forma directa con <code>#priceSort</code> en <code>/vehicles</code> para acelerar el paso hacia <code>/booking/1</code>.</td>
+      <td>Con <code>#priceSort</code> desplegado en <code>/vehicles</code> (<code>EXP-US-002</code>), ordenar por tarifa diaria ayuda a ubicar rápido opciones acordes al presupuesto y mejorar el paso a <code>/booking/1</code>.</td>
     </tr>
     <tr>
       <td><strong>#4</strong></td>
       <td>¿Qué impacto tiene mostrar un indicador visual de "Telemetría IoT Activa" en la ficha del vehículo sobre la tasa de solicitudes de reserva aprobadas por el propietario?</td>
       <td><strong>Se mantiene alta</strong></td>
-      <td><code>/tracking/1</code> registró 9 vistas y el panel en tiempo real (<code>/tracking/:id</code>) ya es un recorrido activo para supervisar estado, velocidad y combustible.</td>
+      <td><code>/tracking/1</code> registró 9 vistas y el monitor de rastreo en tiempo real (<code>/tracking/:id</code>) ya es un recorrido activo para supervisar estado, velocidad y combustible.</td>
     </tr>
     <tr>
       <td><strong>#5</strong></td>
       <td>¿Cómo influye el cálculo automático de tarifa total con desglose transparente en tiempo real sobre el tiempo promedio de completación del flujo de reserva?</td>
       <td><strong>Sube</strong></td>
-      <td>Busca reducir la fricción observada entre el detalle del vehículo (<code>/vehicles/1</code>) y el envío de la reserva (<code>/booking/1</code>).</td>
+      <td>Ataca la transición entre el detalle del vehículo (<code>/vehicles/1</code>) y la reserva (<code>/booking/1</code>) para evitar abandonos por falta de claridad en el costo.</td>
     </tr>
     <tr>
       <td><strong>#6</strong></td>
       <td>¿Cuándo logran los arrendadores mayor tasa de aceptación de solicitudes: con notificaciones push inmediatas en app móvil o mediante confirmación por correo electrónico?</td>
       <td><strong>Se mantiene media</strong></td>
-      <td>Sostiene la velocidad de respuesta del arrendador una vez incrementado el volumen de reservas iniciadas.</td>
+      <td>Permite acelerar la respuesta del arrendador una vez que aumente el volumen de solicitudes iniciadas en el embudo de reserva.</td>
     </tr>
     <tr>
       <td><strong>#7</strong></td>
       <td>¿Qué segmento de arrendatarios (usuarios recurrentes de fin de semana vs. usuarios corporativos/laborales) presenta mayor tasa de finalización de reservas y menor tasa de cancelación?</td>
       <td><strong>Se mantiene media</strong></td>
-      <td>El <strong>94.12%</strong> de usuarios activos (48/51) inició formularios (<code>form_start</code>) y el <strong>76.47%</strong> de sesiones tuvo interacción, permitiendo segmentar cohortes de uso.</td>
+      <td>El <strong>94.12%</strong> de los usuarios activos (48/51) inició formularios (<code>form_start</code>) y el <strong>76.47%</strong> de sesiones tuvo interacción (39 sesiones), dando base para segmentar comportamientos.</td>
     </tr>
     <tr>
       <td><strong>#8</strong></td>
       <td>¿En qué distritos de Lima Metropolitana y qué categorías de vehículos se concentra la mayor demanda orgánica de búsqueda sin oferta disponible?</td>
       <td><strong>Se mantiene media</strong></td>
-      <td>Orienta la ampliación de oferta en <code>/vehicles</code> y la gestión en <code>/my-vehicles</code> (ruta con mayor tiempo medio de interacción: 5 s).</td>
+      <td>Complementa la oferta visible en <code>/vehicles</code> y la administración en <code>/my-vehicles</code> (ruta con mayor tiempo medio de interacción: 5 s).</td>
     </tr>
     <tr>
       <td><strong>#9</strong></td>
       <td>¿Con qué frecuencia los arrendadores consultan el panel de telemetría IoT en tiempo real durante una reserva activa y qué correlación existe con reportes de incidencias?</td>
       <td><strong>Baja ligeramente</strong></td>
-      <td>Aunque <code>/tracking/1</code> presenta actividad constante (9 vistas), su profundización pasa a una fase posterior tras estabilizar la conversión de reserva.</td>
+      <td>Aunque <code>/tracking/1</code> muestra actividad (9 vistas) y el backend está respaldado por Actuator/Prometheus/Grafana y Checkstyle/SonarQube 9.9.8 (<code>EXP-US-003</code>, <code>EXP-US-004</code>), su análisis detallado se pospone tras estabilizar la conversión.</td>
     </tr>
     <tr>
       <td><strong>#10</strong></td>
       <td>¿Qué impacto tiene el selector de idioma (ES/EN) en la Landing Page sobre la tasa de registro de visitantes internacionales o turistas?</td>
       <td><strong>Baja</strong></td>
-      <td>Solo 3 de 51 usuarios (<strong>5.88%</strong>) navegaron en inglés frente a 48 usuarios (<strong>94.12%</strong>) en español desde Perú, por lo que queda cubierto con el soporte i18n actual.</td>
+      <td>Solo 3 de 51 usuarios (<strong>5.88%</strong>) usaron el navegador en inglés frente a 48 usuarios (<strong>94.12%</strong>) en español desde Perú, manteniendo el soporte i18n ya cubierto en <code>EXP-US-002</code> sin prioridad máxima.</td>
     </tr>
   </tbody>
 </table>
 
 <p>
-  <strong>Síntesis de re-priorización:</strong> En la siguiente iteración, el equipo concentra sus experimentos en optimizar el embudo de reserva entre <code>/vehicles/1</code> y <code>/booking/1</code> (prioridades #1, #3 y #5) y la activación temprana de propietarios y arrendatarios (prioridades #2 y #4), manteniendo en monitoreo secundario las preguntas de segmentación avanzada e idioma (prioridades #9 y #10).
+  <strong>Conclusión de re-priorización:</strong> La evidencia en producción confirma que el foco inmediato del equipo debe estar en mejorar la conversión de <code>/vehicles/1</code> a <code>/booking/1</code> (<strong>#1, #3, #5</strong>) y reforzar la claridad de acceso y publicación (<strong>#2, #4</strong>), dejando en prioridad baja el idioma inglés (<strong>#10</strong>) dado su bajo peso en la muestra actual.
 </p>
 
 ## 8.5. Continuous Learning
